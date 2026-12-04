@@ -24,6 +24,7 @@ export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-/scratch/$USER/nanochat}"
 export UV_CACHE_DIR="${UV_CACHE_DIR:-/scratch/$USER/uv-cache}"
 export HF_HOME="${HF_HOME:-/scratch/$USER/hf-cache}"
 export PATH="$HOME/.local/bin:$PATH"
+export PYTHONUNBUFFERED=1         # show prints in the slurm log immediately
 mkdir -p "$NANOCHAT_BASE_DIR" "$UV_CACHE_DIR" "$HF_HOME"
 
 if [ "${SLURM_JOB_NUM_NODES:-1}" -gt 1 ]; then
