@@ -12,8 +12,7 @@
 #SBATCH --partition=l40s
 #SBATCH --nodes=1
 #SBATCH --gpus=1
-#SBATCH --cpus-per-gpu=8
-#SBATCH --mem-per-cpu=5G          # l40s caps RAM at ~5.9 GB per CPU -> 40 GB per GPU
+#SBATCH --cpus-per-task=8         # l40s: max 8 cores/GPU; RAM is auto-set to 5.9 GB/core (no --mem)
 #SBATCH --time=01:00:00
 #SBATCH --output=slurm-%x-%j.out
 
