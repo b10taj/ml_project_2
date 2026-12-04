@@ -3,17 +3,17 @@
 # Run one of our pipeline scripts as a SLURM job on SCITAS Kuma.
 #
 #   sbatch runs/slurm_kuma.sh runs/smoke_cpu.sh                     # quick check (~few min)
-#   sbatch --gpus=4 --time=04:00:00 runs/slurm_kuma.sh runs/baseline.sh
+#   sbatch --gpus=4 --cpus-per-task=32 --time=04:00:00 runs/slurm_kuma.sh runs/baseline.sh
 #
 # Logs go to slurm-<jobname>-<jobid>.out in the directory you submit from.
 # =============================================================================
 #SBATCH --job-name=nanochat
 #SBATCH --account=cs-433
 #SBATCH --partition=l40s
-#SBATCH --nodes=1
-#SBATCH --gpus=1
+#SBATCH --gpus=1                  # cs-433 QoS: max 4 GPUs per user, 3 days per job
 #SBATCH --cpus-per-task=8         # l40s: max 8 cores/GPU; RAM is auto-set to 5.9 GB/core (no --mem)
-#SBATCH --time=01:00:00
+#SBATCH --time=00:30:00           # shorter jobs start sooner (backfill); override for long runs
+# (no --nodes=1: Kuma rejects it with "CPU count per node can not be satisfied")
 #SBATCH --output=slurm-%x-%j.out
 
 set -e
@@ -26,6 +26,10 @@ export HF_HOME="${HF_HOME:-/scratch/$USER/hf-cache}"
 export PATH="$HOME/.local/bin:$PATH"
 mkdir -p "$NANOCHAT_BASE_DIR" "$UV_CACHE_DIR" "$HF_HOME"
 
+if [ "${SLURM_JOB_NUM_NODES:-1}" -gt 1 ]; then
+    echo "ERROR: job was spread over $SLURM_JOB_NUM_NODES nodes; torchrun here needs all GPUs on one node" >&2
+    exit 1
+fi
 export NPROC="${NPROC:-${SLURM_GPUS_ON_NODE:-1}}"
 cd "${SLURM_SUBMIT_DIR:-.}"
 
