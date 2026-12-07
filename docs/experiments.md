@@ -1,8 +1,10 @@
 # Experiment log
 
 Validation suite (`data/val`, 638 problems), official solver (greedy, 512 tokens). Score = mean of the 4 subsets.
-Noise: the same recipe gave 7.02 and 7.35; a subset accuracy has a standard error of up to ~3.5 points (n = 91-200),
-the final score ~1 point.
+Noise: evaluation is deterministic (greedy), but **training is not** (GPU non-determinism): the same SFT recipe run
+twice (s12-s14, jobs 5223858 and 5223905) gave scores 19.53/17.87, 17.21/19.45, 12.64/14.14 (differences 1.5-2.2) and
+python_math up to 10 points apart (s14: 34.0/44.0). So **score differences below ~3 points are not significant**;
+key comparisons need 2 runs. Sampling error alone: up to ~3.5 points on a subset (n = 91-200).
 
 ## SFT ablations on the baseline base model (`d12_baseline`, 4x L40S, `runs/sft_sweep.sh`)
 
@@ -10,10 +12,11 @@ Base model: d12, fineweb only, 2520 steps, C_pretrain = 1.022e18 (34.1% of B). O
 
 Where things are: this file (curated table + findings); raw results in `results/` (in git, committed from Kuma):
 `sweep/<tag>.txt|json|jsonl` (scores, ledger, every generation), `inspect/` (full generations), `logs/` (SLURM logs
-with the training loss curves). Jobs: sweep s0-s2 5223287, inspect 5223606, sweep s8-s11 5223760.
+with the training loss curves). Jobs: sweep s0-s2 5223287, inspect 5223606, sweep s8-s11 5223760, s12-s14 twice
+5223858 + 5223905 (the files in `results/sweep/` are from the second run).
 
-**Exploration compute so far** (training FLOPs, for the report): baseline pretraining 1.022e18 + 10 SFT runs
-(baseline, s0-s2, s6-s11) 4.005e17 = **1.422e18** (smoke test and evaluation negligible).
+**Exploration compute so far** (training FLOPs, for the report): baseline pretraining 1.022e18 + 16 SFT runs
+(baseline, s0-s2, s6-s14, s12-s14 again) 6.837e17 = **1.706e18** (smoke test and evaluation negligible).
 
 | Tag | SFT mixture (source:epochs) | Hypothesis | mbpp | py_math | arith | gsm8k | Score | C_SFT (% B) |
 |---|---|---|---|---|---|---|---|---|
@@ -27,6 +30,9 @@ with the training loss curves). Jobs: sweep s0-s2 5223287, inspect 5223606, swee
 | s9_meta | s8 + metamathqa:0.3 (30K) | GSM8K-style reasoning | 1.1 | 41.0 | 1.0 | 11.6 | 13.67 | 1.31 |
 | s10_magic | s8 + magicoder:1 (38K) | Python functions for mbpp | 2.2 | 36.0 | 16.0 | 6.1 | 15.08 | 1.81 |
 | s11_all | s8 + metamathqa:0.3 + magicoder:1 | both | 1.1 | 36.5 | 3.0 | 7.5 | 12.02 | 1.99 |
+| s12_tg2x | gsm8k:16,mbpp:32,tinygsm_big:0.84 | more unique TinyGSM (~168K) | 0.0 | 47.0 / 52.0 | 17.0 / 18.5 | 7.5 | 17.87 / 19.53 | 1.68 |
+| s13_tgfull | gsm8k:16,mbpp:32,tinygsm_big:1 | all 200K TinyGSM built | 0.0 | 52.0 / 48.5 | 19.0 / 12.0 | 6.8 | 19.45 / 17.21 | 1.88 |
+| s14_meta_small | s8 + metamathqa:0.05 (5K) | small MetaMathQA dose | 1.1 | 44.0 / 34.0 | 6.0 / 10.0 | 5.4 | 14.14 / 12.64 | 1.16 |
 
 Findings so far:
 - s1's python_math collapse is mostly *too few SFT steps* (smoltalk is ~75% of the SFT tokens): its python_math
@@ -49,4 +55,7 @@ Findings so far:
   as smoltalk: a source that answers in prose without the calculator ("The answer is: X") makes the model stop
   using the tool on bare arithmetic questions (s11 too: arithmetic 3.0). (To verify with `runs/inspect.sh`.)
 - Magicoder (s10 vs s8): every change within noise (score 15.08 vs 14.42), mbpp still ~2%, for +60% SFT compute.
-  Next: unique TinyGSM problems instead of repeats (s8), then + MetaMathQA / Magicoder (s9-s11).
+- More unique TinyGSM pays (s8 -> s12/s13: 84K -> 168K/200K problems): python_math 39.5 -> ~50, score 14.4 -> ~18.5
+  (mean of 2 runs each), for +0.6% of B. s12 vs s13 is within noise (168K vs 200K). Next: the whole first shard
+  (~700K, `tinygsm_xl`, s15-s16), to see where it saturates.
+- 5K MetaMathQA rows (s14, 2 runs) lower arithmetic (13 -> 6/10) with no gsm8k gain: we drop MetaMathQA.

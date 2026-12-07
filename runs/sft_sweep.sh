@@ -31,6 +31,8 @@ NAMES=(
     s12_tg2x        # s8 with 2x more unique TinyGSM (~168K): does diversity keep paying?
     s13_tgfull      # s8 with all 200K TinyGSM built
     s14_meta_small  # s8 + a small MetaMathQA dose (5K): gsm8k gain without killing arithmetic?
+    s15_tgxl_half   # TinyGSM diversity, continued: ~half of the whole first shard (~350K problems)
+    s16_tgxl_full   # the whole first shard of TinyGSM (~700K problems)
 )
 MIXES=(
     "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1"
@@ -45,6 +47,8 @@ MIXES=(
     "gsm8k:16,mbpp:32,tinygsm_big:0.84"
     "gsm8k:16,mbpp:32,tinygsm_big:1"
     "gsm8k:16,mbpp:32,tinygsm_big:0.42,metamathqa:0.05"
+    "gsm8k:16,mbpp:32,tinygsm_xl:0.5"
+    "gsm8k:16,mbpp:32,tinygsm_xl:1"
 )
 
 mkdir -p results/sweep
