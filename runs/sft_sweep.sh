@@ -22,21 +22,23 @@ NAMES=(
     s0_ref          # the baseline SFT again: measures run-to-run noise (baseline gave 7.02)
     s1_nochat       # no smoltalk: does general chat help or hurt?
     s2_2x           # every source twice: is SFT too short?
-    s3_meta         # + MetaMathQA (GSM8K-style math)
-    s4_magic        # + Magicoder (Python functions, for mbpp)
-    s5_big          # more of everything math + code
     s6_4x           # math/code sources 4x (smoltalk 1x): is SFT still too short at 2x?
     s7_nochat_long  # no smoltalk but ~same FLOPs as s0: does chat content matter, or only the number of steps?
+    s8_tgbig        # = s7 but ~84K UNIQUE TinyGSM problems instead of 21K seen 4x: does repetition hurt python_math?
+    s9_meta         # s8 + MetaMathQA 30K (GSM8K-style reasoning)
+    s10_magic       # s8 + Magicoder (Python functions, for mbpp)
+    s11_all         # s8 + MetaMathQA + Magicoder
 )
 MIXES=(
     "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1"
     "gsm8k:4,mbpp:8,tinygsm:1"
     "gsm8k:8,mbpp:16,tinygsm:2,smoltalk:1"
-    "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1,metamathqa:0.3"
-    "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1,magicoder:1"
-    "gsm8k:8,mbpp:16,tinygsm_big:0.5,metamathqa:0.3,magicoder:1,smoltalk:0.5"
     "gsm8k:16,mbpp:32,tinygsm:4,smoltalk:1"
     "gsm8k:16,mbpp:32,tinygsm:4"
+    "gsm8k:16,mbpp:32,tinygsm_big:0.42"
+    "gsm8k:16,mbpp:32,tinygsm_big:0.42,metamathqa:0.3"
+    "gsm8k:16,mbpp:32,tinygsm_big:0.42,magicoder:1"
+    "gsm8k:16,mbpp:32,tinygsm_big:0.42,metamathqa:0.3,magicoder:1"
 )
 
 mkdir -p results/sweep
