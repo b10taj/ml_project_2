@@ -1,0 +1,17 @@
+{
+  "comment": "Team data, v1. Build on the login node (CPU only): python -m scripts.prepare_data --config configs/data/team_v1.json. fineweb, tinygsm and smoltalk keep the baseline specs so they are not rebuilt.",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "finemath": {"registry": "finemath", "num_shards": 8},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 4}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 46000},
+    "tinygsm_big": {"registry": "tinygsm", "max_docs": 200000},
+    "metamathqa": {"registry": "metamathqa", "max_docs": 100000},
+    "magicoder": {"registry": "magicoder"}
+  }
+}
