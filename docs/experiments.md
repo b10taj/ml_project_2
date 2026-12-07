@@ -21,6 +21,14 @@ Findings so far:
 - s1's python_math collapse is mostly *too few SFT steps* (smoltalk is ~75% of the SFT tokens): its python_math
   outputs loop (`x = 65` repeated) until the 512-token limit.
 - At equal FLOPs (s7 vs s0), removing smoltalk raises arithmetic 1.5 -> 15.5 (far above noise) and lowers python_math.
-  To check: does the no-chat model use the calculator tool on arithmetic?
+  Checked with `runs/inspect.sh` (full generations, `results/inspect/`): on "What is 34 plus 35?",
+  - s0 answers in **smoltalk style** ("To find the value of ... we need to add 35 to both sides"), never calls the
+    calculator, and does wrong mental math (70 - 20 = 0.7) or loops (`753 + 798 = 753 + 798 = ...`);
+  - s7 answers in **GSM8K style**, calls the calculator and gets the right number
+    (`<|python_start|>34+35<|python_end|><|output_start|>69<|output_end|>`), but then keeps inventing a word problem
+    ("Dividing both sides by 7, we get the new number of people = 7 #### 7").
+  So a bare arithmetic question looks like a chat question to s0 (it copies the chat style), and like a GSM8K problem
+  to s7. No SFT source has *short* questions with *short* tool-using answers: the remaining arithmetic errors are the
+  model not stopping after the first calculation.
 - Repeating TinyGSM 4x (s6, s7) hurts python_math vs 1-2x (s0, s2): overfitting / repetition loops.
   Next: unique TinyGSM problems instead of repeats (s8), then + MetaMathQA / Magicoder (s9-s11).
