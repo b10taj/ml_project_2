@@ -6,4 +6,4 @@ submission*/
 .env
 .DS_Store
 .pytest_cache/
-slurm-*.out
+/slurm-*.out
