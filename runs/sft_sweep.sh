@@ -25,6 +25,8 @@ NAMES=(
     s3_meta         # + MetaMathQA (GSM8K-style math)
     s4_magic        # + Magicoder (Python functions, for mbpp)
     s5_big          # more of everything math + code
+    s6_4x           # math/code sources 4x (smoltalk 1x): is SFT still too short at 2x?
+    s7_nochat_long  # no smoltalk but ~same FLOPs as s0: does chat content matter, or only the number of steps?
 )
 MIXES=(
     "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1"
@@ -33,6 +35,8 @@ MIXES=(
     "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1,metamathqa:0.3"
     "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1,magicoder:1"
     "gsm8k:8,mbpp:16,tinygsm_big:0.5,metamathqa:0.3,magicoder:1,smoltalk:0.5"
+    "gsm8k:16,mbpp:32,tinygsm:4,smoltalk:1"
+    "gsm8k:16,mbpp:32,tinygsm:4"
 )
 
 mkdir -p results/sweep
