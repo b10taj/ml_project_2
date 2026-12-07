@@ -28,6 +28,9 @@ NAMES=(
     s9_meta         # s8 + MetaMathQA 30K (GSM8K-style reasoning)
     s10_magic       # s8 + Magicoder (Python functions, for mbpp)
     s11_all         # s8 + MetaMathQA + Magicoder
+    s12_tg2x        # s8 with 2x more unique TinyGSM (~168K): does diversity keep paying?
+    s13_tgfull      # s8 with all 200K TinyGSM built
+    s14_meta_small  # s8 + a small MetaMathQA dose (5K): gsm8k gain without killing arithmetic?
 )
 MIXES=(
     "gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1"
@@ -39,6 +42,9 @@ MIXES=(
     "gsm8k:16,mbpp:32,tinygsm_big:0.42,metamathqa:0.3"
     "gsm8k:16,mbpp:32,tinygsm_big:0.42,magicoder:1"
     "gsm8k:16,mbpp:32,tinygsm_big:0.42,metamathqa:0.3,magicoder:1"
+    "gsm8k:16,mbpp:32,tinygsm_big:0.84"
+    "gsm8k:16,mbpp:32,tinygsm_big:1"
+    "gsm8k:16,mbpp:32,tinygsm_big:0.42,metamathqa:0.05"
 )
 
 mkdir -p results/sweep

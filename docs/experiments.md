@@ -12,8 +12,8 @@ Where things are: this file (curated table + findings); raw results in `results/
 `sweep/<tag>.txt|json|jsonl` (scores, ledger, every generation), `inspect/` (full generations), `logs/` (SLURM logs
 with the training loss curves). Jobs: sweep s0-s2 5223287, inspect 5223606, sweep s8-s11 5223760.
 
-**Exploration compute so far** (training FLOPs, for the report): baseline pretraining 1.022e18 + 7 SFT runs
-(baseline, s0, s1, s2, s6, s7, s8) 2.471e17 = **1.269e18** (+ s9-s11 when done; smoke test and evaluation negligible).
+**Exploration compute so far** (training FLOPs, for the report): baseline pretraining 1.022e18 + 10 SFT runs
+(baseline, s0-s2, s6-s11) 4.005e17 = **1.422e18** (smoke test and evaluation negligible).
 
 | Tag | SFT mixture (source:epochs) | Hypothesis | mbpp | py_math | arith | gsm8k | Score | C_SFT (% B) |
 |---|---|---|---|---|---|---|---|---|
@@ -24,6 +24,9 @@ with the training loss curves). Jobs: sweep s0-s2 5223287, inspect 5223606, swee
 | s6_4x | gsm8k:16,mbpp:32,tinygsm:4,smoltalk:1 | even longer? | 2.2 | 14.0 | 2.5 | 5.4 | 6.03 | 1.99 |
 | s7_nochat_long | gsm8k:16,mbpp:32,tinygsm:4 | no chat at equal FLOPs (= s0) | 1.1 | 17.0 | 15.5 | 4.1 | 9.42 | 1.14 |
 | s8_tgbig | gsm8k:16,mbpp:32,tinygsm_big:0.42 | ~84K unique TinyGSM instead of 21K x4 (= s7 FLOPs) | 1.1 | 39.5 | 13.0 | 4.1 | **14.42** | 1.14 |
+| s9_meta | s8 + metamathqa:0.3 (30K) | GSM8K-style reasoning | 1.1 | 41.0 | 1.0 | 11.6 | 13.67 | 1.31 |
+| s10_magic | s8 + magicoder:1 (38K) | Python functions for mbpp | 2.2 | 36.0 | 16.0 | 6.1 | 15.08 | 1.81 |
+| s11_all | s8 + metamathqa:0.3 + magicoder:1 | both | 1.1 | 36.5 | 3.0 | 7.5 | 12.02 | 1.99 |
 
 Findings so far:
 - s1's python_math collapse is mostly *too few SFT steps* (smoltalk is ~75% of the SFT tokens): its python_math
@@ -42,4 +45,8 @@ Findings so far:
   Confirmed by s8: same FLOPs and same steps as s7, but ~84K *unique* TinyGSM problems instead of 21K seen 4 times:
   python_math 17.0 -> 39.5 (+22.5 points, ~6 standard errors), the other subsets unchanged within noise.
   **At a fixed SFT budget, data diversity beats repetition.**
+- MetaMathQA (s9 vs s8): gsm8k_easy 4.1 -> 11.6 (+7.5, ~3 standard errors) but arithmetic 13.0 -> 1.0. Same pattern
+  as smoltalk: a source that answers in prose without the calculator ("The answer is: X") makes the model stop
+  using the tool on bare arithmetic questions (s11 too: arithmetic 3.0). (To verify with `runs/inspect.sh`.)
+- Magicoder (s10 vs s8): every change within noise (score 15.08 vs 14.42), mbpp still ~2%, for +60% SFT compute.
   Next: unique TinyGSM problems instead of repeats (s8), then + MetaMathQA / Magicoder (s9-s11).
