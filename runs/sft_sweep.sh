@@ -42,7 +42,8 @@ for i in "${!NAMES[@]}"; do
     tag="${BASE_TAG}_${name}"
     echo "=================== $tag: $mix"
     $LAUNCH scripts.chat_sft $SEP --model-tag="$BASE_TAG" --output-tag="$tag" --mixture="$mix" --val-every=-1
-    $LAUNCH scripts.evaluate $SEP --model "sft:$tag" --output "results/sweep/$tag.json" | tee "results/sweep/$tag.txt"
+    $LAUNCH scripts.evaluate $SEP --model "sft:$tag" --output "results/sweep/$tag.json" \
+        --save-outputs "results/sweep/$tag.jsonl" | tee "results/sweep/$tag.txt"
 done
 
 echo "=================== SUMMARY (base: $BASE_TAG)"
