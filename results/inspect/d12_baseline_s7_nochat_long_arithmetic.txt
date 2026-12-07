@@ -1,0 +1,55 @@
+Autodetected device type: cuda
+====================================================================================================
+arithmetic/2ds-458 | correct=False
+--- question:
+What is 59 minus 55?
+--- generation:
+Let X be the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the
+====================================================================================================
+arithmetic/2da-34 | correct=False
+--- question:
+What is 34 plus 35?
+--- generation:
+Let's say the34 is what the35 is. We know that the35 is what the34+35?
+Substituting the second equation into the first equation, we get 34 + 35 = <|python_start|>34+35<|python_end|><|output_start|>69<|output_end|>69
+Combining like terms, we get 69 7 = 69
+Dividing both sides by 7, we get the new number of people = 7
+#### 7
+====================================================================================================
+arithmetic/2ds-1192 | correct=False
+--- question:
+What is 70 minus 20?
+--- generation:
+Let x be the number of total stitches in all the flowers by number of stitches per flower.
+We know that 70 - 20 = <|python_start|>70-20<|python_end|><|output_start|>50<|output_end|>50 stitches are in all the flowers.
+Adding 50 stitches produces 70 + 50 = <|python_start|>70+50<|python_end|><|output_start|>120<|output_end|>120 stitches
+#### 120
+====================================================================================================
+arithmetic/3da-1456 | correct=False
+--- question:
+What is 753 plus 798?
+--- generation:
+Let x be the number of plus753 plus798 plus 753 plus 798 equals plus753 plus 798 plus 753 plus 798 equals plus753 plus 798 plus 753 plus 798 equals plus753 plus 798 plus 753 plus 798 equals plus753 plus 798 plus 753 plus 798 plus 753 plus 798 equals plus753 plus 798 plus 753 plus 798 plus 753 plus 798 plus 753 plus 798 plus 753 plus 798 plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus
+====================================================================================================
+arithmetic/1dc-549 | correct=False
+--- question:
+What is (4 + 7) - 9?
+--- generation:
+```python
+def solution4+7-9=<|python_start|>4+7-9<|python_end|><|output_start|>2<|output_end|>2 sets of 4+7-9=<|python_start|>4+7-9<|python_end|><|output_start|>2<|output_end|>2 sets of 9?
+    """
+    count = 4
+    for i in range(2):
+        if (count % 2 != 0):
+            count += 1
+    return count
+```
+====================================================================================================
+arithmetic/3da-1444 | correct=False
+--- question:
+What is 550 plus 194?
+--- generation:
+Let's say the total number of people who live at 550+194 is 550+194
+The total number of people who live at 550+194 is 550+194
+The 550+194+550 = <|python_start|>550+194+550<|python_end|><|output_start|>1294<|output_end|>1294
+#### 1294

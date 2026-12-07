@@ -1,0 +1,22 @@
+Autodetected device type: cuda
+Model: sft:d12_baseline_s1_nochat | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [640/638] running accuracy 3.75% | 20s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:   1.00%  (n=200)
+             math/arithmetic:  14.00%  (n=200)
+             math/gsm8k_easy:   2.72%  (n=147)
+                 family code:   0.50%
+                 family math:   8.36%
+                 FINAL SCORE:   4.43
+--------------------------------------------------------------------------------
+      inference tokens: mean 406 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 9.31e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 8.520e+15 FLOPs (  0.28% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.031e+18 FLOPs ( 34.36% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 27s
+Wrote results/sweep/d12_baseline_s1_nochat.json

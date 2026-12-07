@@ -1,0 +1,116 @@
+Autodetected device type: cuda
+====================================================================================================
+python_math/FvYyEEH37rh8jEqp | correct=False
+--- question:
+Write a Python function `solution()` that computes and returns the numerical answer to this problem.
+Harold had 229 pineapple. Kari lay hold of some pineapple. Now Harold has 16  pineapple. How many did Kari lay hold ofs?
+--- generation:
+```python
+def solution() -> int:
+    """
+    Harold had 229 pineapple.
+    Kari lay hold of some pineapple.
+    Now Harold has 16  pineapple.
+    How many did Kari lay hold ofs?
+    """
+    pineapple_for_dinner = 16
+    pineapple_for_dinner_per_person = 2
+    result = pineapple_for_dinner / (1/2)
+
+    return result
+```
+====================================================================================================
+python_math/zkwALB4mmsH3qGpq | correct=False
+--- question:
+Write a Python function `solution()` that computes and returns the numerical answer to this problem.
+Reynaldo pick up 9 bags of blackberry . how many blackberry in each bag? If total 46 blackberry Reynaldo  pick up.
+--- generation:
+```python
+def solution() -> int:
+    """
+    Reynaldo pick up 9 bags of blackberry. how many blackberry in each bag?
+    If total 46 blackberry Reynaldo  pick up.
+    """
+    num_bags = 9
+    num_blackberry = 1
+    
+    result = num_bags * num_blackberry
+
+    return result
+```
+====================================================================================================
+python_math/YFX8IXK5dbbZzNVx | correct=False
+--- question:
+Write a Python function `solution()` that computes and returns the numerical answer to this problem.
+Karen snap up 18 bags of blackcurrant . how many blackcurrant in each bag? If total 24 blackcurrant Karen  snap up.
+--- generation:
+```python
+def solution() -> int:
+    """
+    Karen snap up 18 bags of blackcurrant.
+    If total 24 blackcurrant Karen  snap up.
+    """
+    num_bags = 18
+    
+    total_blackcurrant = 24
+    
+    num_blackcurrant = total_blackcurrant - num_bags
+    
+    result = num_blackcurrant
+
+    return result
+```
+====================================================================================================
+python_math/pJGXWjkqAdgW0s4e | correct=False
+--- question:
+Write a Python function `solution()` that computes and returns the numerical answer to this problem.
+Susan pick up 5 bags of Pen . how many Pen in each bag? If total 34 Pen Susan  pick up.
+--- generation:
+```python
+def solution() -> int:
+    '''
+    Susan pick up 5 bags of Pen.
+    If total 34 Pen Susan  pick up.
+    result = 5*34
+    return result
+```
+====================================================================================================
+python_math/iKALV3W67P6wjf2r | correct=True
+--- question:
+Write a Python function `solution()` that computes and returns the numerical answer to this problem.
+Earl has 109 Marbles. Joseph gave him 71 more. How many Marbles does Earl have total?
+--- generation:
+```python
+def solution() -> int:
+    """
+    Earl has 109 Marbles.
+    Joseph gave him 71 more.
+    How many Marbles does Earl have total?
+    """
+    marbles = 109
+    marbles = marbles + 71
+    result = marbles
+
+    return result
+```
+====================================================================================================
+python_math/z7SFsyI0EyrXAeQ2 | correct=False
+--- question:
+Write a Python function `solution()` that computes and returns the numerical answer to this problem.
+Travis wants to share 579 coconuts among 6 friends. How many would each friend come by?
+--- generation:
+```python
+def solution() -> int:
+    """
+    Travis wants to share 579 x 6 = <|python_start|>579*6<|python_end|><|output_start|>3474<|output_end|>3474.
+    How many would each friend come by?
+    """
+    total_cocoons = 3474
+    friends = 6
+    
+    each_friend = total_cocoons // friends
+    
+    result = each_friend
+
+    return result
+```
