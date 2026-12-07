@@ -1,0 +1,19 @@
+host=kl014 gpus=1 base=/scratch/taj/nanochat script=runs/inspect.sh commit=c79837a
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+2026-12-07 10:01:13,795 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-07 10:01:13,797 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/taj/nanochat/chatsft_checkpoints/d12_baseline_s8_tgbig with step 84
+2026-12-07 10:01:14,226 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+wrote results/inspect/d12_baseline_s8_tgbig_arithmetic.txt (2/5 correct)
+2026-12-07 10:01:23,299 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-07 10:01:23,300 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/taj/nanochat/chatsft_checkpoints/d12_baseline_s8_tgbig with step 84
+2026-12-07 10:01:23,676 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+wrote results/inspect/d12_baseline_s8_tgbig_mbpp_easy.txt (0/5 correct)
+2026-12-07 10:01:50,014 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-07 10:01:50,015 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/taj/nanochat/chatsft_checkpoints/d12_baseline_s9_meta with step 97
+2026-12-07 10:01:50,410 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+wrote results/inspect/d12_baseline_s9_meta_arithmetic.txt (1/5 correct)
+2026-12-07 10:02:00,269 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-07 10:02:00,270 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/taj/nanochat/chatsft_checkpoints/d12_baseline_s9_meta with step 97
+2026-12-07 10:02:00,643 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+wrote results/inspect/d12_baseline_s9_meta_mbpp_easy.txt (0/5 correct)
