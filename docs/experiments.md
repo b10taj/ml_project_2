@@ -53,7 +53,16 @@ Findings so far:
   **At a fixed SFT budget, data diversity beats repetition.**
 - MetaMathQA (s9 vs s8): gsm8k_easy 4.1 -> 11.6 (+7.5, ~3 standard errors) but arithmetic 13.0 -> 1.0. Same pattern
   as smoltalk: a source that answers in prose without the calculator ("The answer is: X") makes the model stop
-  using the tool on bare arithmetic questions (s11 too: arithmetic 3.0). (To verify with `runs/inspect.sh`.)
+  using the tool on bare arithmetic questions (s11 too: arithmetic 3.0). **Confirmed** by `runs/inspect.sh`
+  (job 5224173, `results/inspect/d12_baseline_s9_meta_arithmetic.txt`): on "What is 34 plus 35?" s9 copies the
+  MetaMathQA template ("Let's assume the number of ... is x", invented algebra, "The answer is: 1"), with no
+  calculator call in any of the 5 samples.
+- mbpp_easy stays at 0-2% in every run. Full generations (s8, `results/inspect/d12_baseline_s8_tgbig_mbpp_easy.txt`):
+  the **format is right** (```python block, correct function name, MBPP style `test_tup`/`res`) but the **code is
+  wrong**: the signature often does not match the test call (`insert_element(test_tup)` for a 2-argument call,
+  `check_type(test_str, K)` for a 1-argument call), undefined variables (`n`, `l`), nonsense logic. So it is not a
+  formatting problem that SFT can fix: the base model (fineweb only, no code) does not know enough Python. Magicoder
+  in SFT did not help (s10). This points to **code in the pretraining mixture** (codeparrot).
 - Magicoder (s10 vs s8): every change within noise (score 15.08 vs 14.42), mbpp still ~2%, for +60% SFT compute.
 - More unique TinyGSM pays (s8 -> s12/s13: 84K -> 168K/200K problems): python_math 39.5 -> ~50, score 14.4 -> ~18.5
   (mean of 2 runs each), for +0.6% of B. s12 vs s13 is within noise (168K vs 200K). Next: the whole first shard
