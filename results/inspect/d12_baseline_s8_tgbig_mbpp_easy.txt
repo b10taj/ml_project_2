@@ -1,0 +1,75 @@
+Autodetected device type: cuda
+====================================================================================================
+mbpp_easy/62 | correct=False
+--- question:
+Write a python function to find smallest number in a list.
+Your code should pass this test:
+assert smallest_num([10, 20, 1, 45, 99]) == 1
+--- generation:
+```python
+def smallest_num(numbers):
+    if (numbers[0] == numbers[1]):
+        return
+    i = 2
+    while (i * numbers[i] <= numbers[0]):
+        if (numbers[1] == numbers[i]):
+            return i
+    return n
+```
+====================================================================================================
+mbpp_easy/251 | correct=False
+--- question:
+Write a function that takes in a list and an element and inserts the element before each element in the list, and returns the resulting list.
+Your code should pass this test:
+assert insert_element(['Red', 'Green', 'Black'] ,'c')==['c', 'Red', 'c', 'Green', 'c', 'Black']
+--- generation:
+```python
+def insert_element(test_tup):
+  res = F'{ insert_element(test_tup)}'
+  return (res) 
+```
+====================================================================================================
+mbpp_easy/298 | correct=False
+--- question:
+Write a function to find the nested list elements which are present in another list.
+Your code should pass this test:
+assert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]
+--- generation:
+```python
+def intersection_nested_lists(list1):
+    if l == 0:
+        return 0
+    else:
+        return 1
+```
+====================================================================================================
+mbpp_easy/222 | correct=False
+--- question:
+Write a function to check if all the elements in tuple have same data type or not.
+Your code should pass this test:
+assert check_type((5, 6, 7, 3, 5, 6) ) == True
+--- generation:
+```python
+def check_type(test_str, K):
+  res = False
+  for ele in test_str:
+    if ele in test_str:
+      res = True
+      break
+  return (res) 
+```
+====================================================================================================
+mbpp_easy/495 | correct=False
+--- question:
+Write a function to remove lowercase substrings from a given string by using regex.
+Your code should pass this test:
+assert remove_lowercase('KDeoALOklOOHserfLoAJSIskdsf') == 'KDALOOOHLAJSI'
+--- generation:
+```python
+import re
+def remove_lowercase(text):
+    for the in string:
+        if re.search([\split] into text):
+            return ('KDeoALOklOOHserfLoAJSIskdsf')
+    return ('KDeoALOklOOHserfLoAJSIskdsf')/str('KDeoALOklOOHserfLoAJSIskdsf')
+```

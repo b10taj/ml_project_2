@@ -1,0 +1,52 @@
+Autodetected device type: cuda
+====================================================================================================
+arithmetic/2ds-458 | correct=False
+--- question:
+What is 59 minus 55?
+--- generation:
+Let x be the number of years in 59-55 range.
+We know that 59 - x = 2x - 6x
+Substituting the first equation into the second equation, we get 2x - 6x = 2x - 6x
+Combining like terms, we get 3x - 6x = 2x - 6x
+Adding 2 to both sides, we get 3x = 60
+Dividing both sides by 3, we get x = 15
+#### 15
+====================================================================================================
+arithmetic/2da-34 | correct=False
+--- question:
+What is 34 plus 35?
+--- generation:
+Let X be the number of34 +35.
+The number of35 is the number of34+35.
+The equation is X + 35(X) + 34 = 34.
+Combining like terms, we get X*35 = 34.
+Dividing both sides by 35, we get X = 35.
+#### 35
+====================================================================================================
+arithmetic/2ds-1192 | correct=False
+--- question:
+What is 70 minus 20?
+--- generation:
+Let x be the number of years in 70-20 range.
+We have 70-20 + x = 70-20 + x + 2x = 70-20
+We change this value to get the number of years in 70-20 range(70-20 + 2x=70-20)
+2x=70-20
+The value of x, which is the number of years in range(70-20 + 2x=70-20) is 70-20
+#### 70
+====================================================================================================
+arithmetic/3da-1456 | correct=True
+--- question:
+What is 753 plus 798?
+--- generation:
+Let X be the number of square root of all the people in all the squares.
+753 + 798 = X + <|python_start|>753+798<|python_end|><|output_start|>1551<|output_end|>1551.
+Combining like terms, we get X*1551 = 1551.
+Dividing both sides by 1551, we get X = 1551.
+#### 1551
+====================================================================================================
+arithmetic/1dc-549 | correct=True
+--- question:
+What is (4 + 7) - 9?
+--- generation:
+Let X be the answer.
+9*X + X - 4*X + 9*X + 4*X + 9*X + 4*X + 9*X + 4*X + 3*X + 3*X + 3*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X + 2*X +

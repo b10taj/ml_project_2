@@ -1,0 +1,79 @@
+Autodetected device type: cuda
+====================================================================================================
+mbpp_easy/62 | correct=False
+--- question:
+Write a python function to find smallest number in a list.
+Your code should pass this test:
+assert smallest_num([10, 20, 1, 45, 99]) == 1
+--- generation:
+```python
+def smallest_num(numbers):
+    if (numbers[0] == numbers[1]):
+        return smallest_num
+    return smallest_num
+```
+====================================================================================================
+mbpp_easy/251 | correct=False
+--- question:
+Write a function that takes in a list and an element and inserts the element before each element in the list, and returns the resulting list.
+Your code should pass this test:
+assert insert_element(['Red', 'Green', 'Black'] ,'c')==['c', 'Red', 'c', 'Green', 'c', 'Black']
+--- generation:
+```python
+def insert_element(test_tup):
+  res = ['{x} for x in tup(', tup1) for s in tup(',')]
+  return (res) 
+```
+====================================================================================================
+mbpp_easy/298 | correct=False
+--- question:
+Write a function to find the nested list elements which are present in another list.
+Your code should pass this test:
+assert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]
+--- generation:
+```python
+def intersection_nested_lists(list1,list2):
+    nested_lists = [el for n in list1 if len(list1)]
+    for n in list2:
+        nested_lists = [list1 for n in list2 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [list1 for n in list1 if len(list1)]
+        nested_lists = [
+====================================================================================================
+mbpp_easy/222 | correct=False
+--- question:
+Write a function to check if all the elements in tuple have same data type or not.
+Your code should pass this test:
+assert check_type((5, 6, 7, 3, 5, 6) ) == True
+--- generation:
+```python
+def check_type(test_type, test_type):
+  res = all(ele in tuple for ele in test_type)
+  return (res) 
+```
+====================================================================================================
+mbpp_easy/495 | correct=False
+--- question:
+Write a function to remove lowercase substrings from a given string by using regex.
+Your code should pass this test:
+assert remove_lowercase('KDeoALOklOOHserfLoAJSIskdsf') == 'KDALOOOHLAJSI'
+--- generation:
+```python
+import re
+def remove_lowercase(text):
+  for match in re.finditer(r"\w+ly", text):
+    return ('KDeoALOklOOHserfLoAJSIskdsf')
+```
