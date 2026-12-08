@@ -1,0 +1,8 @@
+{
+  "comment": "A mixture with a heavy weight on web data.",
+  "sources": {
+    "fineweb": 0.5,
+    "finemath": 0.3,
+    "codeparrot": 0.2
+  }
+}
