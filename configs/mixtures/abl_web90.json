@@ -1,0 +1,8 @@
+{
+  "comment": "Fineweb-dominant with a very small domain dose: 90% web, 5% math pages, 5% code.",
+  "sources": {
+    "fineweb": 0.9,
+    "finemath": 0.05,
+    "codeparrot": 0.05
+  }
+}
