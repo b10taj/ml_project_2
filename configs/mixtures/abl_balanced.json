@@ -1,0 +1,8 @@
+{
+  "comment": "A balanced mixture of web, math, and code data.",
+  "sources": {
+    "fineweb": 0.4,
+    "finemath": 0.3,
+    "codeparrot": 0.3
+  }
+}

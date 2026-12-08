@@ -1,0 +1,7 @@
+{
+  "comment": "Single factor: web plus math pages only (no code).",
+  "sources": {
+    "fineweb": 0.7,
+    "finemath": 0.3
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "comment": "Single factor: web plus code only (no math pages).",
+  "sources": {
+    "fineweb": 0.7,
+    "codeparrot": 0.3
+  }
+}
