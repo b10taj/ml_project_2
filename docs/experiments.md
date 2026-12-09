@@ -15,8 +15,8 @@ Where things are: this file (curated table + findings); raw results in `results/
 with the training loss curves). Jobs: sweep s0-s2 5223287, inspect 5223606, sweep s8-s11 5223760, s12-s14 twice
 5223858 + 5223905 (the files in `results/sweep/` are from the second run).
 
-**Exploration compute so far** (training FLOPs, for the report): baseline pretraining 1.022e18 + 16 SFT runs
-(baseline, s0-s2, s6-s14, s12-s14 again) 6.837e17 = **1.706e18** (smoke test and evaluation negligible).
+**Exploration compute so far** (training FLOPs, for the report): baseline pretraining 1.022e18 + 18 SFT runs
+(baseline, s0-s2, s6-s16, s12-s14 again) 9.162e17 = **1.938e18** (smoke test and evaluation negligible).
 
 | Tag | SFT mixture (source:epochs) | Hypothesis | mbpp | py_math | arith | gsm8k | Score | C_SFT (% B) |
 |---|---|---|---|---|---|---|---|---|
@@ -33,6 +33,8 @@ with the training loss curves). Jobs: sweep s0-s2 5223287, inspect 5223606, swee
 | s12_tg2x | gsm8k:16,mbpp:32,tinygsm_big:0.84 | more unique TinyGSM (~168K) | 0.0 | 47.0 / 52.0 | 17.0 / 18.5 | 7.5 | 17.87 / 19.53 | 1.68 |
 | s13_tgfull | gsm8k:16,mbpp:32,tinygsm_big:1 | all 200K TinyGSM built | 0.0 | 52.0 / 48.5 | 19.0 / 12.0 | 6.8 | 19.45 / 17.21 | 1.88 |
 | s14_meta_small | s8 + metamathqa:0.05 (5K) | small MetaMathQA dose | 1.1 | 44.0 / 34.0 | 6.0 / 10.0 | 5.4 | 14.14 / 12.64 | 1.16 |
+| s15_tgxl_half | gsm8k:16,mbpp:32,tinygsm_xl:0.5 | ~340K unique TinyGSM | 1.1 | 64.0 | 12.0 | 11.6 | **22.17** | 2.77 |
+| s16_tgxl_full | gsm8k:16,mbpp:32,tinygsm_xl:1 | all 679K TinyGSM of shard 1 | 2.2 | 63.0 | 14.5 | 8.8 | 22.14 | 4.98 |
 
 Findings so far:
 - s1's python_math collapse is mostly *too few SFT steps* (smoltalk is ~75% of the SFT tokens): its python_math
@@ -67,4 +69,7 @@ Findings so far:
 - More unique TinyGSM pays (s8 -> s12/s13: 84K -> 168K/200K problems): python_math 39.5 -> ~50, score 14.4 -> ~18.5
   (mean of 2 runs each), for +0.6% of B. s12 vs s13 is within noise (168K vs 200K). Next: the whole first shard
   (~700K, `tinygsm_xl`, s15-s16), to see where it saturates.
+- TinyGSM saturates around 340K problems: s15 (340K) 22.17 vs s16 (679K) 22.14, so doubling the SFT compute
+  (2.8% -> 5.0% of B) buys nothing. **Best SFT recipe so far: s15** (`gsm8k:16,mbpp:32,tinygsm_xl:0.5`), +15 points over
+  the baseline SFT (7.0) on the same base model.
 - 5K MetaMathQA rows (s14, 2 runs) lower arithmetic (13 -> 6/10) with no gsm8k gain: we drop MetaMathQA.
