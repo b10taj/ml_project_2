@@ -20,10 +20,14 @@ if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPRO
 NAMES=(
     r1_both     # 1e7 math + 1e7 code tokens (~0.7% of B): does RL help at all?
     r2_math     # 2e7 math only: GSM8K reward for gsm8k_easy / arithmetic
+    r3_math4e7  # r2 x2 tokens: does math RL keep paying?
+    r4_math8e7  # r2 x4 tokens (~3.2% of B)
 )
 MIXES=(
     "1e7 1e7"
     "2e7 0"
+    "4e7 0"
+    "8e7 0"
 )
 
 mkdir -p results/rl

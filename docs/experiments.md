@@ -78,3 +78,15 @@ Findings so far:
   script is not the cause; the gap comes from his checkpoint or his built data (md5 check pending with Ilias). Our
   6 control-recipe runs on our base (s12, s13, abl_check, x2 each) average 18.7.
 - 5K MetaMathQA rows (s14, 2 runs) lower arithmetic (13 -> 6/10) with no gsm8k gain: we drop MetaMathQA.
+
+## RL on the best SFT model (`d12_baseline_s15_tgxl_half`, `runs/rl_sweep.sh`, results in `results/rl/`)
+
+| Tag | RL tokens (math / code) | mbpp | py_math | arith | gsm8k | Score | C_RL (% B) |
+|---|---|---|---|---|---|---|---|
+| s15 (no RL) | - | 1.1 | 64.0 | 12.0 | 11.6 | 22.17 | 0 |
+| r1_both | 1e7 / 1e7 | 2.2 | 62.0 | 24.5 | 6.8 | 23.88 | 0.79 |
+| r2_math | 2e7 / 0 | 0.0 | 65.0 | 27.0 | 10.9 | **25.72** | 0.80 |
+
+- RL works and is cheap: math-only RL (GSM8K reward) raises arithmetic 12 -> 27 (+15, ~4 standard errors) for 0.8%
+  of B, python_math unchanged. Code RL (r1) brings nothing on python_math or mbpp at this dose. Single runs.
+  Next: more math RL tokens (r3 4e7, r4 8e7).
