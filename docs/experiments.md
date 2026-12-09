@@ -72,4 +72,9 @@ Findings so far:
 - TinyGSM saturates around 340K problems: s15 (340K) 22.17 vs s16 (679K) 22.14, so doubling the SFT compute
   (2.8% -> 5.0% of B) buys nothing. **Best SFT recipe so far: s15** (`gsm8k:16,mbpp:32,tinygsm_xl:0.5`), +15 points over
   the baseline SFT (7.0) on the same base model.
+- **Control gap with Ilias's series B** (his d12_baseline control: arithmetic 34/33, score 24.19/22.36; ours with
+  the same SFT recipe s13: arithmetic 19/12, score 19.45/17.21). Ilias's exact script (`runs/abl/abl_mix.sh`) run on
+  *our* checkpoint and data (job abl_check, `results/abl_check/`): arithmetic 18.5/15.5, score 20.22/17.96. So the
+  script is not the cause; the gap comes from his checkpoint or his built data (md5 check pending with Ilias). Our
+  6 control-recipe runs on our base (s12, s13, abl_check, x2 each) average 18.7.
 - 5K MetaMathQA rows (s14, 2 runs) lower arithmetic (13 -> 6/10) with no gsm8k gain: we drop MetaMathQA.
