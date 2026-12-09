@@ -86,7 +86,11 @@ Findings so far:
 | s15 (no RL) | - | 1.1 | 64.0 | 12.0 | 11.6 | 22.17 | 0 |
 | r1_both | 1e7 / 1e7 | 2.2 | 62.0 | 24.5 | 6.8 | 23.88 | 0.79 |
 | r2_math | 2e7 / 0 | 0.0 | 65.0 | 27.0 | 10.9 | **25.72** | 0.80 |
+| r3_math4e7 | 4e7 / 0 | 0.0 | 64.0 | 18.5 | 13.6 | 24.03 | 1.69 |
+| r4_math8e7 | 8e7 / 0 | 0.0 | 62.0 | 14.5 | 14.3 | 22.70 | 3.09 |
 
 - RL works and is cheap: math-only RL (GSM8K reward) raises arithmetic 12 -> 27 (+15, ~4 standard errors) for 0.8%
   of B, python_math unchanged. Code RL (r1) brings nothing on python_math or mbpp at this dose. Single runs.
-  Next: more math RL tokens (r3 4e7, r4 8e7).
+- More math RL is worse: arithmetic peaks at 2e7 tokens (27) then falls back (18.5, 14.5) while gsm8k_easy keeps
+  rising slowly (10.9 -> 14.3). RL on GSM8K over-specialises to word problems and erodes the bare-arithmetic skill
+  that SFT on TinyGSM gave. Optimum is <= 2e7 math tokens (<1% of B). Next: r5 (1e7) and r6 (r2 replicate).

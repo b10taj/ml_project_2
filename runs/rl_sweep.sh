@@ -22,12 +22,16 @@ NAMES=(
     r2_math     # 2e7 math only: GSM8K reward for gsm8k_easy / arithmetic
     r3_math4e7  # r2 x2 tokens: does math RL keep paying?
     r4_math8e7  # r2 x4 tokens (~3.2% of B)
+    r5_math1e7  # r2 /2: is the arithmetic peak below 2e7?
+    r6_math2e7b # replicate of r2 (noise)
 )
 MIXES=(
     "1e7 1e7"
     "2e7 0"
     "4e7 0"
     "8e7 0"
+    "1e7 0"
+    "2e7 0"
 )
 
 mkdir -p results/rl
