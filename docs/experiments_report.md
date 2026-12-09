@@ -1,7 +1,8 @@
 # Experiments report (working document for the final report)
 
-Status: Dec 8, 2026. Covers every experiment run so far: **series A**, SFT-recipe ablations on the baseline base model
-(Badis, curated log in [experiments.md](experiments.md)), and **series B**, pretraining data-mix ablations (Ilias).
+Status: Dec 9, 2026. Covers every experiment run so far: **series A**, SFT-recipe ablations on the baseline base model
+(Badis, curated log in [experiments.md](experiments.md)), and **series B**, pretraining data-mix ablations (Ilias;
+10 mixes plus the fineweb-only control).
 All numbers are on the validation suite (`data/val`, 638 problems) with the official solver (greedy, 512 tokens).
 Score = mean of the 4 subset accuracies (= 0.5 math + 0.5 code).
 
@@ -9,14 +10,18 @@ Score = mean of the 4 subset accuracies (= 0.5 math + 0.5 code).
 
 1. **No pretraining mix significantly beats fineweb-only** under the frozen SFT recipe (series B, section 4). The
    control scores 23.28; the best mix (web_heavy) scores 24.81 (+1.5, 95% CI [-0.8, +4.0] from problem sampling alone).
-   Seven of the eight mixes are nominally *below* the control.
-2. **Domain data redistributes accuracy instead of adding it.** Compared with the control, every mix with math/code
-   pages raises gsm8k_easy (+1 to +8.5), python_math (up to +5.8) and mbpp_easy (up to +4.4), but loses 2 to 23 points
-   on arithmetic, which is 25% of the score.    The code family improves in 6 of 8 mixes (+2.2 to +4.8); the math family
-   drops in 7 of 8.
-3. **Run-to-run noise is as large as most effects.** Two SFTs of the same base differ by 1.7 points on average (max
-   2.8) in score and up to 6.5 points on arithmetic. The *pretraining* noise (rerunning the same mix) is not yet
-   measured. This is the main gap before choosing the final mix.
+   Nine of the ten mixes are nominally *below* the control, and the spread of all 11 base models (sd 1.9 points) is
+   only about twice what SFT noise alone would give.
+2. **Domain data redistributes accuracy instead of adding it.** Compared with the control, mixes with math/code
+   pages tend to raise gsm8k_easy (+1 to +8.5, 9 of 10 mixes), python_math (up to +5.8) and mbpp_easy (up to +4.4), but
+   lose 2 to 23 points on arithmetic (all 10 mixes), which is 25% of the score. The code family improves in 7 of 10
+   mixes (+0.2 to +4.8); the math family drops in 9 of 10.
+3. **Run-to-run noise is as large as most effects, and pretraining noise looks large.** Two SFTs of the same base
+   differ by 1.5 points on average (max 2.8) in score and up to 6.5 points on arithmetic. The web-share sweep (new, 4.5)
+   is non-monotone: 0.6 web scores 24.81, 0.8 scores **18.30**, 0.9 scores 22.12, 1.0 scores 23.28. The 0.8 run has a
+   normal training curve (final loss 3.160, between its neighbours 3.135 and 3.176), so the 5-point dip is best explained
+   by pretraining/SFT chaos on arithmetic (14.0 vs 29.5 to 33.5 for its neighbours), not by the mix. The *pretraining*
+   noise (rerunning the same mix) is still not measured and is the main gap before choosing the final mix.
 4. **Data volume is a constraint.** Mixes with a large share of codeparrot or finemath already repeat those sources at
    1.32B tokens (codeparrot up to 3 epochs, finemath up to 2). At the final token budget the repetition will be
    worse.
@@ -43,10 +48,12 @@ unexplained 5-point gap between these two controls.
 
 Statistical caveats used throughout:
 - **Sampling error** of one subset (n = 91 to 200) is up to about +/-3.5 points (one problem = 0.5 to 1.1 points).
-- **SFT noise**: from series B, the sd of one run's score around its base's mean is about 1.3 points; the mean of 2 runs
-  has about 0.9. The two runs share the same base, so SFT replication says nothing about pretraining noise.
-- **Pretraining noise**: not measured yet. A paired comparison of two models is only trusted when the difference
-  exceeds roughly 3 points of score, or when it is large on a subset and consistent across several mixes.
+- **SFT noise**: from series B (11 bases), the sd of one run's score around its base's mean is about 1.2 points; the
+  mean of 2 runs has about 0.8. The two runs share the same base, so SFT replication says nothing about pretraining noise.
+- **Pretraining noise**: not measured by a direct replicate yet. Indirect evidence: web80 sits 4 to 6 points below its
+  web-share neighbours (web_heavy, web90, control) without any sign of a bad training run. A paired comparison of two
+  models is only trusted when the difference exceeds roughly 4 to 5 points of score, or when it is large on a subset
+  and consistent across several mixes.
 - The bootstrap intervals below resample *problems* only, so they are lower bounds on the true uncertainty.
 - Pretraining `val_bpb` is measured on each run's own mixture validation split, so it is **not comparable across
   mixes** and is reported only as a training sanity check.
@@ -58,9 +65,9 @@ Statistical caveats used throughout:
 | Series A: baseline pretraining | 1 | 1.022e18 | 40.6 min |
 | Series A: 16 SFT runs | 16 | 6.837e17 (from experiments.md) | fill from `sacct` |
 | Series B: control re-SFT (d12_baseline) | 2 SFT | 1.13e17 | fill from `sacct` |
-| Series B: 8 pretrainings | 8 | 8.179e18 | 324.6 min total = 21.6 GPU-hours |
-| Series B: 16 SFT (8 bases x 2) | 16 | 9.02e17 | fill from `sacct` (a few minutes each, evaluation 15 s) |
-| **Total exploration so far** | | **about 1.09e19** (3.6x B) | **about 22 GPU-h pretraining + SFT/eval time** |
+| Series B: 10 pretrainings | 10 | 1.022e19 | 405.3 min total = 27.0 GPU-hours |
+| Series B: 20 SFT (10 bases x 2) | 20 | 1.128e18 | fill from `sacct` (a few minutes each, evaluation 15 s) |
+| **Total exploration so far** | | **about 1.32e19** (4.4x B) | **about 27 GPU-h pretraining + SFT/eval time** |
 
 Per-run budget share of a submission built from these models: `C_total = 1.079e18`, 35.96% of B, status OK.
 GPU-hours for SFT and Badis's runs: `sacct -u $USER -S 2026-12-07 --format=JobID,JobName,Elapsed,AllocTRES%30`.
@@ -99,10 +106,12 @@ Decision carried into series B: SFT = s13 (`gsm8k:16,mbpp:32,tinygsm_big:1`). Op
   - H1: math pages raise gsm8k_easy and arithmetic.
   - H2: code raises python_math and mbpp_easy.
   - H3: pure domain data without web text (no_web) loses general language ability and hurts after SFT.
+  - H4 (added after the first 8 runs): a small domain dose on top of mostly web text (0.8/0.1/0.1, 0.9/0.05/0.05)
+    keeps the control's arithmetic and still gains on gsm8k/python_math/mbpp, i.e. the score is monotone in web share.
 - **Artifacts.** Mixtures `configs/mixtures/abl_*.json`; runner `runs/abl/abl_mix.sh`, submission
   `runs/abl/submit.sh`, summary `runs/abl/summary.sh`; results `results/abl/<tag>_pretrain.log`,
-  `results/abl/<tag>_sft{1,2}.{txt,json,jsonl}`. Jobs 5237557 to 5237564 (control job: fill). Commits `9cebd27`,
-  `e5b907c`, `4d1ffec`, `2847c98`.
+  `results/abl/<tag>_sft{1,2}.{txt,json,jsonl}`.   Jobs 5237557 to 5237564 (first 8 mixes; control and web80/web90 job IDs: fill). Commits `9cebd27`,
+    `e5b907c`, `4d1ffec`, `2847c98`, `75b4879`, `a915056`.
 - **Reproduce one run:** `MIX=abl_web_heavy sbatch --job-name=abl_web_heavy --gpus=4 --cpus-per-task=32 --time=01:30:00 runs/slurm_kuma.sh runs/abl/abl_mix.sh`;
   control: `bash runs/abl/submit.sh --control`. Needs the sources of `configs/data/team_v1.json` built first.
 
@@ -121,6 +130,8 @@ Weights are token proportions fineweb / finemath / codeparrot. Subset columns ar
 | B6 | d12_fm30 | .7 / .3 / 0 | 20.24 | 20.96 | 20.60 | 1.65 | 51.50 | 17.00 | 12.24 | 14.62 | 26.57 |
 | B7 | d12_balanced | .4 / .3 / .3 | 20.50 | 19.50 | 20.00 | 0.55 | 51.50 | 18.75 | 9.18 | 13.97 | 26.02 |
 | B8 | d12_cp30 | .7 / 0 / .3 | 20.61 | 18.35 | 19.48 | 1.10 | 56.25 | 12.75 | 7.82 | 10.29 | 28.67 |
+| B9 | d12_web90 | .9 / .05 / .05 | 22.29 | 21.94 | 22.12 | 0.55 | 50.25 | 29.50 | 8.16 | 18.83 | 25.40 |
+| B10 | d12_web80 | .8 / .1 / .1 | 18.84 | 17.76 | **18.30** | 1.65 | 50.75 | 14.00 | 6.80 | 10.40 | 26.20 |
 
 Difference to the control (percentage points, mean of 2 runs). The CI is a paired bootstrap over problems (2,000
 resamples), so it ignores training noise.
@@ -135,6 +146,8 @@ resamples), so it ignores training noise.
 | B6 fm30 | -2.68 | [-5.18, +0.01] | +1.1 | -0.75 | -16.5 | +5.4 |
 | B7 balanced | -3.28 | [-5.68, -0.83] | 0.0 | -0.75 | -14.8 | +2.4 |
 | B8 cp30 | -3.80 | [-5.99, -1.51] | +0.6 | +4.0 | -20.8 | +1.0 |
+| B9 web90 | -1.16 | [-3.67, +1.29] | 0.0 | -2.0 | -4.0 | +1.4 |
+| B10 web80 | -4.98 | [-7.55, -2.56] | +1.1 | -1.5 | -19.5 | 0.0 |
 
 Pretraining facts (all runs: 2,520 steps, 1,321,205,760 tokens, 1.022e18 FLOPs, 2.7 GPU-hours, MFU about 29%).
 Tokens per source are mixture weight x 1.32B; "epochs" is the per-source counter at the last step (>1 means repetition).
@@ -150,6 +163,8 @@ Tokens per source are mixture weight x 1.32B; "epochs" is the per-source counter
 | B6 | 925 / 396 / - | 1 / 1 / - | 2.902 | 0.9918 | 40.5 |
 | B7 | 529 / 396 / 396 | 1 / 1 / 1 | 2.563 | 0.9658 | 40.3 |
 | B8 | 925 / - / 396 | 1 / - / 1 | 3.008 | 1.0037 | 40.6 |
+| B9 | 1189 / 66 / 66 | 1 / 1 / 1 | 3.135 | 1.0084 | 40.2 |
+| B10 | 1057 / 132 / 132 | 1 / 1 / 1 | 3.160 | 1.0055 | 40.5 |
 
 Per-experiment conclusions:
 
@@ -181,12 +196,30 @@ Per-experiment conclusions:
   control (CI excludes 0, though only for sampling noise).
 - **B8 cp30 (.7/0/.3), single factor code.** Code alone: python_math +4.0, mbpp +0.6, gsm8k_easy +1.0, arithmetic
   -20.8. Supports H2 only for python_math and is the worst score. Two runs differ by 2.3.
+- **B9 web90 (.9/.05/.05).** 22.12 (-1.2, CI [-3.7, +1.3]), statistically tied with the control. Almost the control's
+  profile: arithmetic 29.5 (-4.0), python_math 50.25 (-2.0), gsm8k_easy 8.2 (+1.4), mbpp 0.55 (the same single problem
+  as the control). A 5% dose of math and code is too small to move any subset beyond noise. Its two SFT runs agree
+  (22.29 / 21.94). Arithmetic outputs hit the token limit more often (16.8% vs 12.2%).
+- **B10 web80 (.8/.1/.1).** The worst score of all (18.30, -5.0, CI [-7.6, -2.6]), with no gain anywhere: gsm8k_easy
+  6.8 (= control), python_math 50.75, mbpp 1.65 (3 problems), and arithmetic 14.0 (-19.5). Pooled by type, arithmetic
+  is low on every operation (2-digit addition 12% vs 42% for the control). Training was normal (final loss 3.160, 40.5
+  min), and both SFT runs agree (18.84 / 17.76), so this is a property of this *base model*, not SFT noise. Since its
+  mix lies between web90 (22.1) and web_heavy (24.8), which both do well, **H4 is rejected as a mix effect and the dip
+  is most plausibly pretraining-seed variance** (different data order and kernel non-determinism give a different
+  base). Direct test: rerun pretraining of web80 (section 5).
 
 ### 4.3 Cross-experiment analysis
 
-- **Where the gains are.** gsm8k_easy rises with any domain data (+1.0 to +8.5), so does python_math in 5 of 8 mixes
-  (+3.5 to +5.75).   mbpp_easy rises to 3.9 to 5.0 (4 to 8 distinct problems of 91 solved across the two runs) only with mixes that
-    have at least 0.4 finemath together with codeparrot (B2, B4, B5). Single-factor mixes (B6, B8) and B7 do not.
+- **Web-share sweep.** Score by web share: 0.2 (code_heavy, math_heavy) 21.6-22.2; 0.4 (balanced) 20.0; 0.6
+  (web_heavy) **24.8**; 0.8 (web80) **18.3**; 0.9 (web90) 22.1; 1.0 (control) 23.3. There is no trend: the sd across
+  these points (about 2.1) is about 2.5x the SFT noise of a mean of 2 runs, and the two extremes of the range (0.6
+  and 0.8) are adjacent mixes. Conclusion: at this scale the mix effect on
+  the score is smaller than the base-to-base variation; do not claim a ranking among mixes.
+- **Where the gains are.** gsm8k_easy rises with domain data in 9 of 10 mixes (+1.0 to +8.5; no change for web80),
+  and python_math in 5 of 10 (+3.5 to +5.75; all of them with at least 0.2 code or finemath).
+  mbpp_easy rises to 3.9 to 5.0 (4 to 8 distinct problems of 91 solved across the two runs) only with mixes that
+  have at least 0.4 finemath together with codeparrot (B2, B4, B5). Single-factor mixes (B6, B8), B7 and the
+  low-dose mixes (B9, B10) do not.
 - **Where the losses are.** Arithmetic falls by 2 (B1) to 23 points (B4) in every mix. The saved outputs are bare
   `#### <number>` answers with 100% `####` usage and no visible calculator tokens (special tokens are stripped, so
   tool use cannot be counted from the files). Per-type breakdown (pooled over both SFTs): the control is strongest on
@@ -197,16 +230,21 @@ Per-experiment conclusions:
   pretraining replicate (5.1) to decide.
 - **H1 (math pages -> gsm8k and arithmetic):** gsm8k yes (fm30 +5.4, math_heavy +6.5), arithmetic no (negative).
   **H2 (code -> python_math and mbpp):** python_math partly (cp30 +4.0), mbpp no. **H3:** rejected (B2).
-- **Truncation.** Arithmetic outputs hit the 512-token limit in 4 to 12% of problems (control 12.2%, web_heavy 12.0%,
-  mental 4.2%), i.e. loops; truncation is not what separates the mixes.
+- **Truncation.** Arithmetic outputs hit the 512-token limit in 4 to 17% of problems (control 12.2%, web_heavy 12.0%,
+  web90 16.8%, web80 9.0%, mental 4.2%), i.e. loops; truncation is not what separates the mixes (web80 has the
+  fewest of the low-arithmetic mixes yet the lowest arithmetic).
 - **Family summary.** Only web_heavy matches the control's math family (20.34 vs 20.15) while also gaining on code
   (29.3 vs 26.4); the best code families are math_heavy (31.2) and no_web (30.8) but at a large math cost. Choosing
   between web_heavy and fineweb-only needs the replicate of section 5.
 
 ### 4.4 Threats to validity
 
-- Pretraining noise unmeasured; one pretraining per mix; SFT replicates share a base (correlated).
+- Pretraining noise unmeasured by a direct replicate; one pretraining per mix; SFT replicates share a base
+  (correlated). The web80 result suggests base-to-base variation of 3 to 5 points in score, mostly through arithmetic.
 - Control discrepancy (4.2) shows SFT noise may be about 3 points.
+- Arithmetic (25% of the score) is dominated by whether the model stops after a short answer, a behavior that varies a
+  lot between runs, so it can swamp the mix signal in the score. Subset-level evidence (gsm8k_easy, python_math) is
+  more informative for the mix question than the aggregate.
 - Selection on the 638-problem validation suite (4 subsets, 91 to 200 problems each) risks picking a lucky mix; the
   hidden test has the same subsets.
 - Repetition (epochs >1 in B2, B3, B4) confounds "mix" with "repeated data".
@@ -217,19 +255,102 @@ Per-experiment conclusions:
 
 | Prio | Experiment | Why | Cost |
 |---|---|---|---|
-| 1 | Re-run pretraining of the control and web_heavy (and one of no_web/math_heavy), same SFT, 2 SFTs each | measures pretraining noise; decides whether B1 beats B0 | 3 x about 50 min on 4 GPUs |
+| 1 | Re-run pretraining of **web80** (the outlier), web_heavy and the control, same SFT, 2 SFTs each (new tags, e.g. `TAG=d12_web80_r2`) | measures pretraining noise; decides whether B1 beats B0 and whether B10 was a fluke | 3 x about 50 min on 4 GPUs |
 | 2 | Re-run SFT of the control with `runs/sft_sweep.sh` settings | explains the 18.3 vs 23.3 gap | about 15 min |
-| 3 | Fineweb-dominant mixes with a small domain dose: .8/.1/.1 and .9/.05/.05 | results are non-monotone in web share; B1 beats balanced and the control is strong | 2 x about 50 min |
+| 3 | ~~Fineweb-dominant mixes .8/.1/.1 and .9/.05/.05~~ done (B9, B10): no trend | | |
 | 4 | Per-source held-out bpb of all bases on fixed fineweb, finemath and codeparrot validation files | a comparable pretraining signal across mixes | few minutes per model, script to write |
 | 5 | Repetition check at the final budget: tokens per source from the manifests | the final run uses up to 3x more tokens | CPU only |
 | 6 | Free fineweb filter (`language_score`) | optional lever | one data build + run |
-| 7 | Model size sweep d12/d14/d16 at 3e18 with the best mix | choose depth by Dec 12 | proxy runs |
+| 7 | Model size sweep: see section 6 (series C, planned) | choose depth by Dec 12 | about 11 h of 4-GPU time in two stages |
 
 Hand-off to Badis by Dec 12: depth, iterations, mixture file, data config, and the exact `base_train` command, plus the
-expected `C_pretrain`. Currently the evidence points to fineweb-heavy mixtures (0.6 to 1.0 web) rather than a specific domain mix, but this
-needs the priority-1 replicate.
+expected `C_pretrain`. Currently the evidence does not separate mixes: web_heavy (24.8), the control (23.3) and web90 (22.1) are statistically
+tied, and web80 (18.3) is probably a bad draw. Until the priority-1 replicate is done, a safe hand-off is web_heavy
+(.6/.2/.2) or the control, with the caveat that the domain data's real benefit (python_math, gsm8k, mbpp) has to be
+weighed against its arithmetic loss. At 3x more tokens, web_heavy (0.6 web) needs about 1.6B tokens each of finemath
+and codeparrot after cropping, so check the manifests before choosing it.
 
-## 6. What the final report needs from this work
+## 6. Series C: model size versus training length (owner: Ilias, planned, no results yet)
+
+### 6.1 Design
+
+Model size becomes the second varied parameter. Everything else stays as in series B: the same frozen SFT, evaluation,
+seed 42 and batch size (512 sequences, which `base_train`'s auto rule gives for d10 to d16), with the learning rates
+and weight decay left to nanochat's depth scaling. At a fixed pretraining budget, a deeper model sees fewer tokens, so
+"size" and "tokens per parameter" move together (iso-FLOP). F = 6N + 12 n d T, N = 12 n d^2 + V d.
+
+| Depth | Width | N (M) | F (FLOPs/token) | Stage 1 steps / tokens / tok per param | Stage 2 steps / tokens / tok per param |
+|---|---|---|---|---|---|
+| d10 | 640 | 70 | 4.99e8 | 3905 / 2.05B / 29 | not planned (data) |
+| d12 | 768 | 110 | 7.74e8 | 2520 / 1.32B / 12 (exists) | 6778 / 3.55B / 32 |
+| d14 | 896 | 164 | 1.14e9 | 1711 / 0.90B / 5.5 | 4603 / 2.41B / 14.7 |
+| d16 | 1024 | 235 | 1.61e9 | 1211 / 0.64B / 2.7 | 3257 / 1.71B / 7.3 |
+
+- **Stage 1 (proxy, C_pretrain = 1.022e18, 34.1% of B):** the same FLOPs as all series B runs, about 41 min each on 4 L40S.
+  Mixes: the fineweb-only control (clean, no repetition) and `abl_web_heavy` (best nominal mix, tied with the control).
+  New runs: d10, d14, d16 for each mix = 6 runs; the d12 points already exist (`d12_baseline`, `d12_web_heavy`).
+- **Stage 2 (full budget, C_pretrain = 2.75e18, 91.7% of B):** the budget of the final run, leaving 8.3% for SFT
+  (1.9% at d12, 3.9% at d16) and a possible RL stage. Depths d12, d14, d16 on the mix chosen after stage 1. About 109 min each.
+  The steps are from the formula and must be verified against `C_pretrain` of the first ledger.
+- **Why not d8 or d18 and d20?** d8 would need 9.7B tokens (230 tokens per parameter), far beyond the data we have
+  built; d18 and d20 would get 3.9 and 2.1 tokens per parameter at the full budget, which is far from the 12 tokens per
+  parameter nanochat was tuned for.
+- **Commands:** `bash runs/abl/submit_size.sh proxy` (both mixes), `bash runs/abl/submit_size.sh full abl_web_heavy`
+  (`--dry-run` prints the sbatch lines). `runs/abl/abl_mix.sh` now takes `DEPTH` and `DBS`; tags are `d<depth>_<mix>`
+  and `d<depth>_<mix>_full`. Each job also runs the 2 SFT + evaluations and writes `results/abl/<tag>_sft{1,2}.*`.
+
+### 6.2 Hypotheses (declared before running)
+
+- **H5, iso-FLOP optimum at 1.02e18.** The best depth by validation bpb at 1.02e18 is d10 or d12 (12 tokens per
+  parameter at d12 is nanochat's measured optimum), and d16 (2.7 tokens per parameter) is clearly worst.
+- **H6, the optimum moves up with budget.** For compute-optimal training the best parameter count grows roughly as
+  C^0.5 (Hoffmann et al. 2022), so the optimum at 2.75e18 (2.7x more compute) has about 1.6x more parameters than at
+  1.02e18, i.e. d14 if the proxy optimum is d12. Prediction: at the full budget d14 >= d12 > d16 in bpb and score.
+- **H7, capacity-limited subsets benefit from size.** gsm8k_easy and mbpp_easy are capacity-limited (mbpp is about 1% at
+  d12), whereas arithmetic and python_math depend mostly on SFT format, so larger models should raise the former more
+  than the latter, if they see enough tokens.
+- **H8, exploratory: mix and size interact.** Domain mixes repeat finemath and codeparrot when the token count is
+  large; a bigger model needs fewer tokens, so web_heavy's gains over the control (python_math +5.75, gsm8k +2.4 at d12)
+  should not shrink with depth. Weak prior; the noise level can hide it.
+
+### 6.3 Decision rules and how to read the results
+
+- **Primary signal: validation bpb.** For one mixture, val bpb is measured on the same data at every depth, so unlike
+  across mixes it is comparable across depths, and it is much less noisy than the score. Use the isoFLOP curve of
+  `Minimum validation bpb` for each mix (from `results/abl/<tag>_pretrain.log`) to locate the optimum.
+- **Secondary: score and subsets**, mean of 2 SFTs, with the series B noise (sd about 1.2 per SFT run, base-to-base
+  variation of 3 to 5 points seen for web80). Prefer the depth that is best in bpb unless the score differs by more than
+  about 4 points the other way.
+- **SFT cost differs with size** (C_SFT is 1.9% of B at d12, 3.9% at d16 for the same SFT tokens): compare depths on
+  `C_pretrain` for the isoFLOP curve, and report C_total as well.
+- **Weight decay caveat.** `base_train` scales weight decay with the compute-optimal horizon of the model (12 tokens
+  per parameter), not with the steps actually run, so the overtrained d12 at 3.55B tokens uses the d12 value
+  unchanged. That is a possible hidden confound in stage 2, not a controlled variable. If time remains, try
+  `--weight-decay` and `--warmdown-ratio` at the chosen depth.
+- **Data volume (stage 2).** d12 at 3.55B tokens needs about 5.3B document tokens after cropping. Check
+  `train_chars` in `$NANOCHAT_BASE_DIR/data/{fineweb,finemath,codeparrot}/manifest.json` (about 4 characters per token)
+  against 0.8x, 0.2x and 0.2x of that for web_heavy, or the epoch counters in the logs will show the repetition.
+
+### 6.4 Results (fill in as runs finish)
+
+| Tag | Depth | Mix | Steps | Tokens | C_pretrain | Min val bpb | Run 1 | Run 2 | Score | mbpp | py_math | arith | gsm8k |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| d10_baseline | 10 | 1/0/0 | 3905 | 2.05B | 1.022e18 | | | | | | | | |
+| d12_baseline | 12 | 1/0/0 | 2520 | 1.32B | 1.022e18 | 1.0065 | 24.19 | 22.36 | 23.28 | 0.55 | 52.25 | 33.50 | 6.80 |
+| d14_baseline | 14 | 1/0/0 | 1711 | 0.90B | 1.022e18 | | | | | | | | |
+| d16_baseline | 16 | 1/0/0 | 1211 | 0.64B | 1.022e18 | | | | | | | | |
+| d10_web_heavy | 10 | .6/.2/.2 | 3905 | 2.05B | 1.022e18 | | | | | | | | |
+| d12_web_heavy | 12 | .6/.2/.2 | 2520 | 1.32B | 1.022e18 | 0.9954 | 23.42 | 26.20 | 24.81 | 0.55 | 58.00 | 31.50 | 9.18 |
+| d14_web_heavy | 14 | .6/.2/.2 | 1711 | 0.90B | 1.022e18 | | | | | | | | |
+| d16_web_heavy | 16 | .6/.2/.2 | 1211 | 0.64B | 1.022e18 | | | | | | | | |
+| d12_web_heavy_full | 12 | best mix | 6778 | 3.55B | 2.75e18 | | | | | | | | |
+| d14_web_heavy_full | 14 | best mix | 4603 | 2.41B | 2.75e18 | | | | | | | | |
+| d16_web_heavy_full | 16 | best mix | 3257 | 1.71B | 2.75e18 | | | | | | | | |
+
+Estimated cost of series C: stage 1 about 6 x 45 min = 4.5 GPU-wall hours (18 GPU-hours), stage 2 about 3 x 2 h =
+6 wall hours (24 GPU-hours). Add these to the exploration total of section 2.
+
+## 7. What the final report needs from this work
 
 - The two tables of 4.2 (scores and deltas), the compute table of section 2 and the epoch/repetition table.
 - Figures: score per mix with the 2 runs as points and the control as a line; subset bars per mix (shows the
