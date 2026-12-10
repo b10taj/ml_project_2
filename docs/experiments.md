@@ -16,7 +16,9 @@ with the training loss curves). Jobs: sweep s0-s2 5223287, inspect 5223606, swee
 5223858 + 5223905 (the files in `results/sweep/` are from the second run).
 
 **Exploration compute so far** (training FLOPs, for the report): baseline pretraining 1.022e18 + 18 SFT runs
-(baseline, s0-s2, s6-s16, s12-s14 again) 9.162e17 = **1.938e18** (smoke test and evaluation negligible).
+(baseline, s0-s2, s6-s16, s12-s14 again) 9.162e17 + 2 SFT runs of the control check (abl_check) 1.13e17 + 6 RL runs
+(r1-r6) 2.26e17 + the experiment.sh dry run (SFT + RL) 1.07e17 = **2.384e18** (smoke test and evaluation negligible;
+Ilias's series B is in docs/experiments_report.md).
 
 | Tag | SFT mixture (source:epochs) | Hypothesis | mbpp | py_math | arith | gsm8k | Score | C_SFT (% B) |
 |---|---|---|---|---|---|---|---|---|
@@ -88,9 +90,21 @@ Findings so far:
 | r2_math | 2e7 / 0 | 0.0 | 65.0 | 27.0 | 10.9 | **25.72** | 0.80 |
 | r3_math4e7 | 4e7 / 0 | 0.0 | 64.0 | 18.5 | 13.6 | 24.03 | 1.69 |
 | r4_math8e7 | 8e7 / 0 | 0.0 | 62.0 | 14.5 | 14.3 | 22.70 | 3.09 |
+| r5_math1e7 | 1e7 / 0 | 1.1 | 61.5 | 17.0 | 13.6 | 23.30 | 0.38 |
+| r6_math2e7b (= r2) | 2e7 / 0 | 0.0 | 64.5 | 28.5 | 9.5 | **25.63** | 0.79 |
 
 - RL works and is cheap: math-only RL (GSM8K reward) raises arithmetic 12 -> 27 (+15, ~4 standard errors) for 0.8%
   of B, python_math unchanged. Code RL (r1) brings nothing on python_math or mbpp at this dose. Single runs.
 - More math RL is worse: arithmetic peaks at 2e7 tokens (27) then falls back (18.5, 14.5) while gsm8k_easy keeps
   rising slowly (10.9 -> 14.3). RL on GSM8K over-specialises to word problems and erodes the bare-arithmetic skill
-  that SFT on TinyGSM gave. Optimum is <= 2e7 math tokens (<1% of B). Next: r5 (1e7) and r6 (r2 replicate).
+  that SFT on TinyGSM gave.
+- 2e7 math tokens is the optimum: 1e7 (r5) is too little (arith 17), and the replicate r6 reproduces r2 (25.63 vs
+  25.72, arith 28.5 vs 27). RL from the same SFT checkpoint is much less noisy than SFT. **Final RL: 2e7 math, 0 code.**
+- But the RL gain depends on the SFT checkpoint: the `runs/experiment.sh` dry run (below) re-does s15 SFT (22.31,
+  vs 22.17) and the same RL only gives +1.1 (23.37) instead of +3.5. Two full s15+r2 samples: 25.72 and 23.37.
+
+## Final pipeline dry run (`runs/experiment.sh` with SKIP_PRETRAIN=1 on `d12_baseline`, job 5252659, `results/final/`)
+
+SFT s15 -> RL 2e7 math -> evaluate -> check_flops -> make_submission -> evaluate --submission: runs end to end, no
+data warnings. SFT 22.31, RL 23.37, packaged submission 23.87 (same weights; the official solver differs slightly
+from our eval call). C_total 1.130e18 = 37.7% of B, so ~62% of B is left for a bigger pretraining.
