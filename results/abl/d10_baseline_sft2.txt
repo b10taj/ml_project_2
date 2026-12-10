@@ -1,0 +1,23 @@
+Autodetected device type: cuda
+Model: sft:d10_baseline_sft2 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [640/638] running accuracy 28.12% | 14s
+================================================================================
+              code/mbpp_easy:   1.10%  (n=91)
+            code/python_math:  52.00%  (n=200)
+             math/arithmetic:  16.50%  (n=200)
+             math/gsm8k_easy:   4.76%  (n=147)
+                 family code:  26.55%
+                 family math:  10.63%
+                 FINAL SCORE:  18.59
+--------------------------------------------------------------------------------
+      inference tokens: mean 177 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 2.54e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 3.639e+16 FLOPs (  1.21% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.059e+18 FLOPs ( 35.29% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 32s
+Wrote results/abl/d10_baseline_sft2.json
+Wrote results/abl/d10_baseline_sft2.jsonl
