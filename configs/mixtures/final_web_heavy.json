@@ -1,0 +1,8 @@
+{
+  "comment": "Candidate final mixture (series C stage 2): the web_heavy proportions (0.6/0.2/0.2) on the larger sources of configs/data/team_v2.json. Not named abl_* so runs/abl/submit.sh does not pick it up.",
+  "sources": {
+    "fineweb_xl": 0.6,
+    "finemath_xl": 0.2,
+    "codeparrot_xl": 0.2
+  }
+}

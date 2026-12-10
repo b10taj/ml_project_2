@@ -1,8 +1,9 @@
 # Experiments report (working document for the final report)
 
-Status: Dec 9, 2026. Covers every experiment run so far: **series A**, SFT-recipe ablations on the baseline base model
-(Badis, curated log in [experiments.md](experiments.md)), and **series B**, pretraining data-mix ablations (Ilias;
-10 mixes plus the fineweb-only control).
+Status: Dec 10, 2026. Covers every experiment run so far: **series A**, SFT-recipe ablations on the baseline base model
+(Badis, curated log in [experiments.md](experiments.md)), **series B**, pretraining data-mix ablations (Ilias;
+10 mixes plus the fineweb-only control), and **series C stage 1**, model size at equal FLOPs (Ilias; d10, d12, d14,
+d16 on two mixes).
 All numbers are on the validation suite (`data/val`, 638 problems) with the official solver (greedy, 512 tokens).
 Score = mean of the 4 subset accuracies (= 0.5 math + 0.5 code).
 
@@ -27,6 +28,12 @@ Score = mean of the 4 subset accuracies (= 0.5 math + 0.5 code).
    worse.
 5. (Series A, Badis) At a fixed SFT budget, **diverse SFT data beats repetition** (84K unique TinyGSM instead of 21K x4:
    python_math 17 -> 39.5), and SmolTalk/MetaMathQA-style prose answers suppress calculator use on arithmetic.
+6. (Series C stage 1, section 6) **At 1.02e18 FLOPs the best model size is d12**: validation bpb has its minimum at
+   d12.4 to d12.8 for both mixes (fitted), and d12 has the best score for both. The curve is flat (0.012 bpb across a
+   3.4x range of parameters), and the score advantage of d12 comes mostly from arithmetic.
+7. (Series C stage 1) **web_heavy (.6/.2/.2) beats the fineweb-only control at all four depths** (+4.75, +1.53,
+   +0.37, +3.46 points; mean +2.5), the most consistent evidence so far for a mix effect. Mostly python_math (+0.8 to
+   +18.8) and gsm8k_easy (+2 to +3.4), partly offset by arithmetic (-2 to -4.5 at d12 to d16).
 
 Correction to an earlier chat message: I first compared the mixes with Badis's s13 numbers (about 18.3) and said all
 mixes beat the fineweb-only control. With the control re-run in the same runner (23.28), that is wrong. See 4.2 for the
@@ -67,7 +74,9 @@ Statistical caveats used throughout:
 | Series B: control re-SFT (d12_baseline) | 2 SFT | 1.13e17 | fill from `sacct` |
 | Series B: 10 pretrainings | 10 | 1.022e19 | 405.3 min total = 27.0 GPU-hours |
 | Series B: 20 SFT (10 bases x 2) | 20 | 1.128e18 | fill from `sacct` (a few minutes each, evaluation 15 s) |
-| **Total exploration so far** | | **about 1.32e19** (4.4x B) | **about 27 GPU-h pretraining + SFT/eval time** |
+| Series C stage 1: 6 pretrainings (d10, d14, d16 x 2 mixes) | 6 | 6.134e18 | 244.7 min total = 16.3 GPU-hours |
+| Series C stage 1: 12 SFT (6 bases x 2) | 12 | 9.47e17 | fill from `sacct` |
+| **Total exploration so far** | | **about 2.03e19** (6.8x B) | **about 43 GPU-h pretraining + SFT/eval time** |
 
 Per-run budget share of a submission built from these models: `C_total = 1.079e18`, 35.96% of B, status OK.
 GPU-hours for SFT and Badis's runs: `sacct -u $USER -S 2026-12-07 --format=JobID,JobName,Elapsed,AllocTRES%30`.
@@ -261,7 +270,7 @@ Per-experiment conclusions:
 | 4 | Per-source held-out bpb of all bases on fixed fineweb, finemath and codeparrot validation files | a comparable pretraining signal across mixes | few minutes per model, script to write |
 | 5 | Repetition check at the final budget: tokens per source from the manifests | the final run uses up to 3x more tokens | CPU only |
 | 6 | Free fineweb filter (`language_score`) | optional lever | one data build + run |
-| 7 | Model size sweep: see section 6 (series C, planned) | choose depth by Dec 12 | about 11 h of 4-GPU time in two stages |
+| 7 | Model size sweep: stage 1 done (section 6.4), stage 2 (full budget) pending | choose depth by Dec 12 | stage 2: about 3 x 2 h of 4-GPU time |
 
 Hand-off to Badis by Dec 12: depth, iterations, mixture file, data config, and the exact `base_train` command, plus the
 expected `C_pretrain`. Currently the evidence does not separate mixes: web_heavy (24.8), the control (23.3) and web90 (22.1) are statistically
@@ -270,7 +279,7 @@ tied, and web80 (18.3) is probably a bad draw. Until the priority-1 replicate is
 weighed against its arithmetic loss. At 3x more tokens, web_heavy (0.6 web) needs about 1.6B tokens each of finemath
 and codeparrot after cropping, so check the manifests before choosing it.
 
-## 6. Series C: model size versus training length (owner: Ilias, planned, no results yet)
+## 6. Series C: model size versus training length (owner: Ilias; stage 1 done, stage 2 planned)
 
 ### 6.1 Design
 
@@ -323,32 +332,116 @@ and weight decay left to nanochat's depth scaling. At a fixed pretraining budget
   about 4 points the other way.
 - **SFT cost differs with size** (C_SFT is 1.9% of B at d12, 3.9% at d16 for the same SFT tokens): compare depths on
   `C_pretrain` for the isoFLOP curve, and report C_total as well.
-- **Weight decay caveat.** `base_train` scales weight decay with the compute-optimal horizon of the model (12 tokens
-  per parameter), not with the steps actually run, so the overtrained d12 at 3.55B tokens uses the d12 value
-  unchanged. That is a possible hidden confound in stage 2, not a controlled variable. If time remains, try
-  `--weight-decay` and `--warmdown-ratio` at the chosen depth.
+- **Weight decay.** `base_train` scales weight decay with depth (0.440, 0.280, 0.188, 0.131 for d10 to d16, from the
+  logs), so size is not varied with weight decay held fixed; depth and weight decay move together as nanochat
+  intends. It scales with the compute-optimal horizon (12 tokens per parameter), not with the steps actually run, so
+  the overtrained d12 at 3.55B tokens in stage 2 will use the d12 value unchanged. That is a possible hidden confound
+  there. If time remains, try `--weight-decay` and `--warmdown-ratio` at the chosen depth.
 - **Data volume (stage 2).** d12 at 3.55B tokens needs about 5.3B document tokens after cropping. Check
   `train_chars` in `$NANOCHAT_BASE_DIR/data/{fineweb,finemath,codeparrot}/manifest.json` (about 4 characters per token)
   against 0.8x, 0.2x and 0.2x of that for web_heavy, or the epoch counters in the logs will show the repetition.
 
-### 6.4 Results (fill in as runs finish)
+### 6.4 Results, stage 1 (C_pretrain = 1.022e18, all runs finished)
 
-| Tag | Depth | Mix | Steps | Tokens | C_pretrain | Min val bpb | Run 1 | Run 2 | Score | mbpp | py_math | arith | gsm8k |
+Facts checked against the logs: every run used 512 sequences per step (no batch-size surprise), the ledger matches the
+plan (`C_pretrain` 1.0224e18 for d10 and d12, 1.0222e18 for d14, 1.0226e18 for d16), and no run ran out of memory at
+the default micro-batch of 32 (peak 11.7, 16.0, 21.3 and 27.3 GB for d10 to d16 on 48 GB GPUs). Score and subsets are
+the mean of 2 SFTs; "diff" is the gap between the 2 runs.
+
+| Tag | Depth | Mix | Steps | Tokens / param | Min val bpb | Run 1 | Run 2 | **Score** | mbpp | py_math | arith | gsm8k | C_total (% B) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| d10_baseline | 10 | 1/0/0 | 3905 | 2.05B | 1.022e18 | | | | | | | | |
-| d12_baseline | 12 | 1/0/0 | 2520 | 1.32B | 1.022e18 | 1.0065 | 24.19 | 22.36 | 23.28 | 0.55 | 52.25 | 33.50 | 6.80 |
-| d14_baseline | 14 | 1/0/0 | 1711 | 0.90B | 1.022e18 | | | | | | | | |
-| d16_baseline | 16 | 1/0/0 | 1211 | 0.64B | 1.022e18 | | | | | | | | |
-| d10_web_heavy | 10 | .6/.2/.2 | 3905 | 2.05B | 1.022e18 | | | | | | | | |
-| d12_web_heavy | 12 | .6/.2/.2 | 2520 | 1.32B | 1.022e18 | 0.9954 | 23.42 | 26.20 | 24.81 | 0.55 | 58.00 | 31.50 | 9.18 |
-| d14_web_heavy | 14 | .6/.2/.2 | 1711 | 0.90B | 1.022e18 | | | | | | | | |
-| d16_web_heavy | 16 | .6/.2/.2 | 1211 | 0.64B | 1.022e18 | | | | | | | | |
-| d12_web_heavy_full | 12 | best mix | 6778 | 3.55B | 2.75e18 | | | | | | | | |
-| d14_web_heavy_full | 14 | best mix | 4603 | 2.41B | 2.75e18 | | | | | | | | |
-| d16_web_heavy_full | 16 | best mix | 3257 | 1.71B | 2.75e18 | | | | | | | | |
+| d10_baseline | 10 | 1/0/0 | 3905 | 29 | 1.0182 | 19.71 | 18.59 | 19.15 | 0.55 | 50.50 | 18.75 | 6.80 | 35.3 |
+| d12_baseline | 12 | 1/0/0 | 2520 | 12 | **1.0065** | 24.19 | 22.36 | **23.28** | 0.55 | 52.25 | 33.50 | 6.80 | 36.0 |
+| d14_baseline | 14 | 1/0/0 | 1711 | 5.5 | 1.0091 | 21.10 | 20.00 | 20.55 | 1.10 | 54.75 | 17.50 | 8.84 | 36.8 |
+| d16_baseline | 16 | 1/0/0 | 1211 | 2.7 | 1.0171 | 16.47 | 18.42 | 17.44 | 0.55 | 41.75 | 16.25 | 11.22 | 38.0 |
+| d10_web_heavy | 10 | .6/.2/.2 | 3905 | 29 | 1.0056 | 22.48 | 25.33 | 23.90 | 1.65 | 55.25 | 28.50 | 10.20 | 35.3 |
+| d12_web_heavy | 12 | .6/.2/.2 | 2520 | 12 | **0.9954** | 23.42 | 26.20 | **24.81** | 0.55 | 58.00 | 31.50 | 9.18 | 36.0 |
+| d14_web_heavy | 14 | .6/.2/.2 | 1711 | 5.5 | 0.9996 | 20.85 | 20.99 | 20.92 | 3.30 | 55.50 | 14.00 | 10.88 | 36.8 |
+| d16_web_heavy | 16 | .6/.2/.2 | 1211 | 2.7 | 1.0113 | 21.60 | 20.22 | 20.91 | 2.20 | 60.50 | 11.75 | 9.18 | 38.0 |
 
-Estimated cost of series C: stage 1 about 6 x 45 min = 4.5 GPU-wall hours (18 GPU-hours), stage 2 about 3 x 2 h =
-6 wall hours (24 GPU-hours). Add these to the exploration total of section 2.
+Training facts: wall time 45.2, 40.6, 40.2 and 37.0 min for d10 to d16 (MFU 26%, 29%, 29%, 31.5%: larger models use the
+GPUs better), 4 GPUs each. `base_train` scaled weight decay automatically with depth: 0.440 (d10), 0.280 (d12), 0.188
+(d14), 0.131 (d16); no learning-rate scaling since the batch is always 512 sequences.
+
+Differences to d12 with the same mix (mean of 2 SFTs, 95% CI from resampling problems only):
+
+| Mix | d10 | d14 | d16 |
+|---|---|---|---|
+| fineweb only | -4.12 [-6.65, -1.73] | -2.73 [-5.06, -0.31] | -5.83 [-8.54, -3.17] |
+| web_heavy | -0.91 [-3.22, +1.46] | -3.89 [-6.40, -1.39] | -3.90 [-6.23, -1.45] |
+
+Score without arithmetic (mean of the other 3 subsets), which removes the noisiest subset:
+
+| Mix | d10 | d12 | d14 | d16 |
+|---|---|---|---|---|
+| fineweb only | 19.28 | 19.87 | 21.56 | 17.84 |
+| web_heavy | 22.37 | 22.58 | 23.23 | 23.96 |
+
+web_heavy minus the control at the same depth (score, 95% CI sampling only; then per subset):
+
+| Depth | Score | mbpp | py_math | arith | gsm8k |
+|---|---|---|---|---|---|
+| d10 | +4.75 [+2.55, +7.06] | +1.1 | +4.8 | +9.8 | +3.4 |
+| d12 | +1.53 [-0.83, +3.94] | 0.0 | +5.8 | -2.0 | +2.4 |
+| d14 | +0.37 [-2.02, +2.77] | +2.2 | +0.8 | -3.5 | +2.0 |
+| d16 | +3.46 [+0.96, +5.99] | +1.6 | +18.8 | -4.5 | -2.0 |
+
+### 6.5 Findings
+
+- **H5 supported: d12 is the iso-FLOP optimum at 1.02e18.** The bpb curve is U-shaped for both mixes with its minimum at
+  d12 among the four depths; a parabola fitted in log N puts the optimum at d12.8 (control, 129M parameters) and d12.4
+  (web_heavy, 119M). The score agrees: d12 is best for both mixes (23.28 and 24.81), and every other depth is
+  significantly lower for the control and for web_heavy at d14 and d16 (sampling-only CIs). Two qualifications: the
+  curve is flat (0.012 bpb between the best and worst depth), and bpb "d16 clearly worst" holds only for web_heavy: for
+  the control d10 (1.0182) and d16 (1.0171) are equal.
+- **The d12 score advantage is mostly arithmetic.** Arithmetic is 33.5 and 31.5 at d12 (control, web_heavy) against
+  11.8 to 18.8 at d14 and d16, and 18.8 and 28.5 at d10. Without arithmetic the ranking changes: web_heavy has
+  22.4, 22.6, 23.2 and 24.0 at d10 to d16, a flat to slightly rising trend, and the control peaks at d14 (21.6). Since
+  arithmetic is the subset most sensitive to the SFT/pretraining draw (series B, web80), the bpb curve is the more
+  reliable evidence, and the score says "d12 is not worse than the others", not "d12 is much better".
+- **Control d10 is confounded by repetition.** Its log ends with `epoch: fineweb=2`: 4 fineweb shards run out before
+  2.05B tokens. Its 4-point score deficit therefore mixes size and repeated data. web_heavy at d10 does not repeat
+  (fineweb 1.23B tokens, epoch 1) and loses only 0.9 against d12 (not significant).
+- **H7 weakly supported at most.** For the control, gsm8k_easy rises with depth (6.8, 6.8, 8.8, 11.2 for d10 to d16;
+  d16 vs d12 is +4.4 points, about 6 problems of 147, roughly 1.5 standard errors) and mbpp_easy stays at 0.55 to 1.1.
+  For web_heavy gsm8k_easy is flat (10.2, 9.2, 10.9, 9.2). mbpp_easy is highest for web_heavy at d14 (3.30, five distinct
+  problems solved) but that is 3 problems of 91. Arithmetic and python_math move more than the capacity-limited subsets
+  (the d16 control python_math drops to 41.75, which looks like a bad base, as web80 did). Treat H7 as not demonstrated.
+- **H8 (mix and size): web_heavy beats the control at every depth** (+4.75, +1.53, +0.37, +3.46; mean +2.5). The gains
+  are in python_math (+0.8 to +18.8) and gsm8k_easy (+2 to +3.4 at d10 to d14, -2.0 at d16), while arithmetic is lower
+  at d12 to d16 (-2 to -4.5) and higher at d10. All four runs share seed 42 and the same SFT, so the four differences
+  are not independent, and some are inflated by weak control bases (d10 repetition, d16 python_math collapse).
+  Together with series B this is the strongest evidence for choosing a domain mix (web_heavy) over fineweb only, but
+  one pair is within noise (d14, +0.4) and the pretraining noise is still unmeasured.
+- **H6 (optimum moves to d14 at 2.75e18) is untested**; it needs stage 2. With the flat stage-1 curve, a shift of
+  about 1.6x in parameters (d12.4 to d12.8 becomes about d14.5 to d15) is plausible but only a prior.
+- **Cost of size.** A bigger model also costs more SFT (C_SFT 1.9% of B at d12, 3.9% at d16) and fewer tokens, with no
+  compensating gain at this budget, so d16 is dominated at 1.02e18.
+
+### 6.6 Implications for stage 2 and the hand-off
+
+1. **Data volume is a blocking issue.** The control at d10 already repeated fineweb (2 epochs at 2.05B tokens, 4
+   shards). The full-budget runs need 3.55B tokens (d12), i.e. about 5.3B document tokens after cropping: web_heavy needs
+   about 4.3B of fineweb (0.8 weight x 5.3B = 4.2B, about 6 to 8 shards of about 0.7B) and about 1.1B each of finemath
+   and codeparrot. Four fineweb shards, 8 finemath shards and 4 codeparrot shards (`configs/data/team_v1.json`) will
+   repeat. Check `train_chars` in the manifests, and build an extra fineweb source with more shards (the tokenizer entry
+   `fineweb` with 4 shards must stay unchanged, so use a new source name such as `fineweb_xl` in a new mixture file).
+2. **Which depth for the final run?** Evidence so far supports d12 (bpb optimum 12.4 to 12.8, best score) with
+   web_heavy. Stage 2 would test whether d14 is better at 2.75e18 (H6). The decision rule stays: bpb first, score second.
+3. **Reduced stage 2.** To fit the Dec 12 hand-off, run only d12 and d14 on web_heavy at the full budget (about 2 x 2 h of
+   4-GPU time) after the data is built; d16 is dominated at stage 1 and would need only a quick check if time allows.
+4. **Replicates remain the main gap.** Pretraining noise is not measured. Re-running d12 web_heavy and the control
+   (priority 1 in section 5) would turn the +1.5 (d12) into a statement; the 4/4 sign pattern above is suggestive only.
+
+### 6.7 Ledger of stage 2 (planned, not run)
+
+| Tag | Depth | Mix | Steps | Tokens | C_pretrain | Min val bpb | Run 1 | Run 2 | Score |
+|---|---|---|---|---|---|---|---|---|---|
+| d12_web_heavy_full | 12 | .6/.2/.2 | 6778 | 3.55B | 2.75e18 | | | | |
+| d14_web_heavy_full | 14 | .6/.2/.2 | 4603 | 2.41B | 2.75e18 | | | | |
+| d16_web_heavy_full | 16 | .6/.2/.2 | 3257 | 1.71B | 2.75e18 | | | | |
+
+Estimated cost: about 3 x 110 min of 4-GPU time (about 22 GPU-hours), plus the data build on CPU.
 
 ## 7. What the final report needs from this work
 
