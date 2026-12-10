@@ -1,0 +1,797 @@
+host=kl016 gpus=4 base=/scratch/taj/nanochat script=runs/experiment.sh commit=942c946
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
+Resolved 152 packages in 118ms
+Checked 92 packages in 32ms
+=================== d12_dryrun: d12 x 2520 steps on configs/mixtures/baseline.json | SFT gsm8k:16,mbpp:32,tinygsm_xl:0.5 | RL math 2e7 code 0 | NPROC=4
+=== pretrain source 'fineweb': {'registry': 'fineweb', 'num_shards': 4}
+[fineweb] already built (fingerprint 3ffcc40e161c), skipping
+=== pretrain source 'finemath': {'registry': 'finemath', 'num_shards': 8}
+[finemath] already built (fingerprint 5f89612bf9f8), skipping
+=== pretrain source 'codeparrot': {'registry': 'codeparrot', 'num_shards': 4}
+[codeparrot] already built (fingerprint 22f719bf4f29), skipping
+=== sft source 'gsm8k': {'registry': 'gsm8k'}
+[gsm8k] already built (fingerprint 041b5f20507a), skipping
+=== sft source 'mbpp': {'registry': 'mbpp'}
+[mbpp] already built (fingerprint b141a30b4cec), skipping
+=== sft source 'tinygsm': {'registry': 'tinygsm', 'max_docs': 21000}
+[tinygsm] already built (fingerprint 43de51a8a38a), skipping
+=== sft source 'smoltalk': {'registry': 'smoltalk', 'max_docs': 46000}
+[smoltalk] already built (fingerprint 68317451f44f), skipping
+=== sft source 'tinygsm_big': {'registry': 'tinygsm', 'max_docs': 200000}
+[tinygsm_big] already built (fingerprint 8f93a52d8759), skipping
+=== sft source 'tinygsm_xl': {'registry': 'tinygsm', 'max_docs': 700000}
+[tinygsm_xl] already built (fingerprint f4d4c3846bb5), skipping
+=== sft source 'metamathqa': {'registry': 'metamathqa', 'max_docs': 100000}
+[metamathqa] already built (fingerprint ce4347d319f2), skipping
+=== sft source 'magicoder': {'registry': 'magicoder'}
+[magicoder] already built (fingerprint bd343186f6f0), skipping
+
+Summary:
+  pretrain            fineweb: train 4,182,360 | val 2,000 | duplicates 4,070 | contaminated 0 | fingerprint 3ffcc40e161c
+  pretrain           finemath: train 835,433 | val 2,000 | duplicates 0 | contaminated 7 | fingerprint 5f89612bf9f8
+  pretrain         codeparrot: train 191,265 | val 2,000 | duplicates 1,485 | contaminated 0 | fingerprint 22f719bf4f29
+       sft              gsm8k: train 7,100 | val 373 | duplicates 0 | contaminated 0 | fingerprint 041b5f20507a
+       sft               mbpp: train 446 | val 23 | duplicates 0 | contaminated 5 | fingerprint b141a30b4cec
+       sft            tinygsm: train 21,000 | val 500 | duplicates 17,197 | contaminated 1 | fingerprint 43de51a8a38a
+       sft           smoltalk: train 46,000 | val 500 | duplicates 129 | contaminated 5 | fingerprint 68317451f44f
+       sft        tinygsm_big: train 200,000 | val 500 | duplicates 17,197 | contaminated 1 | fingerprint 8f93a52d8759
+       sft         tinygsm_xl: train 679,132 | val 500 | duplicates 17,197 | contaminated 1 | fingerprint f4d4c3846bb5
+       sft         metamathqa: train 100,000 | val 500 | duplicates 6,291 | contaminated 0 | fingerprint ce4347d319f2
+       sft          magicoder: train 37,784 | val 500 | duplicates 0 | contaminated 0 | fingerprint bd343186f6f0
+=== rl source 'gsm8k': {'registry': 'gsm8k'}
+[gsm8k] already built (fingerprint e03f6abf66c5), skipping
+=== rl source 'tinygsm': {'registry': 'tinygsm', 'max_docs': 50000}
+[tinygsm] already built (fingerprint 063b14ebd412), skipping
+=== rl source 'mbpp': {'registry': 'mbpp'}
+[mbpp] already built (fingerprint 8261ef1acc2f), skipping
+
+Summary:
+        rl              gsm8k: train 7,098 | val 373 | duplicates 0 | contaminated 2 | fingerprint e03f6abf66c5
+        rl            tinygsm: train 50,000 | val 500 | duplicates 17,197 | contaminated 55 | fingerprint 063b14ebd412
+        rl               mbpp: train 420 | val 22 | duplicates 0 | contaminated 32 | fingerprint 8261ef1acc2f
+Autodetected device type: cuda
+2026-12-10 02:25:26,309 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 4
+COMPUTE_DTYPE: torch.bfloat16 (auto-detected: CUDA SM 89 (bf16 supported))
+GPU: NVIDIA L40S | Peak FLOPS (BF16): 3.62e+14
+WARNING: Flash Attention 3 not available, using PyTorch SDPA fallback. Training will be less efficient.
+2026-12-10 02:25:26,310 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/taj/nanochat/base_checkpoints/d12_baseline with step 2520
+2026-12-10 02:25:26,736 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Parent checkpoint training compute: 1.022e+18 FLOPs (34.1% of budget)
+Inherited max_seq_len=1024 from pretrained checkpoint
+Inherited device_batch_size=32 from pretrained checkpoint
+Inherited batch_size=512 from pretrained checkpoint
+Inherited embedding_lr=0.3 from pretrained checkpoint
+Inherited unembedding_lr=0.008 from pretrained checkpoint
+Inherited matrix_lr=0.02 from pretrained checkpoint
+Tokens / micro-batch / rank: 32 x 1024 = 32,768
+Tokens / micro-batch: 131,072
+Total batch size 524,288 => gradient accumulation steps: 4
+Scaling the LR for the AdamW parameters ∝1/√(768/768) = 1.000000
+2026-12-10 02:25:27,813 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading optimizer state from /scratch/taj/nanochat/base_checkpoints/d12_baseline/optim_002520_rank0.pt
+Loaded optimizer state from pretrained checkpoint (momentum buffers only, LRs reset)
+Training mixture: 467,438 rows: gsm8k x16 (7,100 rows), mbpp x32 (446 rows), tinygsm_xl x0.5 (679,132 rows)
+Held-out val mixture (for val bpb): 896 rows
+Step 00000 | Validation bpb: 1.1325
+step 00001 (0.59%) | loss: 1.302576 | lrm: 1.00 | dt: 34873.26ms | tok/sec: 15,034 | mfu: 0.80 | epoch: 1 | total time: 0.00m
+step 00002 (1.08%) | loss: 1.516076 | lrm: 1.00 | dt: 935.73ms | tok/sec: 560,298 | mfu: 29.94 | epoch: 1 | total time: 0.00m
+step 00003 (1.58%) | loss: 1.571800 | lrm: 1.00 | dt: 938.72ms | tok/sec: 558,514 | mfu: 29.85 | epoch: 1 | total time: 0.00m
+step 00004 (2.07%) | loss: 1.494805 | lrm: 1.00 | dt: 939.38ms | tok/sec: 558,121 | mfu: 29.83 | epoch: 1 | total time: 0.00m
+step 00005 (2.56%) | loss: 1.376699 | lrm: 1.00 | dt: 939.86ms | tok/sec: 557,833 | mfu: 29.81 | epoch: 1 | total time: 0.00m
+step 00006 (3.03%) | loss: 1.284703 | lrm: 1.00 | dt: 937.97ms | tok/sec: 558,959 | mfu: 29.87 | epoch: 1 | total time: 0.00m
+step 00007 (3.52%) | loss: 1.200377 | lrm: 1.00 | dt: 940.57ms | tok/sec: 557,414 | mfu: 29.79 | epoch: 1 | total time: 0.00m
+step 00008 (4.01%) | loss: 1.118381 | lrm: 1.00 | dt: 939.18ms | tok/sec: 558,242 | mfu: 29.83 | epoch: 1 | total time: 0.00m
+step 00009 (4.50%) | loss: 1.040370 | lrm: 1.00 | dt: 941.06ms | tok/sec: 557,123 | mfu: 29.77 | epoch: 1 | total time: 0.00m
+step 00010 (4.99%) | loss: 0.968486 | lrm: 1.00 | dt: 941.55ms | tok/sec: 556,836 | mfu: 29.76 | epoch: 1 | total time: 0.00m
+step 00011 (5.50%) | loss: 0.923135 | lrm: 1.00 | dt: 945.66ms | tok/sec: 554,415 | mfu: 29.63 | epoch: 1 | total time: 0.02m
+step 00012 (5.99%) | loss: 0.869483 | lrm: 1.00 | dt: 944.50ms | tok/sec: 555,095 | mfu: 29.67 | epoch: 1 | total time: 0.03m
+step 00013 (6.48%) | loss: 0.814426 | lrm: 1.00 | dt: 943.88ms | tok/sec: 555,461 | mfu: 29.69 | epoch: 1 | total time: 0.05m
+step 00014 (6.96%) | loss: 0.771121 | lrm: 1.00 | dt: 944.82ms | tok/sec: 554,909 | mfu: 29.66 | epoch: 1 | total time: 0.06m
+step 00015 (7.44%) | loss: 0.727939 | lrm: 1.00 | dt: 949.30ms | tok/sec: 552,286 | mfu: 29.52 | epoch: 1 | total time: 0.08m
+step 00016 (7.93%) | loss: 0.692748 | lrm: 1.00 | dt: 943.72ms | tok/sec: 555,552 | mfu: 29.69 | epoch: 1 | total time: 0.09m
+step 00017 (8.42%) | loss: 0.658939 | lrm: 1.00 | dt: 948.23ms | tok/sec: 552,913 | mfu: 29.55 | epoch: 1 | total time: 0.11m
+step 00018 (8.90%) | loss: 0.628430 | lrm: 1.00 | dt: 945.83ms | tok/sec: 554,312 | mfu: 29.62 | epoch: 1 | total time: 0.13m
+step 00019 (9.39%) | loss: 0.600180 | lrm: 1.00 | dt: 945.53ms | tok/sec: 554,488 | mfu: 29.63 | epoch: 1 | total time: 0.14m
+step 00020 (9.88%) | loss: 0.579412 | lrm: 1.00 | dt: 948.38ms | tok/sec: 552,823 | mfu: 29.54 | epoch: 1 | total time: 0.16m
+step 00021 (10.38%) | loss: 0.556071 | lrm: 1.00 | dt: 945.97ms | tok/sec: 554,232 | mfu: 29.62 | epoch: 1 | total time: 0.17m
+step 00022 (10.86%) | loss: 0.532100 | lrm: 1.00 | dt: 951.91ms | tok/sec: 550,772 | mfu: 29.43 | epoch: 1 | total time: 0.19m
+step 00023 (11.34%) | loss: 0.513452 | lrm: 1.00 | dt: 947.42ms | tok/sec: 553,382 | mfu: 29.57 | epoch: 1 | total time: 0.21m
+step 00024 (11.84%) | loss: 0.495787 | lrm: 1.00 | dt: 949.16ms | tok/sec: 552,367 | mfu: 29.52 | epoch: 1 | total time: 0.22m
+step 00025 (12.31%) | loss: 0.480048 | lrm: 1.00 | dt: 945.84ms | tok/sec: 554,312 | mfu: 29.62 | epoch: 1 | total time: 0.24m
+step 00026 (12.80%) | loss: 0.467134 | lrm: 1.00 | dt: 947.90ms | tok/sec: 553,105 | mfu: 29.56 | epoch: 1 | total time: 0.25m
+step 00027 (13.28%) | loss: 0.449635 | lrm: 1.00 | dt: 948.91ms | tok/sec: 552,513 | mfu: 29.53 | epoch: 1 | total time: 0.27m
+step 00028 (13.77%) | loss: 0.435940 | lrm: 1.00 | dt: 947.86ms | tok/sec: 553,129 | mfu: 29.56 | epoch: 1 | total time: 0.28m
+step 00029 (14.26%) | loss: 0.425577 | lrm: 1.00 | dt: 947.76ms | tok/sec: 553,188 | mfu: 29.56 | epoch: 1 | total time: 0.30m
+step 00030 (14.75%) | loss: 0.410997 | lrm: 1.00 | dt: 946.91ms | tok/sec: 553,685 | mfu: 29.59 | epoch: 1 | total time: 0.32m
+step 00031 (15.24%) | loss: 0.399874 | lrm: 1.00 | dt: 950.92ms | tok/sec: 551,348 | mfu: 29.47 | epoch: 1 | total time: 0.33m
+step 00032 (15.72%) | loss: 0.390052 | lrm: 1.00 | dt: 950.01ms | tok/sec: 551,878 | mfu: 29.49 | epoch: 1 | total time: 0.35m
+step 00033 (16.22%) | loss: 0.379407 | lrm: 1.00 | dt: 948.06ms | tok/sec: 553,014 | mfu: 29.55 | epoch: 1 | total time: 0.36m
+step 00034 (16.72%) | loss: 0.369891 | lrm: 1.00 | dt: 948.24ms | tok/sec: 552,904 | mfu: 29.55 | epoch: 1 | total time: 0.38m
+step 00035 (17.21%) | loss: 0.360019 | lrm: 1.00 | dt: 950.67ms | tok/sec: 551,493 | mfu: 29.47 | epoch: 1 | total time: 0.39m
+step 00036 (17.69%) | loss: 0.351177 | lrm: 1.00 | dt: 948.85ms | tok/sec: 552,552 | mfu: 29.53 | epoch: 1 | total time: 0.41m
+step 00037 (18.19%) | loss: 0.345290 | lrm: 1.00 | dt: 953.93ms | tok/sec: 549,609 | mfu: 29.37 | epoch: 1 | total time: 0.43m
+step 00038 (18.67%) | loss: 0.336702 | lrm: 1.00 | dt: 950.94ms | tok/sec: 551,337 | mfu: 29.47 | epoch: 1 | total time: 0.44m
+step 00039 (19.16%) | loss: 0.329068 | lrm: 1.00 | dt: 947.87ms | tok/sec: 553,120 | mfu: 29.56 | epoch: 1 | total time: 0.46m
+step 00040 (19.65%) | loss: 0.321161 | lrm: 1.00 | dt: 953.42ms | tok/sec: 549,903 | mfu: 29.39 | epoch: 1 | total time: 0.47m
+step 00041 (20.14%) | loss: 0.313375 | lrm: 1.00 | dt: 949.89ms | tok/sec: 551,944 | mfu: 29.50 | epoch: 1 | total time: 0.49m
+step 00042 (20.63%) | loss: 0.308271 | lrm: 1.00 | dt: 953.06ms | tok/sec: 550,108 | mfu: 29.40 | epoch: 1 | total time: 0.51m
+step 00043 (21.13%) | loss: 0.300885 | lrm: 1.00 | dt: 953.07ms | tok/sec: 550,103 | mfu: 29.40 | epoch: 1 | total time: 0.52m
+step 00044 (21.60%) | loss: 0.298282 | lrm: 1.00 | dt: 950.31ms | tok/sec: 551,704 | mfu: 29.48 | epoch: 1 | total time: 0.54m
+step 00045 (22.09%) | loss: 0.292623 | lrm: 1.00 | dt: 953.60ms | tok/sec: 549,795 | mfu: 29.38 | epoch: 1 | total time: 0.55m
+step 00046 (22.57%) | loss: 0.288700 | lrm: 1.00 | dt: 951.43ms | tok/sec: 551,055 | mfu: 29.45 | epoch: 1 | total time: 0.57m
+step 00047 (23.04%) | loss: 0.283854 | lrm: 1.00 | dt: 952.75ms | tok/sec: 550,291 | mfu: 29.41 | epoch: 1 | total time: 0.59m
+step 00048 (23.52%) | loss: 0.278091 | lrm: 1.00 | dt: 951.03ms | tok/sec: 551,283 | mfu: 29.46 | epoch: 1 | total time: 0.60m
+step 00049 (24.01%) | loss: 0.273457 | lrm: 1.00 | dt: 952.24ms | tok/sec: 550,586 | mfu: 29.42 | epoch: 1 | total time: 0.62m
+step 00050 (24.49%) | loss: 0.267728 | lrm: 1.00 | dt: 953.69ms | tok/sec: 549,747 | mfu: 29.38 | epoch: 1 | total time: 0.63m
+step 00051 (24.96%) | loss: 0.262622 | lrm: 1.00 | dt: 957.67ms | tok/sec: 547,464 | mfu: 29.26 | epoch: 1 | total time: 0.65m
+step 00052 (25.45%) | loss: 0.256426 | lrm: 1.00 | dt: 952.35ms | tok/sec: 550,517 | mfu: 29.42 | epoch: 1 | total time: 0.66m
+step 00053 (25.94%) | loss: 0.249783 | lrm: 1.00 | dt: 953.06ms | tok/sec: 550,112 | mfu: 29.40 | epoch: 1 | total time: 0.68m
+step 00054 (26.42%) | loss: 0.245084 | lrm: 1.00 | dt: 954.44ms | tok/sec: 549,311 | mfu: 29.36 | epoch: 1 | total time: 0.70m
+step 00055 (26.91%) | loss: 0.241572 | lrm: 1.00 | dt: 956.35ms | tok/sec: 548,218 | mfu: 29.30 | epoch: 1 | total time: 0.71m
+step 00056 (27.40%) | loss: 0.236780 | lrm: 1.00 | dt: 957.36ms | tok/sec: 547,637 | mfu: 29.27 | epoch: 1 | total time: 0.73m
+step 00057 (27.89%) | loss: 0.233735 | lrm: 1.00 | dt: 955.72ms | tok/sec: 548,576 | mfu: 29.32 | epoch: 1 | total time: 0.74m
+step 00058 (28.39%) | loss: 0.230221 | lrm: 1.00 | dt: 958.72ms | tok/sec: 546,861 | mfu: 29.23 | epoch: 1 | total time: 0.76m
+step 00059 (28.87%) | loss: 0.227154 | lrm: 1.00 | dt: 955.59ms | tok/sec: 548,656 | mfu: 29.32 | epoch: 1 | total time: 0.78m
+step 00060 (29.36%) | loss: 0.222245 | lrm: 1.00 | dt: 957.88ms | tok/sec: 547,340 | mfu: 29.25 | epoch: 1 | total time: 0.79m
+step 00061 (29.85%) | loss: 0.219967 | lrm: 1.00 | dt: 953.00ms | tok/sec: 550,147 | mfu: 29.40 | epoch: 1 | total time: 0.81m
+step 00062 (30.33%) | loss: 0.218274 | lrm: 1.00 | dt: 954.47ms | tok/sec: 549,297 | mfu: 29.36 | epoch: 1 | total time: 0.82m
+step 00063 (30.81%) | loss: 0.219291 | lrm: 1.00 | dt: 954.85ms | tok/sec: 549,076 | mfu: 29.34 | epoch: 1 | total time: 0.84m
+step 00064 (31.30%) | loss: 0.218343 | lrm: 1.00 | dt: 951.22ms | tok/sec: 551,176 | mfu: 29.46 | epoch: 1 | total time: 0.86m
+step 00065 (31.78%) | loss: 0.215159 | lrm: 1.00 | dt: 952.83ms | tok/sec: 550,240 | mfu: 29.41 | epoch: 1 | total time: 0.87m
+step 00066 (32.27%) | loss: 0.210784 | lrm: 1.00 | dt: 952.15ms | tok/sec: 550,633 | mfu: 29.43 | epoch: 1 | total time: 0.89m
+step 00067 (32.76%) | loss: 0.205908 | lrm: 1.00 | dt: 954.95ms | tok/sec: 549,019 | mfu: 29.34 | epoch: 1 | total time: 0.90m
+step 00068 (33.25%) | loss: 0.203617 | lrm: 1.00 | dt: 951.45ms | tok/sec: 551,042 | mfu: 29.45 | epoch: 1 | total time: 0.92m
+step 00069 (33.74%) | loss: 0.201997 | lrm: 1.00 | dt: 953.60ms | tok/sec: 549,800 | mfu: 29.38 | epoch: 1 | total time: 0.94m
+step 00070 (34.23%) | loss: 0.199065 | lrm: 1.00 | dt: 952.71ms | tok/sec: 550,309 | mfu: 29.41 | epoch: 1 | total time: 0.95m
+step 00071 (34.70%) | loss: 0.196775 | lrm: 1.00 | dt: 953.18ms | tok/sec: 550,038 | mfu: 29.40 | epoch: 1 | total time: 0.97m
+step 00072 (35.19%) | loss: 0.194664 | lrm: 1.00 | dt: 955.63ms | tok/sec: 548,628 | mfu: 29.32 | epoch: 1 | total time: 0.98m
+step 00073 (35.67%) | loss: 0.192848 | lrm: 1.00 | dt: 954.36ms | tok/sec: 549,360 | mfu: 29.36 | epoch: 1 | total time: 1.00m
+step 00074 (36.16%) | loss: 0.189770 | lrm: 1.00 | dt: 953.64ms | tok/sec: 549,775 | mfu: 29.38 | epoch: 1 | total time: 1.01m
+step 00075 (36.65%) | loss: 0.187766 | lrm: 1.00 | dt: 950.52ms | tok/sec: 551,580 | mfu: 29.48 | epoch: 1 | total time: 1.03m
+step 00076 (37.14%) | loss: 0.183727 | lrm: 1.00 | dt: 954.61ms | tok/sec: 549,217 | mfu: 29.35 | epoch: 1 | total time: 1.05m
+step 00077 (37.63%) | loss: 0.181689 | lrm: 1.00 | dt: 953.03ms | tok/sec: 550,129 | mfu: 29.40 | epoch: 1 | total time: 1.06m
+step 00078 (38.12%) | loss: 0.179343 | lrm: 1.00 | dt: 955.60ms | tok/sec: 548,648 | mfu: 29.32 | epoch: 1 | total time: 1.08m
+step 00079 (38.59%) | loss: 0.178577 | lrm: 1.00 | dt: 951.60ms | tok/sec: 550,955 | mfu: 29.44 | epoch: 1 | total time: 1.09m
+step 00080 (39.08%) | loss: 0.177686 | lrm: 1.00 | dt: 956.62ms | tok/sec: 548,060 | mfu: 29.29 | epoch: 1 | total time: 1.11m
+step 00081 (39.55%) | loss: 0.178581 | lrm: 1.00 | dt: 956.07ms | tok/sec: 548,375 | mfu: 29.31 | epoch: 1 | total time: 1.13m
+step 00082 (40.03%) | loss: 0.174503 | lrm: 1.00 | dt: 955.81ms | tok/sec: 548,529 | mfu: 29.31 | epoch: 1 | total time: 1.14m
+step 00083 (40.52%) | loss: 0.172077 | lrm: 1.00 | dt: 954.44ms | tok/sec: 549,312 | mfu: 29.36 | epoch: 1 | total time: 1.16m
+step 00084 (41.00%) | loss: 0.171210 | lrm: 1.00 | dt: 952.21ms | tok/sec: 550,602 | mfu: 29.43 | epoch: 1 | total time: 1.17m
+step 00085 (41.47%) | loss: 0.172750 | lrm: 1.00 | dt: 953.54ms | tok/sec: 549,831 | mfu: 29.38 | epoch: 1 | total time: 1.19m
+step 00086 (41.97%) | loss: 0.170794 | lrm: 1.00 | dt: 952.99ms | tok/sec: 550,152 | mfu: 29.40 | epoch: 1 | total time: 1.21m
+step 00087 (42.47%) | loss: 0.169973 | lrm: 1.00 | dt: 953.34ms | tok/sec: 549,946 | mfu: 29.39 | epoch: 1 | total time: 1.22m
+step 00088 (42.95%) | loss: 0.168467 | lrm: 1.00 | dt: 953.90ms | tok/sec: 549,624 | mfu: 29.37 | epoch: 1 | total time: 1.24m
+step 00089 (43.45%) | loss: 0.166342 | lrm: 1.00 | dt: 955.93ms | tok/sec: 548,460 | mfu: 29.31 | epoch: 1 | total time: 1.25m
+step 00090 (43.94%) | loss: 0.166426 | lrm: 1.00 | dt: 954.32ms | tok/sec: 549,385 | mfu: 29.36 | epoch: 1 | total time: 1.27m
+step 00091 (44.42%) | loss: 0.165032 | lrm: 1.00 | dt: 957.17ms | tok/sec: 547,747 | mfu: 29.27 | epoch: 1 | total time: 1.28m
+step 00092 (44.91%) | loss: 0.164407 | lrm: 1.00 | dt: 954.32ms | tok/sec: 549,385 | mfu: 29.36 | epoch: 1 | total time: 1.30m
+step 00093 (45.39%) | loss: 0.163180 | lrm: 1.00 | dt: 955.02ms | tok/sec: 548,983 | mfu: 29.34 | epoch: 1 | total time: 1.32m
+step 00094 (45.87%) | loss: 0.162403 | lrm: 1.00 | dt: 955.62ms | tok/sec: 548,635 | mfu: 29.32 | epoch: 1 | total time: 1.33m
+step 00095 (46.36%) | loss: 0.161377 | lrm: 1.00 | dt: 955.96ms | tok/sec: 548,440 | mfu: 29.31 | epoch: 1 | total time: 1.35m
+step 00096 (46.85%) | loss: 0.161077 | lrm: 1.00 | dt: 955.87ms | tok/sec: 548,491 | mfu: 29.31 | epoch: 1 | total time: 1.36m
+step 00097 (47.33%) | loss: 0.160957 | lrm: 1.00 | dt: 955.36ms | tok/sec: 548,784 | mfu: 29.33 | epoch: 1 | total time: 1.38m
+step 00098 (47.82%) | loss: 0.159931 | lrm: 1.00 | dt: 956.00ms | tok/sec: 548,416 | mfu: 29.31 | epoch: 1 | total time: 1.40m
+step 00099 (48.31%) | loss: 0.158823 | lrm: 1.00 | dt: 956.79ms | tok/sec: 547,966 | mfu: 29.28 | epoch: 1 | total time: 1.41m
+step 00100 (48.80%) | loss: 0.157516 | lrm: 1.00 | dt: 960.91ms | tok/sec: 545,616 | mfu: 29.16 | epoch: 1 | total time: 1.43m
+step 00101 (49.28%) | loss: 0.156570 | lrm: 1.00 | dt: 959.00ms | tok/sec: 546,705 | mfu: 29.22 | epoch: 1 | total time: 1.44m
+step 00102 (49.77%) | loss: 0.155816 | lrm: 1.00 | dt: 959.93ms | tok/sec: 546,171 | mfu: 29.19 | epoch: 1 | total time: 1.46m
+step 00103 (50.26%) | loss: 0.154565 | lrm: 0.99 | dt: 959.37ms | tok/sec: 546,493 | mfu: 29.21 | epoch: 1 | total time: 1.48m
+step 00104 (50.75%) | loss: 0.153199 | lrm: 0.99 | dt: 958.39ms | tok/sec: 547,053 | mfu: 29.24 | epoch: 1 | total time: 1.49m
+step 00105 (51.23%) | loss: 0.153785 | lrm: 0.98 | dt: 958.84ms | tok/sec: 546,793 | mfu: 29.22 | epoch: 1 | total time: 1.51m
+step 00106 (51.72%) | loss: 0.153711 | lrm: 0.97 | dt: 959.70ms | tok/sec: 546,303 | mfu: 29.20 | epoch: 1 | total time: 1.52m
+step 00107 (52.19%) | loss: 0.152954 | lrm: 0.96 | dt: 957.36ms | tok/sec: 547,638 | mfu: 29.27 | epoch: 1 | total time: 1.54m
+step 00108 (52.67%) | loss: 0.153212 | lrm: 0.95 | dt: 962.39ms | tok/sec: 544,779 | mfu: 29.11 | epoch: 1 | total time: 1.56m
+step 00109 (53.16%) | loss: 0.152773 | lrm: 0.94 | dt: 957.75ms | tok/sec: 547,418 | mfu: 29.26 | epoch: 1 | total time: 1.57m
+step 00110 (53.63%) | loss: 0.151523 | lrm: 0.93 | dt: 961.32ms | tok/sec: 545,383 | mfu: 29.15 | epoch: 1 | total time: 1.59m
+step 00111 (54.12%) | loss: 0.149694 | lrm: 0.92 | dt: 959.76ms | tok/sec: 546,271 | mfu: 29.19 | epoch: 1 | total time: 1.60m
+step 00112 (54.60%) | loss: 0.148296 | lrm: 0.91 | dt: 956.82ms | tok/sec: 547,946 | mfu: 29.28 | epoch: 1 | total time: 1.62m
+step 00113 (55.09%) | loss: 0.147686 | lrm: 0.90 | dt: 962.90ms | tok/sec: 544,490 | mfu: 29.10 | epoch: 1 | total time: 1.64m
+step 00114 (55.58%) | loss: 0.146367 | lrm: 0.89 | dt: 958.63ms | tok/sec: 546,913 | mfu: 29.23 | epoch: 1 | total time: 1.65m
+step 00115 (56.06%) | loss: 0.144200 | lrm: 0.88 | dt: 961.32ms | tok/sec: 545,385 | mfu: 29.15 | epoch: 1 | total time: 1.67m
+step 00116 (56.55%) | loss: 0.144752 | lrm: 0.87 | dt: 960.81ms | tok/sec: 545,671 | mfu: 29.16 | epoch: 1 | total time: 1.68m
+step 00117 (57.04%) | loss: 0.142850 | lrm: 0.86 | dt: 960.37ms | tok/sec: 545,920 | mfu: 29.18 | epoch: 1 | total time: 1.70m
+step 00118 (57.52%) | loss: 0.141586 | lrm: 0.85 | dt: 960.80ms | tok/sec: 545,680 | mfu: 29.16 | epoch: 1 | total time: 1.72m
+step 00119 (58.00%) | loss: 0.140213 | lrm: 0.84 | dt: 960.66ms | tok/sec: 545,758 | mfu: 29.17 | epoch: 1 | total time: 1.73m
+step 00120 (58.50%) | loss: 0.140561 | lrm: 0.83 | dt: 958.97ms | tok/sec: 546,721 | mfu: 29.22 | epoch: 1 | total time: 1.75m
+step 00121 (58.98%) | loss: 0.140469 | lrm: 0.82 | dt: 963.77ms | tok/sec: 543,997 | mfu: 29.07 | epoch: 1 | total time: 1.76m
+step 00122 (59.47%) | loss: 0.139745 | lrm: 0.81 | dt: 963.59ms | tok/sec: 544,100 | mfu: 29.08 | epoch: 1 | total time: 1.78m
+step 00123 (59.95%) | loss: 0.138845 | lrm: 0.80 | dt: 960.55ms | tok/sec: 545,822 | mfu: 29.17 | epoch: 1 | total time: 1.80m
+step 00124 (60.44%) | loss: 0.138846 | lrm: 0.79 | dt: 959.25ms | tok/sec: 546,561 | mfu: 29.21 | epoch: 1 | total time: 1.81m
+step 00125 (60.92%) | loss: 0.138851 | lrm: 0.78 | dt: 959.58ms | tok/sec: 546,374 | mfu: 29.20 | epoch: 1 | total time: 1.83m
+step 00126 (61.41%) | loss: 0.140714 | lrm: 0.77 | dt: 961.33ms | tok/sec: 545,380 | mfu: 29.15 | epoch: 1 | total time: 1.84m
+step 00127 (61.90%) | loss: 0.141832 | lrm: 0.76 | dt: 959.62ms | tok/sec: 546,351 | mfu: 29.20 | epoch: 1 | total time: 1.86m
+step 00128 (62.39%) | loss: 0.140262 | lrm: 0.75 | dt: 960.55ms | tok/sec: 545,819 | mfu: 29.17 | epoch: 1 | total time: 1.88m
+step 00129 (62.87%) | loss: 0.138751 | lrm: 0.74 | dt: 959.57ms | tok/sec: 546,376 | mfu: 29.20 | epoch: 1 | total time: 1.89m
+step 00130 (63.36%) | loss: 0.137356 | lrm: 0.73 | dt: 961.59ms | tok/sec: 545,229 | mfu: 29.14 | epoch: 1 | total time: 1.91m
+step 00131 (63.85%) | loss: 0.136340 | lrm: 0.72 | dt: 964.24ms | tok/sec: 543,733 | mfu: 29.06 | epoch: 1 | total time: 1.92m
+step 00132 (64.34%) | loss: 0.135965 | lrm: 0.71 | dt: 964.59ms | tok/sec: 543,533 | mfu: 29.05 | epoch: 1 | total time: 1.94m
+step 00133 (64.82%) | loss: 0.136261 | lrm: 0.70 | dt: 959.84ms | tok/sec: 546,225 | mfu: 29.19 | epoch: 1 | total time: 1.96m
+step 00134 (65.29%) | loss: 0.135314 | lrm: 0.69 | dt: 963.71ms | tok/sec: 544,031 | mfu: 29.07 | epoch: 1 | total time: 1.97m
+step 00135 (65.79%) | loss: 0.134579 | lrm: 0.68 | dt: 962.03ms | tok/sec: 544,982 | mfu: 29.13 | epoch: 1 | total time: 1.99m
+step 00136 (66.28%) | loss: 0.132622 | lrm: 0.67 | dt: 960.91ms | tok/sec: 545,615 | mfu: 29.16 | epoch: 1 | total time: 2.00m
+step 00137 (66.77%) | loss: 0.132090 | lrm: 0.66 | dt: 968.36ms | tok/sec: 541,421 | mfu: 28.94 | epoch: 1 | total time: 2.02m
+step 00138 (67.26%) | loss: 0.130310 | lrm: 0.65 | dt: 963.95ms | tok/sec: 543,898 | mfu: 29.07 | epoch: 1 | total time: 2.04m
+step 00139 (67.74%) | loss: 0.129936 | lrm: 0.65 | dt: 964.28ms | tok/sec: 543,709 | mfu: 29.06 | epoch: 1 | total time: 2.05m
+step 00140 (68.23%) | loss: 0.129188 | lrm: 0.64 | dt: 967.52ms | tok/sec: 541,886 | mfu: 28.96 | epoch: 1 | total time: 2.07m
+step 00141 (68.71%) | loss: 0.129948 | lrm: 0.63 | dt: 963.00ms | tok/sec: 544,433 | mfu: 29.10 | epoch: 1 | total time: 2.09m
+step 00142 (69.20%) | loss: 0.128931 | lrm: 0.62 | dt: 963.15ms | tok/sec: 544,348 | mfu: 29.09 | epoch: 1 | total time: 2.10m
+step 00143 (69.69%) | loss: 0.129170 | lrm: 0.61 | dt: 961.52ms | tok/sec: 545,270 | mfu: 29.14 | epoch: 1 | total time: 2.12m
+step 00144 (70.18%) | loss: 0.129381 | lrm: 0.60 | dt: 962.65ms | tok/sec: 544,629 | mfu: 29.11 | epoch: 1 | total time: 2.13m
+step 00145 (70.66%) | loss: 0.130212 | lrm: 0.59 | dt: 966.24ms | tok/sec: 542,605 | mfu: 29.00 | epoch: 1 | total time: 2.15m
+step 00146 (71.15%) | loss: 0.128933 | lrm: 0.58 | dt: 962.76ms | tok/sec: 544,569 | mfu: 29.10 | epoch: 1 | total time: 2.17m
+step 00147 (71.64%) | loss: 0.128636 | lrm: 0.57 | dt: 958.69ms | tok/sec: 546,877 | mfu: 29.23 | epoch: 1 | total time: 2.18m
+step 00148 (72.13%) | loss: 0.128636 | lrm: 0.56 | dt: 959.87ms | tok/sec: 546,205 | mfu: 29.19 | epoch: 1 | total time: 2.20m
+step 00149 (72.63%) | loss: 0.128314 | lrm: 0.55 | dt: 960.38ms | tok/sec: 545,918 | mfu: 29.18 | epoch: 1 | total time: 2.21m
+step 00150 (73.13%) | loss: 0.128769 | lrm: 0.54 | dt: 959.40ms | tok/sec: 546,476 | mfu: 29.21 | epoch: 1 | total time: 2.23m
+step 00151 (73.61%) | loss: 0.127098 | lrm: 0.53 | dt: 959.34ms | tok/sec: 546,509 | mfu: 29.21 | epoch: 1 | total time: 2.25m
+step 00152 (74.10%) | loss: 0.126999 | lrm: 0.52 | dt: 960.15ms | tok/sec: 546,046 | mfu: 29.18 | epoch: 1 | total time: 2.26m
+step 00153 (74.60%) | loss: 0.125914 | lrm: 0.51 | dt: 961.54ms | tok/sec: 545,258 | mfu: 29.14 | epoch: 1 | total time: 2.28m
+step 00154 (75.09%) | loss: 0.126481 | lrm: 0.50 | dt: 963.48ms | tok/sec: 544,160 | mfu: 29.08 | epoch: 1 | total time: 2.29m
+step 00155 (75.58%) | loss: 0.126436 | lrm: 0.49 | dt: 961.08ms | tok/sec: 545,519 | mfu: 29.15 | epoch: 1 | total time: 2.31m
+step 00156 (76.06%) | loss: 0.126246 | lrm: 0.48 | dt: 964.19ms | tok/sec: 543,759 | mfu: 29.06 | epoch: 1 | total time: 2.33m
+step 00157 (76.54%) | loss: 0.125958 | lrm: 0.47 | dt: 960.21ms | tok/sec: 546,012 | mfu: 29.18 | epoch: 1 | total time: 2.34m
+step 00158 (77.03%) | loss: 0.125578 | lrm: 0.46 | dt: 961.00ms | tok/sec: 545,567 | mfu: 29.16 | epoch: 1 | total time: 2.36m
+step 00159 (77.53%) | loss: 0.123362 | lrm: 0.45 | dt: 957.54ms | tok/sec: 547,537 | mfu: 29.26 | epoch: 1 | total time: 2.37m
+step 00160 (78.02%) | loss: 0.122013 | lrm: 0.44 | dt: 960.36ms | tok/sec: 545,931 | mfu: 29.18 | epoch: 1 | total time: 2.39m
+step 00161 (78.50%) | loss: 0.122836 | lrm: 0.43 | dt: 961.62ms | tok/sec: 545,215 | mfu: 29.14 | epoch: 1 | total time: 2.41m
+step 00162 (78.99%) | loss: 0.122954 | lrm: 0.42 | dt: 963.01ms | tok/sec: 544,423 | mfu: 29.10 | epoch: 1 | total time: 2.42m
+step 00163 (79.48%) | loss: 0.123768 | lrm: 0.41 | dt: 959.96ms | tok/sec: 546,154 | mfu: 29.19 | epoch: 1 | total time: 2.44m
+step 00164 (79.97%) | loss: 0.122939 | lrm: 0.40 | dt: 964.44ms | tok/sec: 543,616 | mfu: 29.05 | epoch: 1 | total time: 2.45m
+step 00165 (80.44%) | loss: 0.122541 | lrm: 0.39 | dt: 963.61ms | tok/sec: 544,089 | mfu: 29.08 | epoch: 1 | total time: 2.47m
+step 00166 (80.94%) | loss: 0.122309 | lrm: 0.38 | dt: 959.56ms | tok/sec: 546,386 | mfu: 29.20 | epoch: 1 | total time: 2.49m
+step 00167 (81.43%) | loss: 0.121753 | lrm: 0.37 | dt: 960.59ms | tok/sec: 545,795 | mfu: 29.17 | epoch: 1 | total time: 2.50m
+step 00168 (81.92%) | loss: 0.121718 | lrm: 0.36 | dt: 960.00ms | tok/sec: 546,132 | mfu: 29.19 | epoch: 1 | total time: 2.52m
+step 00169 (82.41%) | loss: 0.122695 | lrm: 0.35 | dt: 963.48ms | tok/sec: 544,159 | mfu: 29.08 | epoch: 1 | total time: 2.53m
+step 00170 (82.90%) | loss: 0.122641 | lrm: 0.34 | dt: 965.88ms | tok/sec: 542,809 | mfu: 29.01 | epoch: 1 | total time: 2.55m
+step 00171 (83.38%) | loss: 0.123465 | lrm: 0.33 | dt: 961.06ms | tok/sec: 545,530 | mfu: 29.15 | epoch: 1 | total time: 2.57m
+step 00172 (83.88%) | loss: 0.125363 | lrm: 0.32 | dt: 960.97ms | tok/sec: 545,579 | mfu: 29.16 | epoch: 1 | total time: 2.58m
+step 00173 (84.37%) | loss: 0.124652 | lrm: 0.31 | dt: 960.23ms | tok/sec: 546,001 | mfu: 29.18 | epoch: 1 | total time: 2.60m
+step 00174 (84.86%) | loss: 0.123194 | lrm: 0.30 | dt: 959.32ms | tok/sec: 546,522 | mfu: 29.21 | epoch: 1 | total time: 2.61m
+step 00175 (85.33%) | loss: 0.123766 | lrm: 0.29 | dt: 958.69ms | tok/sec: 546,878 | mfu: 29.23 | epoch: 1 | total time: 2.63m
+step 00176 (85.83%) | loss: 0.122113 | lrm: 0.28 | dt: 960.91ms | tok/sec: 545,616 | mfu: 29.16 | epoch: 1 | total time: 2.65m
+step 00177 (86.31%) | loss: 0.121605 | lrm: 0.27 | dt: 960.92ms | tok/sec: 545,612 | mfu: 29.16 | epoch: 1 | total time: 2.66m
+step 00178 (86.80%) | loss: 0.121253 | lrm: 0.26 | dt: 960.19ms | tok/sec: 546,023 | mfu: 29.18 | epoch: 1 | total time: 2.68m
+step 00179 (87.30%) | loss: 0.120587 | lrm: 0.25 | dt: 960.65ms | tok/sec: 545,766 | mfu: 29.17 | epoch: 1 | total time: 2.69m
+step 00180 (87.78%) | loss: 0.119627 | lrm: 0.24 | dt: 962.92ms | tok/sec: 544,476 | mfu: 29.10 | epoch: 1 | total time: 2.71m
+step 00181 (88.27%) | loss: 0.118208 | lrm: 0.23 | dt: 963.07ms | tok/sec: 544,394 | mfu: 29.09 | epoch: 1 | total time: 2.73m
+step 00182 (88.75%) | loss: 0.118061 | lrm: 0.23 | dt: 959.61ms | tok/sec: 546,356 | mfu: 29.20 | epoch: 1 | total time: 2.74m
+step 00183 (89.24%) | loss: 0.118710 | lrm: 0.22 | dt: 960.80ms | tok/sec: 545,680 | mfu: 29.16 | epoch: 1 | total time: 2.76m
+step 00184 (89.73%) | loss: 0.118606 | lrm: 0.21 | dt: 960.21ms | tok/sec: 546,014 | mfu: 29.18 | epoch: 1 | total time: 2.77m
+step 00185 (90.21%) | loss: 0.119307 | lrm: 0.20 | dt: 959.87ms | tok/sec: 546,207 | mfu: 29.19 | epoch: 1 | total time: 2.79m
+step 00186 (90.70%) | loss: 0.118669 | lrm: 0.19 | dt: 961.83ms | tok/sec: 545,092 | mfu: 29.13 | epoch: 1 | total time: 2.81m
+step 00187 (91.17%) | loss: 0.119182 | lrm: 0.18 | dt: 958.54ms | tok/sec: 546,965 | mfu: 29.23 | epoch: 1 | total time: 2.82m
+step 00188 (91.66%) | loss: 0.116816 | lrm: 0.17 | dt: 962.07ms | tok/sec: 544,960 | mfu: 29.12 | epoch: 1 | total time: 2.84m
+step 00189 (92.16%) | loss: 0.116590 | lrm: 0.16 | dt: 961.84ms | tok/sec: 545,091 | mfu: 29.13 | epoch: 1 | total time: 2.85m
+step 00190 (92.65%) | loss: 0.115966 | lrm: 0.15 | dt: 968.26ms | tok/sec: 541,473 | mfu: 28.94 | epoch: 1 | total time: 2.87m
+step 00191 (93.14%) | loss: 0.115182 | lrm: 0.14 | dt: 963.18ms | tok/sec: 544,328 | mfu: 29.09 | epoch: 1 | total time: 2.89m
+step 00192 (93.62%) | loss: 0.115985 | lrm: 0.13 | dt: 959.99ms | tok/sec: 546,138 | mfu: 29.19 | epoch: 1 | total time: 2.90m
+step 00193 (94.11%) | loss: 0.116140 | lrm: 0.12 | dt: 963.84ms | tok/sec: 543,958 | mfu: 29.07 | epoch: 1 | total time: 2.92m
+step 00194 (94.59%) | loss: 0.117347 | lrm: 0.11 | dt: 966.88ms | tok/sec: 542,248 | mfu: 28.98 | epoch: 1 | total time: 2.93m
+step 00195 (95.08%) | loss: 0.116855 | lrm: 0.10 | dt: 959.89ms | tok/sec: 546,194 | mfu: 29.19 | epoch: 1 | total time: 2.95m
+step 00196 (95.57%) | loss: 0.114849 | lrm: 0.09 | dt: 964.41ms | tok/sec: 543,633 | mfu: 29.05 | epoch: 1 | total time: 2.97m
+step 00197 (96.05%) | loss: 0.114685 | lrm: 0.08 | dt: 962.66ms | tok/sec: 544,626 | mfu: 29.11 | epoch: 1 | total time: 2.98m
+step 00198 (96.53%) | loss: 0.114158 | lrm: 0.07 | dt: 960.45ms | tok/sec: 545,877 | mfu: 29.17 | epoch: 1 | total time: 3.00m
+step 00199 (97.03%) | loss: 0.114984 | lrm: 0.06 | dt: 963.10ms | tok/sec: 544,377 | mfu: 29.09 | epoch: 1 | total time: 3.01m
+step 00200 (97.51%) | loss: 0.115718 | lrm: 0.05 | dt: 966.50ms | tok/sec: 542,460 | mfu: 28.99 | epoch: 1 | total time: 3.03m
+Step 00200 | Validation bpb: 0.3560
+step 00201 (98.00%) | loss: 0.113767 | lrm: 0.04 | dt: 968.26ms | tok/sec: 541,474 | mfu: 28.94 | epoch: 1 | total time: 3.05m
+step 00202 (98.49%) | loss: 0.114338 | lrm: 0.03 | dt: 960.89ms | tok/sec: 545,627 | mfu: 29.16 | epoch: 1 | total time: 3.06m
+step 00203 (99.00%) | loss: 0.112933 | lrm: 0.02 | dt: 966.34ms | tok/sec: 542,551 | mfu: 29.00 | epoch: 1 | total time: 3.08m
+step 00204 (99.48%) | loss: 0.112393 | lrm: 0.01 | dt: 957.21ms | tok/sec: 547,724 | mfu: 29.27 | epoch: 1 | total time: 3.09m
+step 00205 (99.97%) | loss: 0.112900 | lrm: 0.00 | dt: 962.38ms | tok/sec: 544,781 | mfu: 29.11 | epoch: 2 | total time: 3.11m
+Step 00205 | Validation bpb: 0.3561
+2026-12-10 02:29:39,326 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /scratch/taj/nanochat/chatsft_checkpoints/d12_dryrun/optim_000205_rank3.pt
+2026-12-10 02:29:39,326 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /scratch/taj/nanochat/chatsft_checkpoints/d12_dryrun/optim_000205_rank1.pt
+2026-12-10 02:29:39,377 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /scratch/taj/nanochat/chatsft_checkpoints/d12_dryrun/optim_000205_rank2.pt
+2026-12-10 02:29:39,599 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/taj/nanochat/chatsft_checkpoints/d12_dryrun/model_000205.pt
+2026-12-10 02:29:39,604 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/taj/nanochat/chatsft_checkpoints/d12_dryrun/meta_000205.json
+2026-12-10 02:29:39,775 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved optimizer state to: /scratch/taj/nanochat/chatsft_checkpoints/d12_dryrun/optim_000205_rank0.pt
+Peak memory usage: 15546.65MiB
+Total training time: 3.11m
+Minimum validation bpb: 0.3560
+Training FLOPs of this run: 8.317e+16 | cumulative incl. parents: 1.106e+18
+Autodetected device type: cuda
+2026-12-10 02:29:50,040 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 4
+2026-12-10 02:29:50,041 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/taj/nanochat/chatsft_checkpoints/d12_dryrun with step 205
+2026-12-10 02:29:50,312 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Model: sft:d12_dryrun | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [640/638] running accuracy 29.38% | 15s
+================================================================================
+              code/mbpp_easy:   2.20%  (n=91)
+            code/python_math:  65.00%  (n=200)
+             math/arithmetic:  12.50%  (n=200)
+             math/gsm8k_easy:   9.52%  (n=147)
+                 family code:  33.60%
+                 family math:  11.01%
+                 FINAL SCORE:  22.31
+--------------------------------------------------------------------------------
+      inference tokens: mean 170 / max 636 per problem (allowance 16,384; inference FLOPs, not charged: 3.83e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 8.317e+16 FLOPs (  2.77% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.106e+18 FLOPs ( 36.85% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 15s
+Wrote results/final/d12_dryrun_sft.json
+Wrote results/final/d12_dryrun_sft.jsonl
+Autodetected device type: cuda
+2026-12-10 02:30:15,036 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 4
+2026-12-10 02:30:15,036 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/taj/nanochat/chatsft_checkpoints/d12_dryrun with step 205
+2026-12-10 02:30:15,334 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+RL budget: 2e+07 math tokens + 0 code tokens | sources: ['gsm8k']
+Step 1 | math | mean reward 0.660 | math 4.68e+04/2e+07 code 0/0 tokens | 6s
+Step 2 | math | mean reward 0.820 | math 1e+05/2e+07 code 0/0 tokens | 9s
+Step 3 | math | mean reward 0.871 | math 1.5e+05/2e+07 code 0/0 tokens | 11s
+Step 4 | math | mean reward 0.887 | math 1.98e+05/2e+07 code 0/0 tokens | 14s
+Step 5 | math | mean reward 0.875 | math 2.48e+05/2e+07 code 0/0 tokens | 16s
+Step 6 | math | mean reward 0.629 | math 2.91e+05/2e+07 code 0/0 tokens | 19s
+Step 7 | math | mean reward 0.695 | math 3.36e+05/2e+07 code 0/0 tokens | 21s
+Step 8 | math | mean reward 0.754 | math 3.88e+05/2e+07 code 0/0 tokens | 24s
+Step 9 | math | mean reward 0.695 | math 4.38e+05/2e+07 code 0/0 tokens | 26s
+Step 10 | math | mean reward 0.793 | math 4.91e+05/2e+07 code 0/0 tokens | 28s
+Step 11 | math | mean reward 0.602 | math 5.38e+05/2e+07 code 0/0 tokens | 31s
+Step 12 | math | mean reward 0.777 | math 5.87e+05/2e+07 code 0/0 tokens | 33s
+Step 13 | math | mean reward 0.781 | math 6.35e+05/2e+07 code 0/0 tokens | 36s
+Step 14 | math | mean reward 0.840 | math 6.89e+05/2e+07 code 0/0 tokens | 38s
+Step 15 | math | mean reward 0.652 | math 7.33e+05/2e+07 code 0/0 tokens | 41s
+Step 16 | math | mean reward 0.754 | math 7.78e+05/2e+07 code 0/0 tokens | 43s
+Step 17 | math | mean reward 0.742 | math 8.25e+05/2e+07 code 0/0 tokens | 46s
+Step 18 | math | mean reward 0.711 | math 8.69e+05/2e+07 code 0/0 tokens | 48s
+Step 19 | math | mean reward 0.613 | math 9.12e+05/2e+07 code 0/0 tokens | 50s
+Step 20 | math | mean reward 0.883 | math 9.61e+05/2e+07 code 0/0 tokens | 53s
+Step 21 | math | mean reward 0.770 | math 1.02e+06/2e+07 code 0/0 tokens | 55s
+Step 22 | math | mean reward 0.820 | math 1.06e+06/2e+07 code 0/0 tokens | 58s
+Step 23 | math | mean reward 0.891 | math 1.11e+06/2e+07 code 0/0 tokens | 60s
+Step 24 | math | mean reward 0.750 | math 1.16e+06/2e+07 code 0/0 tokens | 63s
+Step 25 | math | mean reward 0.762 | math 1.21e+06/2e+07 code 0/0 tokens | 65s
+Step 26 | math | mean reward 0.883 | math 1.26e+06/2e+07 code 0/0 tokens | 68s
+Step 27 | math | mean reward 0.805 | math 1.3e+06/2e+07 code 0/0 tokens | 69s
+Step 28 | math | mean reward 0.816 | math 1.34e+06/2e+07 code 0/0 tokens | 72s
+Step 29 | math | mean reward 0.801 | math 1.39e+06/2e+07 code 0/0 tokens | 74s
+Step 30 | math | mean reward 0.820 | math 1.44e+06/2e+07 code 0/0 tokens | 77s
+Step 31 | math | mean reward 0.766 | math 1.49e+06/2e+07 code 0/0 tokens | 79s
+Step 32 | math | mean reward 0.637 | math 1.54e+06/2e+07 code 0/0 tokens | 82s
+Step 33 | math | mean reward 0.707 | math 1.59e+06/2e+07 code 0/0 tokens | 84s
+Step 34 | math | mean reward 0.824 | math 1.63e+06/2e+07 code 0/0 tokens | 86s
+Step 35 | math | mean reward 0.863 | math 1.68e+06/2e+07 code 0/0 tokens | 89s
+Step 36 | math | mean reward 0.785 | math 1.72e+06/2e+07 code 0/0 tokens | 91s
+Step 37 | math | mean reward 0.801 | math 1.76e+06/2e+07 code 0/0 tokens | 94s
+Step 38 | math | mean reward 0.840 | math 1.81e+06/2e+07 code 0/0 tokens | 96s
+Step 39 | math | mean reward 0.793 | math 1.86e+06/2e+07 code 0/0 tokens | 98s
+Step 40 | math | mean reward 0.863 | math 1.91e+06/2e+07 code 0/0 tokens | 101s
+Step 41 | math | mean reward 0.703 | math 1.96e+06/2e+07 code 0/0 tokens | 103s
+Step 42 | math | mean reward 0.711 | math 2e+06/2e+07 code 0/0 tokens | 106s
+Step 43 | math | mean reward 0.762 | math 2.06e+06/2e+07 code 0/0 tokens | 108s
+Step 44 | math | mean reward 0.836 | math 2.1e+06/2e+07 code 0/0 tokens | 111s
+Step 45 | math | mean reward 0.840 | math 2.15e+06/2e+07 code 0/0 tokens | 113s
+Step 46 | math | mean reward 0.777 | math 2.2e+06/2e+07 code 0/0 tokens | 116s
+Step 47 | math | mean reward 0.785 | math 2.25e+06/2e+07 code 0/0 tokens | 118s
+Step 48 | math | mean reward 0.832 | math 2.3e+06/2e+07 code 0/0 tokens | 121s
+Step 49 | math | mean reward 0.855 | math 2.34e+06/2e+07 code 0/0 tokens | 123s
+Step 50 | math | mean reward 0.836 | math 2.38e+06/2e+07 code 0/0 tokens | 126s
+Step 51 | math | mean reward 0.820 | math 2.43e+06/2e+07 code 0/0 tokens | 128s
+Step 52 | math | mean reward 0.816 | math 2.47e+06/2e+07 code 0/0 tokens | 130s
+Step 53 | math | mean reward 0.812 | math 2.51e+06/2e+07 code 0/0 tokens | 132s
+Step 54 | math | mean reward 0.898 | math 2.56e+06/2e+07 code 0/0 tokens | 134s
+Step 55 | math | mean reward 0.812 | math 2.61e+06/2e+07 code 0/0 tokens | 137s
+Step 56 | math | mean reward 0.840 | math 2.66e+06/2e+07 code 0/0 tokens | 139s
+Step 57 | math | mean reward 0.750 | math 2.71e+06/2e+07 code 0/0 tokens | 142s
+Step 58 | math | mean reward 0.918 | math 2.74e+06/2e+07 code 0/0 tokens | 143s
+Step 59 | math | mean reward 0.840 | math 2.79e+06/2e+07 code 0/0 tokens | 146s
+Step 60 | math | mean reward 0.852 | math 2.84e+06/2e+07 code 0/0 tokens | 148s
+Step 61 | math | mean reward 0.926 | math 2.88e+06/2e+07 code 0/0 tokens | 151s
+Step 62 | math | mean reward 0.742 | math 2.93e+06/2e+07 code 0/0 tokens | 153s
+Step 63 | math | mean reward 0.816 | math 2.98e+06/2e+07 code 0/0 tokens | 155s
+Step 64 | math | mean reward 0.676 | math 3.02e+06/2e+07 code 0/0 tokens | 158s
+Step 65 | math | mean reward 0.836 | math 3.07e+06/2e+07 code 0/0 tokens | 160s
+Step 66 | math | mean reward 0.734 | math 3.12e+06/2e+07 code 0/0 tokens | 163s
+Step 67 | math | mean reward 0.742 | math 3.16e+06/2e+07 code 0/0 tokens | 165s
+Step 68 | math | mean reward 0.840 | math 3.21e+06/2e+07 code 0/0 tokens | 168s
+Step 69 | math | mean reward 0.910 | math 3.25e+06/2e+07 code 0/0 tokens | 170s
+Step 70 | math | mean reward 0.898 | math 3.3e+06/2e+07 code 0/0 tokens | 173s
+Step 71 | math | mean reward 0.730 | math 3.35e+06/2e+07 code 0/0 tokens | 175s
+Step 72 | math | mean reward 0.938 | math 3.4e+06/2e+07 code 0/0 tokens | 177s
+Step 73 | math | mean reward 0.949 | math 3.44e+06/2e+07 code 0/0 tokens | 179s
+Step 74 | math | mean reward 0.891 | math 3.48e+06/2e+07 code 0/0 tokens | 182s
+Step 75 | math | mean reward 0.836 | math 3.53e+06/2e+07 code 0/0 tokens | 184s
+Step 76 | math | mean reward 0.863 | math 3.58e+06/2e+07 code 0/0 tokens | 186s
+Step 77 | math | mean reward 0.895 | math 3.63e+06/2e+07 code 0/0 tokens | 189s
+Step 78 | math | mean reward 0.809 | math 3.68e+06/2e+07 code 0/0 tokens | 191s
+Step 79 | math | mean reward 0.797 | math 3.73e+06/2e+07 code 0/0 tokens | 194s
+Step 80 | math | mean reward 0.844 | math 3.77e+06/2e+07 code 0/0 tokens | 196s
+Step 81 | math | mean reward 0.797 | math 3.82e+06/2e+07 code 0/0 tokens | 199s
+Step 82 | math | mean reward 0.723 | math 3.87e+06/2e+07 code 0/0 tokens | 201s
+Step 83 | math | mean reward 0.852 | math 3.91e+06/2e+07 code 0/0 tokens | 204s
+Step 84 | math | mean reward 0.801 | math 3.96e+06/2e+07 code 0/0 tokens | 206s
+Step 85 | math | mean reward 0.742 | math 4e+06/2e+07 code 0/0 tokens | 208s
+Step 86 | math | mean reward 0.734 | math 4.05e+06/2e+07 code 0/0 tokens | 211s
+Step 87 | math | mean reward 0.922 | math 4.11e+06/2e+07 code 0/0 tokens | 214s
+Step 88 | math | mean reward 0.766 | math 4.15e+06/2e+07 code 0/0 tokens | 216s
+Step 89 | math | mean reward 0.777 | math 4.2e+06/2e+07 code 0/0 tokens | 218s
+Step 90 | math | mean reward 0.844 | math 4.25e+06/2e+07 code 0/0 tokens | 221s
+Step 91 | math | mean reward 0.762 | math 4.3e+06/2e+07 code 0/0 tokens | 223s
+Step 92 | math | mean reward 0.805 | math 4.34e+06/2e+07 code 0/0 tokens | 226s
+Step 93 | math | mean reward 0.844 | math 4.39e+06/2e+07 code 0/0 tokens | 228s
+Step 94 | math | mean reward 0.742 | math 4.44e+06/2e+07 code 0/0 tokens | 231s
+Step 95 | math | mean reward 0.680 | math 4.48e+06/2e+07 code 0/0 tokens | 233s
+Step 96 | math | mean reward 0.930 | math 4.53e+06/2e+07 code 0/0 tokens | 236s
+Step 97 | math | mean reward 0.871 | math 4.57e+06/2e+07 code 0/0 tokens | 238s
+Step 98 | math | mean reward 0.828 | math 4.62e+06/2e+07 code 0/0 tokens | 240s
+Step 99 | math | mean reward 0.723 | math 4.67e+06/2e+07 code 0/0 tokens | 243s
+Step 100 | math | mean reward 0.848 | math 4.71e+06/2e+07 code 0/0 tokens | 245s
+2026-12-10 02:34:21,120 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun/model_000100.pt
+2026-12-10 02:34:21,121 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun/meta_000100.json
+Saved /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun step 100: C_RL = 5.325e+15 FLOPs | cumulative 1.111e+18 (37.0% of budget)
+Step 101 | math | mean reward 0.887 | math 4.76e+06/2e+07 code 0/0 tokens | 248s
+Step 102 | math | mean reward 0.863 | math 4.8e+06/2e+07 code 0/0 tokens | 250s
+Step 103 | math | mean reward 0.820 | math 4.85e+06/2e+07 code 0/0 tokens | 253s
+Step 104 | math | mean reward 0.863 | math 4.91e+06/2e+07 code 0/0 tokens | 255s
+Step 105 | math | mean reward 0.887 | math 4.95e+06/2e+07 code 0/0 tokens | 258s
+Step 106 | math | mean reward 0.906 | math 4.99e+06/2e+07 code 0/0 tokens | 260s
+Step 107 | math | mean reward 0.785 | math 5.04e+06/2e+07 code 0/0 tokens | 262s
+Step 108 | math | mean reward 0.789 | math 5.09e+06/2e+07 code 0/0 tokens | 265s
+Step 109 | math | mean reward 0.820 | math 5.14e+06/2e+07 code 0/0 tokens | 267s
+Step 110 | math | mean reward 0.684 | math 5.19e+06/2e+07 code 0/0 tokens | 270s
+Step 111 | math | mean reward 0.766 | math 5.23e+06/2e+07 code 0/0 tokens | 272s
+Step 112 | math | mean reward 0.801 | math 5.28e+06/2e+07 code 0/0 tokens | 275s
+Step 113 | math | mean reward 0.848 | math 5.33e+06/2e+07 code 0/0 tokens | 277s
+Step 114 | math | mean reward 0.711 | math 5.38e+06/2e+07 code 0/0 tokens | 280s
+Step 115 | math | mean reward 0.871 | math 5.42e+06/2e+07 code 0/0 tokens | 282s
+Step 116 | math | mean reward 0.734 | math 5.47e+06/2e+07 code 0/0 tokens | 285s
+Step 117 | math | mean reward 0.836 | math 5.52e+06/2e+07 code 0/0 tokens | 287s
+Step 118 | math | mean reward 0.816 | math 5.57e+06/2e+07 code 0/0 tokens | 290s
+Step 119 | math | mean reward 0.828 | math 5.62e+06/2e+07 code 0/0 tokens | 292s
+Step 120 | math | mean reward 0.891 | math 5.66e+06/2e+07 code 0/0 tokens | 294s
+Step 121 | math | mean reward 0.777 | math 5.71e+06/2e+07 code 0/0 tokens | 297s
+Step 122 | math | mean reward 0.805 | math 5.76e+06/2e+07 code 0/0 tokens | 299s
+Step 123 | math | mean reward 0.824 | math 5.8e+06/2e+07 code 0/0 tokens | 302s
+Step 124 | math | mean reward 0.797 | math 5.86e+06/2e+07 code 0/0 tokens | 304s
+Step 125 | math | mean reward 0.746 | math 5.9e+06/2e+07 code 0/0 tokens | 307s
+Step 126 | math | mean reward 0.676 | math 5.94e+06/2e+07 code 0/0 tokens | 310s
+Step 127 | math | mean reward 0.871 | math 5.99e+06/2e+07 code 0/0 tokens | 312s
+Step 128 | math | mean reward 0.691 | math 6.03e+06/2e+07 code 0/0 tokens | 314s
+Step 129 | math | mean reward 0.551 | math 6.08e+06/2e+07 code 0/0 tokens | 317s
+Step 130 | math | mean reward 0.734 | math 6.12e+06/2e+07 code 0/0 tokens | 320s
+Step 131 | math | mean reward 0.691 | math 6.17e+06/2e+07 code 0/0 tokens | 322s
+Step 132 | math | mean reward 0.754 | math 6.21e+06/2e+07 code 0/0 tokens | 324s
+Step 133 | math | mean reward 0.645 | math 6.26e+06/2e+07 code 0/0 tokens | 327s
+Step 134 | math | mean reward 0.863 | math 6.3e+06/2e+07 code 0/0 tokens | 329s
+Step 135 | math | mean reward 0.719 | math 6.35e+06/2e+07 code 0/0 tokens | 332s
+Step 136 | math | mean reward 0.617 | math 6.4e+06/2e+07 code 0/0 tokens | 335s
+Step 137 | math | mean reward 0.746 | math 6.45e+06/2e+07 code 0/0 tokens | 337s
+Step 138 | math | mean reward 0.715 | math 6.5e+06/2e+07 code 0/0 tokens | 340s
+Step 139 | math | mean reward 0.801 | math 6.55e+06/2e+07 code 0/0 tokens | 342s
+Step 140 | math | mean reward 0.688 | math 6.59e+06/2e+07 code 0/0 tokens | 345s
+Step 141 | math | mean reward 0.715 | math 6.64e+06/2e+07 code 0/0 tokens | 347s
+Step 142 | math | mean reward 0.617 | math 6.7e+06/2e+07 code 0/0 tokens | 350s
+Step 143 | math | mean reward 0.617 | math 6.74e+06/2e+07 code 0/0 tokens | 352s
+Step 144 | math | mean reward 0.684 | math 6.79e+06/2e+07 code 0/0 tokens | 355s
+Step 145 | math | mean reward 0.820 | math 6.84e+06/2e+07 code 0/0 tokens | 357s
+Step 146 | math | mean reward 0.676 | math 6.9e+06/2e+07 code 0/0 tokens | 360s
+Step 147 | math | mean reward 0.703 | math 6.95e+06/2e+07 code 0/0 tokens | 363s
+Step 148 | math | mean reward 0.852 | math 6.99e+06/2e+07 code 0/0 tokens | 365s
+Step 149 | math | mean reward 0.566 | math 7.04e+06/2e+07 code 0/0 tokens | 368s
+Step 150 | math | mean reward 0.730 | math 7.09e+06/2e+07 code 0/0 tokens | 370s
+Step 151 | math | mean reward 0.801 | math 7.14e+06/2e+07 code 0/0 tokens | 373s
+Step 152 | math | mean reward 0.465 | math 7.19e+06/2e+07 code 0/0 tokens | 376s
+Step 153 | math | mean reward 0.754 | math 7.24e+06/2e+07 code 0/0 tokens | 378s
+Step 154 | math | mean reward 0.707 | math 7.28e+06/2e+07 code 0/0 tokens | 381s
+Step 155 | math | mean reward 0.734 | math 7.32e+06/2e+07 code 0/0 tokens | 383s
+Step 156 | math | mean reward 0.691 | math 7.37e+06/2e+07 code 0/0 tokens | 386s
+Step 157 | math | mean reward 0.656 | math 7.41e+06/2e+07 code 0/0 tokens | 388s
+Step 158 | math | mean reward 0.723 | math 7.46e+06/2e+07 code 0/0 tokens | 391s
+Step 159 | math | mean reward 0.590 | math 7.51e+06/2e+07 code 0/0 tokens | 393s
+Step 160 | math | mean reward 0.676 | math 7.56e+06/2e+07 code 0/0 tokens | 396s
+Step 161 | math | mean reward 0.684 | math 7.61e+06/2e+07 code 0/0 tokens | 398s
+Step 162 | math | mean reward 0.695 | math 7.65e+06/2e+07 code 0/0 tokens | 401s
+Step 163 | math | mean reward 0.422 | math 7.7e+06/2e+07 code 0/0 tokens | 403s
+Step 164 | math | mean reward 0.500 | math 7.75e+06/2e+07 code 0/0 tokens | 406s
+Step 165 | math | mean reward 0.652 | math 7.79e+06/2e+07 code 0/0 tokens | 409s
+Step 166 | math | mean reward 0.711 | math 7.84e+06/2e+07 code 0/0 tokens | 411s
+Step 167 | math | mean reward 0.629 | math 7.89e+06/2e+07 code 0/0 tokens | 414s
+Step 168 | math | mean reward 0.586 | math 7.94e+06/2e+07 code 0/0 tokens | 416s
+Step 169 | math | mean reward 0.609 | math 7.99e+06/2e+07 code 0/0 tokens | 419s
+Step 170 | math | mean reward 0.652 | math 8.04e+06/2e+07 code 0/0 tokens | 421s
+Step 171 | math | mean reward 0.617 | math 8.08e+06/2e+07 code 0/0 tokens | 424s
+Step 172 | math | mean reward 0.605 | math 8.13e+06/2e+07 code 0/0 tokens | 426s
+Step 173 | math | mean reward 0.602 | math 8.18e+06/2e+07 code 0/0 tokens | 429s
+Step 174 | math | mean reward 0.688 | math 8.23e+06/2e+07 code 0/0 tokens | 431s
+Step 175 | math | mean reward 0.633 | math 8.28e+06/2e+07 code 0/0 tokens | 434s
+Step 176 | math | mean reward 0.484 | math 8.33e+06/2e+07 code 0/0 tokens | 437s
+Step 177 | math | mean reward 0.578 | math 8.38e+06/2e+07 code 0/0 tokens | 439s
+Step 178 | math | mean reward 0.578 | math 8.43e+06/2e+07 code 0/0 tokens | 442s
+Step 179 | math | mean reward 0.473 | math 8.48e+06/2e+07 code 0/0 tokens | 444s
+Step 180 | math | mean reward 0.617 | math 8.52e+06/2e+07 code 0/0 tokens | 447s
+Step 181 | math | mean reward 0.590 | math 8.57e+06/2e+07 code 0/0 tokens | 449s
+Step 182 | math | mean reward 0.547 | math 8.62e+06/2e+07 code 0/0 tokens | 452s
+Step 183 | math | mean reward 0.578 | math 8.67e+06/2e+07 code 0/0 tokens | 454s
+Step 184 | math | mean reward 0.578 | math 8.72e+06/2e+07 code 0/0 tokens | 457s
+Step 185 | math | mean reward 0.406 | math 8.77e+06/2e+07 code 0/0 tokens | 460s
+Step 186 | math | mean reward 0.676 | math 8.82e+06/2e+07 code 0/0 tokens | 462s
+Step 187 | math | mean reward 0.500 | math 8.87e+06/2e+07 code 0/0 tokens | 465s
+Step 188 | math | mean reward 0.465 | math 8.93e+06/2e+07 code 0/0 tokens | 467s
+Step 189 | math | mean reward 0.547 | math 8.98e+06/2e+07 code 0/0 tokens | 470s
+Step 190 | math | mean reward 0.492 | math 9.03e+06/2e+07 code 0/0 tokens | 473s
+Step 191 | math | mean reward 0.520 | math 9.07e+06/2e+07 code 0/0 tokens | 475s
+Step 192 | math | mean reward 0.527 | math 9.12e+06/2e+07 code 0/0 tokens | 478s
+Step 193 | math | mean reward 0.445 | math 9.18e+06/2e+07 code 0/0 tokens | 480s
+Step 194 | math | mean reward 0.453 | math 9.24e+06/2e+07 code 0/0 tokens | 483s
+Step 195 | math | mean reward 0.383 | math 9.29e+06/2e+07 code 0/0 tokens | 486s
+Step 196 | math | mean reward 0.539 | math 9.35e+06/2e+07 code 0/0 tokens | 488s
+Step 197 | math | mean reward 0.535 | math 9.4e+06/2e+07 code 0/0 tokens | 491s
+Step 198 | math | mean reward 0.324 | math 9.46e+06/2e+07 code 0/0 tokens | 493s
+Step 199 | math | mean reward 0.480 | math 9.51e+06/2e+07 code 0/0 tokens | 496s
+Step 200 | math | mean reward 0.520 | math 9.56e+06/2e+07 code 0/0 tokens | 498s
+2026-12-10 02:38:34,211 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun/model_000200.pt
+2026-12-10 02:38:34,217 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun/meta_000200.json
+Saved /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun step 200: C_RL = 1.127e+16 FLOPs | cumulative 1.117e+18 (37.2% of budget)
+Step 201 | math | mean reward 0.391 | math 9.61e+06/2e+07 code 0/0 tokens | 501s
+Step 202 | math | mean reward 0.473 | math 9.67e+06/2e+07 code 0/0 tokens | 504s
+Step 203 | math | mean reward 0.316 | math 9.72e+06/2e+07 code 0/0 tokens | 506s
+Step 204 | math | mean reward 0.523 | math 9.77e+06/2e+07 code 0/0 tokens | 509s
+Step 205 | math | mean reward 0.406 | math 9.83e+06/2e+07 code 0/0 tokens | 512s
+Step 206 | math | mean reward 0.496 | math 9.89e+06/2e+07 code 0/0 tokens | 514s
+Step 207 | math | mean reward 0.402 | math 9.94e+06/2e+07 code 0/0 tokens | 517s
+Step 208 | math | mean reward 0.281 | math 1e+07/2e+07 code 0/0 tokens | 519s
+Step 209 | math | mean reward 0.355 | math 1.01e+07/2e+07 code 0/0 tokens | 522s
+Step 210 | math | mean reward 0.359 | math 1.01e+07/2e+07 code 0/0 tokens | 525s
+Step 211 | math | mean reward 0.180 | math 1.02e+07/2e+07 code 0/0 tokens | 527s
+Step 212 | math | mean reward 0.367 | math 1.02e+07/2e+07 code 0/0 tokens | 530s
+Step 213 | math | mean reward 0.289 | math 1.03e+07/2e+07 code 0/0 tokens | 533s
+Step 214 | math | mean reward 0.445 | math 1.03e+07/2e+07 code 0/0 tokens | 535s
+Step 215 | math | mean reward 0.336 | math 1.04e+07/2e+07 code 0/0 tokens | 538s
+Step 216 | math | mean reward 0.531 | math 1.04e+07/2e+07 code 0/0 tokens | 540s
+Step 217 | math | mean reward 0.418 | math 1.05e+07/2e+07 code 0/0 tokens | 543s
+Step 218 | math | mean reward 0.266 | math 1.05e+07/2e+07 code 0/0 tokens | 546s
+Step 219 | math | mean reward 0.355 | math 1.06e+07/2e+07 code 0/0 tokens | 548s
+Step 220 | math | mean reward 0.469 | math 1.07e+07/2e+07 code 0/0 tokens | 551s
+Step 221 | math | mean reward 0.305 | math 1.07e+07/2e+07 code 0/0 tokens | 553s
+Step 222 | math | mean reward 0.242 | math 1.08e+07/2e+07 code 0/0 tokens | 556s
+Step 223 | math | mean reward 0.449 | math 1.08e+07/2e+07 code 0/0 tokens | 559s
+Step 224 | math | mean reward 0.383 | math 1.09e+07/2e+07 code 0/0 tokens | 561s
+Step 225 | math | mean reward 0.234 | math 1.09e+07/2e+07 code 0/0 tokens | 564s
+Step 226 | math | mean reward 0.332 | math 1.1e+07/2e+07 code 0/0 tokens | 566s
+Step 227 | math | mean reward 0.320 | math 1.1e+07/2e+07 code 0/0 tokens | 569s
+Step 228 | math | mean reward 0.367 | math 1.11e+07/2e+07 code 0/0 tokens | 571s
+Step 229 | math | mean reward 0.281 | math 1.11e+07/2e+07 code 0/0 tokens | 574s
+Step 230 | math | mean reward 0.309 | math 1.12e+07/2e+07 code 0/0 tokens | 577s
+Step 231 | math | mean reward 0.297 | math 1.13e+07/2e+07 code 0/0 tokens | 579s
+Step 232 | math | mean reward 0.320 | math 1.13e+07/2e+07 code 0/0 tokens | 582s
+Step 233 | math | mean reward 0.340 | math 1.14e+07/2e+07 code 0/0 tokens | 584s
+Step 234 | math | mean reward 0.277 | math 1.14e+07/2e+07 code 0/0 tokens | 587s
+Step 235 | math | mean reward 0.406 | math 1.15e+07/2e+07 code 0/0 tokens | 590s
+Step 236 | math | mean reward 0.266 | math 1.15e+07/2e+07 code 0/0 tokens | 592s
+Step 237 | math | mean reward 0.402 | math 1.16e+07/2e+07 code 0/0 tokens | 595s
+Step 238 | math | mean reward 0.309 | math 1.16e+07/2e+07 code 0/0 tokens | 597s
+Step 239 | math | mean reward 0.250 | math 1.17e+07/2e+07 code 0/0 tokens | 600s
+Step 240 | math | mean reward 0.195 | math 1.18e+07/2e+07 code 0/0 tokens | 602s
+Step 241 | math | mean reward 0.340 | math 1.18e+07/2e+07 code 0/0 tokens | 605s
+Step 242 | math | mean reward 0.312 | math 1.19e+07/2e+07 code 0/0 tokens | 608s
+Step 243 | math | mean reward 0.199 | math 1.19e+07/2e+07 code 0/0 tokens | 610s
+Step 244 | math | mean reward 0.375 | math 1.2e+07/2e+07 code 0/0 tokens | 613s
+Step 245 | math | mean reward 0.199 | math 1.2e+07/2e+07 code 0/0 tokens | 615s
+Step 246 | math | mean reward 0.258 | math 1.21e+07/2e+07 code 0/0 tokens | 618s
+Step 247 | math | mean reward 0.234 | math 1.21e+07/2e+07 code 0/0 tokens | 621s
+Step 248 | math | mean reward 0.184 | math 1.22e+07/2e+07 code 0/0 tokens | 623s
+Step 249 | math | mean reward 0.367 | math 1.23e+07/2e+07 code 0/0 tokens | 626s
+Step 250 | math | mean reward 0.293 | math 1.23e+07/2e+07 code 0/0 tokens | 628s
+Step 251 | math | mean reward 0.164 | math 1.24e+07/2e+07 code 0/0 tokens | 631s
+Step 252 | math | mean reward 0.230 | math 1.24e+07/2e+07 code 0/0 tokens | 634s
+Step 253 | math | mean reward 0.188 | math 1.25e+07/2e+07 code 0/0 tokens | 636s
+Step 254 | math | mean reward 0.336 | math 1.25e+07/2e+07 code 0/0 tokens | 639s
+Step 255 | math | mean reward 0.172 | math 1.26e+07/2e+07 code 0/0 tokens | 641s
+Step 256 | math | mean reward 0.316 | math 1.26e+07/2e+07 code 0/0 tokens | 644s
+Step 257 | math | mean reward 0.352 | math 1.27e+07/2e+07 code 0/0 tokens | 646s
+Step 258 | math | mean reward 0.293 | math 1.28e+07/2e+07 code 0/0 tokens | 649s
+Step 259 | math | mean reward 0.180 | math 1.28e+07/2e+07 code 0/0 tokens | 652s
+Step 260 | math | mean reward 0.199 | math 1.29e+07/2e+07 code 0/0 tokens | 654s
+Step 261 | math | mean reward 0.156 | math 1.29e+07/2e+07 code 0/0 tokens | 657s
+Step 262 | math | mean reward 0.215 | math 1.3e+07/2e+07 code 0/0 tokens | 660s
+Step 263 | math | mean reward 0.254 | math 1.3e+07/2e+07 code 0/0 tokens | 662s
+Step 264 | math | mean reward 0.152 | math 1.31e+07/2e+07 code 0/0 tokens | 665s
+Step 265 | math | mean reward 0.168 | math 1.32e+07/2e+07 code 0/0 tokens | 667s
+Step 266 | math | mean reward 0.285 | math 1.32e+07/2e+07 code 0/0 tokens | 670s
+Step 267 | math | mean reward 0.152 | math 1.33e+07/2e+07 code 0/0 tokens | 672s
+Step 268 | math | mean reward 0.250 | math 1.33e+07/2e+07 code 0/0 tokens | 675s
+Step 269 | math | mean reward 0.230 | math 1.34e+07/2e+07 code 0/0 tokens | 678s
+Step 270 | math | mean reward 0.234 | math 1.34e+07/2e+07 code 0/0 tokens | 680s
+Step 271 | math | mean reward 0.172 | math 1.35e+07/2e+07 code 0/0 tokens | 683s
+Step 272 | math | mean reward 0.133 | math 1.36e+07/2e+07 code 0/0 tokens | 686s
+Step 273 | math | mean reward 0.219 | math 1.36e+07/2e+07 code 0/0 tokens | 688s
+Step 274 | math | mean reward 0.301 | math 1.37e+07/2e+07 code 0/0 tokens | 691s
+Step 275 | math | mean reward 0.250 | math 1.37e+07/2e+07 code 0/0 tokens | 693s
+Step 276 | math | mean reward 0.223 | math 1.38e+07/2e+07 code 0/0 tokens | 696s
+Step 277 | math | mean reward 0.145 | math 1.38e+07/2e+07 code 0/0 tokens | 699s
+Step 278 | math | mean reward 0.180 | math 1.39e+07/2e+07 code 0/0 tokens | 701s
+Step 279 | math | mean reward 0.219 | math 1.39e+07/2e+07 code 0/0 tokens | 704s
+Step 280 | math | mean reward 0.293 | math 1.4e+07/2e+07 code 0/0 tokens | 706s
+Step 281 | math | mean reward 0.234 | math 1.41e+07/2e+07 code 0/0 tokens | 709s
+Step 282 | math | mean reward 0.156 | math 1.41e+07/2e+07 code 0/0 tokens | 712s
+Step 283 | math | mean reward 0.227 | math 1.42e+07/2e+07 code 0/0 tokens | 714s
+Step 284 | math | mean reward 0.184 | math 1.42e+07/2e+07 code 0/0 tokens | 717s
+Step 285 | math | mean reward 0.250 | math 1.43e+07/2e+07 code 0/0 tokens | 720s
+Step 286 | math | mean reward 0.156 | math 1.44e+07/2e+07 code 0/0 tokens | 722s
+Step 287 | math | mean reward 0.309 | math 1.44e+07/2e+07 code 0/0 tokens | 725s
+Step 288 | math | mean reward 0.305 | math 1.45e+07/2e+07 code 0/0 tokens | 727s
+Step 289 | math | mean reward 0.180 | math 1.45e+07/2e+07 code 0/0 tokens | 730s
+Step 290 | math | mean reward 0.363 | math 1.46e+07/2e+07 code 0/0 tokens | 732s
+Step 291 | math | mean reward 0.207 | math 1.46e+07/2e+07 code 0/0 tokens | 735s
+Step 292 | math | mean reward 0.207 | math 1.47e+07/2e+07 code 0/0 tokens | 738s
+Step 293 | math | mean reward 0.176 | math 1.47e+07/2e+07 code 0/0 tokens | 740s
+Step 294 | math | mean reward 0.320 | math 1.48e+07/2e+07 code 0/0 tokens | 743s
+Step 295 | math | mean reward 0.145 | math 1.49e+07/2e+07 code 0/0 tokens | 746s
+Step 296 | math | mean reward 0.199 | math 1.49e+07/2e+07 code 0/0 tokens | 748s
+Step 297 | math | mean reward 0.109 | math 1.5e+07/2e+07 code 0/0 tokens | 751s
+Step 298 | math | mean reward 0.141 | math 1.5e+07/2e+07 code 0/0 tokens | 754s
+Step 299 | math | mean reward 0.219 | math 1.51e+07/2e+07 code 0/0 tokens | 756s
+Step 300 | math | mean reward 0.113 | math 1.52e+07/2e+07 code 0/0 tokens | 759s
+2026-12-10 02:42:54,753 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun/model_000300.pt
+2026-12-10 02:42:54,754 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun/meta_000300.json
+Saved /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun step 300: C_RL = 1.815e+16 FLOPs | cumulative 1.124e+18 (37.5% of budget)
+Step 301 | math | mean reward 0.203 | math 1.52e+07/2e+07 code 0/0 tokens | 762s
+Step 302 | math | mean reward 0.137 | math 1.53e+07/2e+07 code 0/0 tokens | 764s
+Step 303 | math | mean reward 0.328 | math 1.53e+07/2e+07 code 0/0 tokens | 767s
+Step 304 | math | mean reward 0.117 | math 1.54e+07/2e+07 code 0/0 tokens | 770s
+Step 305 | math | mean reward 0.176 | math 1.54e+07/2e+07 code 0/0 tokens | 772s
+Step 306 | math | mean reward 0.113 | math 1.55e+07/2e+07 code 0/0 tokens | 775s
+Step 307 | math | mean reward 0.121 | math 1.56e+07/2e+07 code 0/0 tokens | 777s
+Step 308 | math | mean reward 0.223 | math 1.56e+07/2e+07 code 0/0 tokens | 780s
+Step 309 | math | mean reward 0.148 | math 1.57e+07/2e+07 code 0/0 tokens | 783s
+Step 310 | math | mean reward 0.223 | math 1.57e+07/2e+07 code 0/0 tokens | 785s
+Step 311 | math | mean reward 0.102 | math 1.58e+07/2e+07 code 0/0 tokens | 788s
+Step 312 | math | mean reward 0.152 | math 1.59e+07/2e+07 code 0/0 tokens | 791s
+Step 313 | math | mean reward 0.238 | math 1.59e+07/2e+07 code 0/0 tokens | 793s
+Step 314 | math | mean reward 0.188 | math 1.6e+07/2e+07 code 0/0 tokens | 796s
+Step 315 | math | mean reward 0.168 | math 1.6e+07/2e+07 code 0/0 tokens | 798s
+Step 316 | math | mean reward 0.195 | math 1.61e+07/2e+07 code 0/0 tokens | 801s
+Step 317 | math | mean reward 0.227 | math 1.61e+07/2e+07 code 0/0 tokens | 804s
+Step 318 | math | mean reward 0.125 | math 1.62e+07/2e+07 code 0/0 tokens | 806s
+Step 319 | math | mean reward 0.242 | math 1.62e+07/2e+07 code 0/0 tokens | 809s
+Step 320 | math | mean reward 0.211 | math 1.63e+07/2e+07 code 0/0 tokens | 811s
+Step 321 | math | mean reward 0.195 | math 1.63e+07/2e+07 code 0/0 tokens | 814s
+Step 322 | math | mean reward 0.242 | math 1.64e+07/2e+07 code 0/0 tokens | 817s
+Step 323 | math | mean reward 0.164 | math 1.65e+07/2e+07 code 0/0 tokens | 819s
+Step 324 | math | mean reward 0.191 | math 1.65e+07/2e+07 code 0/0 tokens | 822s
+Step 325 | math | mean reward 0.141 | math 1.66e+07/2e+07 code 0/0 tokens | 824s
+Step 326 | math | mean reward 0.242 | math 1.66e+07/2e+07 code 0/0 tokens | 827s
+Step 327 | math | mean reward 0.176 | math 1.67e+07/2e+07 code 0/0 tokens | 830s
+Step 328 | math | mean reward 0.203 | math 1.67e+07/2e+07 code 0/0 tokens | 832s
+Step 329 | math | mean reward 0.336 | math 1.68e+07/2e+07 code 0/0 tokens | 835s
+Step 330 | math | mean reward 0.211 | math 1.68e+07/2e+07 code 0/0 tokens | 837s
+Step 331 | math | mean reward 0.164 | math 1.69e+07/2e+07 code 0/0 tokens | 840s
+Step 332 | math | mean reward 0.188 | math 1.7e+07/2e+07 code 0/0 tokens | 843s
+Step 333 | math | mean reward 0.172 | math 1.7e+07/2e+07 code 0/0 tokens | 845s
+Step 334 | math | mean reward 0.238 | math 1.71e+07/2e+07 code 0/0 tokens | 848s
+Step 335 | math | mean reward 0.156 | math 1.71e+07/2e+07 code 0/0 tokens | 850s
+Step 336 | math | mean reward 0.180 | math 1.72e+07/2e+07 code 0/0 tokens | 853s
+Step 337 | math | mean reward 0.258 | math 1.72e+07/2e+07 code 0/0 tokens | 856s
+Step 338 | math | mean reward 0.168 | math 1.73e+07/2e+07 code 0/0 tokens | 858s
+Step 339 | math | mean reward 0.160 | math 1.73e+07/2e+07 code 0/0 tokens | 861s
+Step 340 | math | mean reward 0.121 | math 1.74e+07/2e+07 code 0/0 tokens | 863s
+Step 341 | math | mean reward 0.090 | math 1.75e+07/2e+07 code 0/0 tokens | 866s
+Step 342 | math | mean reward 0.293 | math 1.75e+07/2e+07 code 0/0 tokens | 869s
+Step 343 | math | mean reward 0.168 | math 1.76e+07/2e+07 code 0/0 tokens | 871s
+Step 344 | math | mean reward 0.094 | math 1.76e+07/2e+07 code 0/0 tokens | 874s
+Step 345 | math | mean reward 0.207 | math 1.77e+07/2e+07 code 0/0 tokens | 876s
+Step 346 | math | mean reward 0.156 | math 1.77e+07/2e+07 code 0/0 tokens | 879s
+Step 347 | math | mean reward 0.121 | math 1.78e+07/2e+07 code 0/0 tokens | 882s
+Step 348 | math | mean reward 0.270 | math 1.79e+07/2e+07 code 0/0 tokens | 884s
+Step 349 | math | mean reward 0.191 | math 1.79e+07/2e+07 code 0/0 tokens | 887s
+Step 350 | math | mean reward 0.219 | math 1.8e+07/2e+07 code 0/0 tokens | 890s
+Step 351 | math | mean reward 0.230 | math 1.8e+07/2e+07 code 0/0 tokens | 892s
+Step 352 | math | mean reward 0.211 | math 1.81e+07/2e+07 code 0/0 tokens | 895s
+Step 353 | math | mean reward 0.242 | math 1.81e+07/2e+07 code 0/0 tokens | 897s
+Step 354 | math | mean reward 0.211 | math 1.82e+07/2e+07 code 0/0 tokens | 900s
+Step 355 | math | mean reward 0.270 | math 1.83e+07/2e+07 code 0/0 tokens | 903s
+Step 356 | math | mean reward 0.141 | math 1.83e+07/2e+07 code 0/0 tokens | 905s
+Step 357 | math | mean reward 0.160 | math 1.84e+07/2e+07 code 0/0 tokens | 908s
+Step 358 | math | mean reward 0.281 | math 1.84e+07/2e+07 code 0/0 tokens | 911s
+Step 359 | math | mean reward 0.164 | math 1.85e+07/2e+07 code 0/0 tokens | 913s
+Step 360 | math | mean reward 0.145 | math 1.85e+07/2e+07 code 0/0 tokens | 916s
+Step 361 | math | mean reward 0.191 | math 1.86e+07/2e+07 code 0/0 tokens | 918s
+Step 362 | math | mean reward 0.090 | math 1.87e+07/2e+07 code 0/0 tokens | 921s
+Step 363 | math | mean reward 0.246 | math 1.87e+07/2e+07 code 0/0 tokens | 923s
+Step 364 | math | mean reward 0.129 | math 1.88e+07/2e+07 code 0/0 tokens | 926s
+Step 365 | math | mean reward 0.152 | math 1.88e+07/2e+07 code 0/0 tokens | 929s
+Step 366 | math | mean reward 0.102 | math 1.89e+07/2e+07 code 0/0 tokens | 931s
+Step 367 | math | mean reward 0.184 | math 1.89e+07/2e+07 code 0/0 tokens | 934s
+Step 368 | math | mean reward 0.242 | math 1.9e+07/2e+07 code 0/0 tokens | 937s
+Step 369 | math | mean reward 0.246 | math 1.91e+07/2e+07 code 0/0 tokens | 939s
+Step 370 | math | mean reward 0.195 | math 1.91e+07/2e+07 code 0/0 tokens | 942s
+Step 371 | math | mean reward 0.234 | math 1.92e+07/2e+07 code 0/0 tokens | 944s
+Step 372 | math | mean reward 0.332 | math 1.92e+07/2e+07 code 0/0 tokens | 947s
+Step 373 | math | mean reward 0.027 | math 1.93e+07/2e+07 code 0/0 tokens | 950s
+Step 374 | math | mean reward 0.238 | math 1.93e+07/2e+07 code 0/0 tokens | 952s
+Step 375 | math | mean reward 0.262 | math 1.94e+07/2e+07 code 0/0 tokens | 955s
+Step 376 | math | mean reward 0.098 | math 1.95e+07/2e+07 code 0/0 tokens | 957s
+Step 377 | math | mean reward 0.105 | math 1.95e+07/2e+07 code 0/0 tokens | 960s
+Step 378 | math | mean reward 0.156 | math 1.96e+07/2e+07 code 0/0 tokens | 963s
+Step 379 | math | mean reward 0.156 | math 1.96e+07/2e+07 code 0/0 tokens | 965s
+Step 380 | math | mean reward 0.266 | math 1.97e+07/2e+07 code 0/0 tokens | 968s
+Step 381 | math | mean reward 0.230 | math 1.97e+07/2e+07 code 0/0 tokens | 970s
+Step 382 | math | mean reward 0.203 | math 1.98e+07/2e+07 code 0/0 tokens | 973s
+Step 383 | math | mean reward 0.176 | math 1.99e+07/2e+07 code 0/0 tokens | 976s
+Step 384 | math | mean reward 0.230 | math 1.99e+07/2e+07 code 0/0 tokens | 978s
+Step 385 | math | mean reward 0.137 | math 2e+07/2e+07 code 0/0 tokens | 981s
+Step 386 | math | mean reward 0.086 | math 2e+07/2e+07 code 0/0 tokens | 984s
+2026-12-10 02:46:39,477 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved model parameters to: /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun/model_000386.pt
+2026-12-10 02:46:39,478 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Saved metadata to: /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun/meta_000386.json
+Saved /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun step 386: C_RL = 2.418e+16 FLOPs | cumulative 1.130e+18 (37.7% of budget)
+Autodetected device type: cuda
+2026-12-10 02:46:53,476 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 4
+2026-12-10 02:46:53,477 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun with step 386
+2026-12-10 02:46:53,778 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Model: rl:d12_dryrun | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [640/638] running accuracy 28.12% | 17s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:  60.50%  (n=200)
+             math/arithmetic:  25.50%  (n=200)
+             math/gsm8k_easy:   7.48%  (n=147)
+                 family code:  30.25%
+                 family math:  16.49%
+                 FINAL SCORE:  23.37
+--------------------------------------------------------------------------------
+      inference tokens: mean 267 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 6.08e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 8.317e+16 FLOPs (  2.77% of budget)
+                  C_RL: 2.418e+16 FLOPs (  0.81% of budget)
+               C_total: 1.130e+18 FLOPs ( 37.66% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 17s
+Wrote results/final/d12_dryrun_rl.json
+Wrote results/final/d12_dryrun_rl.jsonl
+               measured    estimated rel. error
+train        1.7636e+11   1.7636e+11      0.00%
+prefill      5.8788e+10   5.7584e+10     -2.05%
+decode       2.2496e+08   2.2496e+08      0.00%
+OK: estimates match the measured FLOPs
+[policy] /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun step 386: 3 ledger stages, 1.130e+18 training FLOPs
+    - base_train: 1.022e+18 FLOPs (d12_baseline, step 2520)
+    -        sft: 8.317e+16 FLOPs (d12_dryrun, step 205)
+    -         rl: 2.418e+16 FLOPs (d12_dryrun, step 386)
+Wrote a data card TEMPLATE to submission_dryrun/data_card.json: fill in the notes!
+Data: 5 sources in the lineage, C_data = 0.000e+00 FLOPs (see data_manifest.json)
+Budget (inference is fixed and not charged):
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 8.317e+16 FLOPs (  2.77% of budget)
+                  C_RL: 2.418e+16 FLOPs (  0.81% of budget)
+               C_total: 1.130e+18 FLOPs ( 37.66% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+
+Submission written to submission_dryrun. Next, dry-run it on the validation suite (score + budget):
+    python -m scripts.evaluate --submission submission_dryrun
+Autodetected device type: cuda
+2026-12-10 02:47:31,368 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-10 02:47:31,369 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from submission_dryrun/policy with step 386
+2026-12-10 02:47:31,745 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Model: submission_dryrun/policy | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 22.66% | 16s
+  [512/638] running accuracy 32.23% | 31s
+  [638/638] running accuracy 29.31% | 43s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:  61.00%  (n=200)
+             math/arithmetic:  27.00%  (n=200)
+             math/gsm8k_easy:   7.48%  (n=147)
+                 family code:  30.50%
+                 family math:  17.24%
+                 FINAL SCORE:  23.87
+--------------------------------------------------------------------------------
+      inference tokens: mean 268 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 6.11e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 8.317e+16 FLOPs (  2.77% of budget)
+                  C_RL: 2.418e+16 FLOPs (  0.81% of budget)
+               C_total: 1.130e+18 FLOPs ( 37.66% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 43s

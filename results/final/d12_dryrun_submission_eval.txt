@@ -1,0 +1,23 @@
+Autodetected device type: cuda
+Model: submission_dryrun/policy | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 22.66% | 16s
+  [512/638] running accuracy 32.23% | 31s
+  [638/638] running accuracy 29.31% | 43s
+================================================================================
+              code/mbpp_easy:   0.00%  (n=91)
+            code/python_math:  61.00%  (n=200)
+             math/arithmetic:  27.00%  (n=200)
+             math/gsm8k_easy:   7.48%  (n=147)
+                 family code:  30.50%
+                 family math:  17.24%
+                 FINAL SCORE:  23.87
+--------------------------------------------------------------------------------
+      inference tokens: mean 268 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 6.11e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 8.317e+16 FLOPs (  2.77% of budget)
+                  C_RL: 2.418e+16 FLOPs (  0.81% of budget)
+               C_total: 1.130e+18 FLOPs ( 37.66% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 43s
