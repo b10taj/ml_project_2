@@ -1,0 +1,16 @@
+[policy] /scratch/taj/nanochat/chatrl_checkpoints/d12_dryrun step 386: 3 ledger stages, 1.130e+18 training FLOPs
+    - base_train: 1.022e+18 FLOPs (d12_baseline, step 2520)
+    -        sft: 8.317e+16 FLOPs (d12_dryrun, step 205)
+    -         rl: 2.418e+16 FLOPs (d12_dryrun, step 386)
+Wrote a data card TEMPLATE to submission_dryrun/data_card.json: fill in the notes!
+Data: 5 sources in the lineage, C_data = 0.000e+00 FLOPs (see data_manifest.json)
+Budget (inference is fixed and not charged):
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 8.317e+16 FLOPs (  2.77% of budget)
+                  C_RL: 2.418e+16 FLOPs (  0.81% of budget)
+               C_total: 1.130e+18 FLOPs ( 37.66% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+
+Submission written to submission_dryrun. Next, dry-run it on the validation suite (score + budget):
+    python -m scripts.evaluate --submission submission_dryrun

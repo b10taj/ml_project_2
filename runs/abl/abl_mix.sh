@@ -20,6 +20,7 @@
 #   SFT_RUNS       number of SFT + eval repetitions on the same base model (default 2)
 #   ITERS          pretraining steps (default 2520 = 1.32B tokens, the baseline d12)
 #   DBS            per-GPU micro-batch in sequences (default 32; lower it on out-of-memory)
+#   OUT            results directory (default results/abl)
 #
 # Needs: the sources of the mixture built on the login node (prepare_data --config configs/data/team_v1.json),
 # and the same number of GPUs for pretraining and SFT (SFT warm-starts its optimizer): run this whole script as one job.
@@ -38,7 +39,7 @@ DBS="${DBS:-32}"
 SFT_MIX="${SFT_MIX:-gsm8k:16,mbpp:32,tinygsm_big:1}"
 SFT_RUNS="${SFT_RUNS:-2}"
 MIX_FILE="configs/mixtures/${MIX}.json"
-OUT="results/abl"
+OUT="${OUT:-results/abl}"
 source .venv/bin/activate
 if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPROC -m"; SEP="--"; else LAUNCH="python -m"; SEP=""; fi
 mkdir -p "$OUT"

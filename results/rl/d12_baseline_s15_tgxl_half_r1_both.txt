@@ -1,0 +1,23 @@
+Autodetected device type: cuda
+Model: rl:d12_baseline_s15_tgxl_half_r1_both | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [640/638] running accuracy 29.38% | 15s
+================================================================================
+              code/mbpp_easy:   2.20%  (n=91)
+            code/python_math:  62.00%  (n=200)
+             math/arithmetic:  24.50%  (n=200)
+             math/gsm8k_easy:   6.80%  (n=147)
+                 family code:  32.10%
+                 family math:  15.65%
+                 FINAL SCORE:  23.88
+--------------------------------------------------------------------------------
+      inference tokens: mean 237 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 5.38e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 8.317e+16 FLOPs (  2.77% of budget)
+                  C_RL: 2.368e+16 FLOPs (  0.79% of budget)
+               C_total: 1.129e+18 FLOPs ( 37.64% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 16s
+Wrote results/rl/d12_baseline_s15_tgxl_half_r1_both.json
+Wrote results/rl/d12_baseline_s15_tgxl_half_r1_both.jsonl
