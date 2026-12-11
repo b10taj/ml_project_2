@@ -2,14 +2,17 @@
 # =============================================================================
 # runs/experiment.sh: rebuilds our SUBMITTED model from scratch (README §9), end to end, no manual steps.
 #
-#   data (team_v1) -> tokenizer (fixed) -> pretraining -> SFT (s15) -> RL (math) -> evaluation -> packaging
+#   data (team_v2) -> tokenizer (fixed) -> pretraining (d14) -> SFT (s15) -> RL (math) -> evaluation -> packaging
+#   C_total ~ 2.75e18 + C_SFT ~1.2e17 + C_RL ~3.5e16 ~ 2.9e18 (~97% of B)
 #
 #   NPROC=4 bash runs/experiment.sh                                  # what the graders may re-run
 #   sbatch --gpus=4 --cpus-per-task=32 --time=06:00:00 runs/slurm_kuma.sh runs/experiment.sh
 #
 # The defaults ARE the submitted recipe. The variables below only exist for testing the pipeline:
-#   SKIP_PRETRAIN=1 TAG=d12_baseline OUT_TAG=d12_dryrun ...  # test SFT -> RL -> packaging on an existing base model
+#   SKIP_PRETRAIN=1 DEPTH=12 TAG=d12_baseline OUT_TAG=d12_dryrun ...  # test SFT -> RL -> packaging on an existing base
 #   DEPTH=4 ITERS=20 RL_MATH_TOKENS=1e5 TAG=d4_smoke ...    # tiny end-to-end smoke test (scores ~0)
+# Build the data on the login node first (CPU, hours for the _xl sources), or the GPU job will do it:
+#   python -m scripts.prepare_data --config configs/data/team_v2.json && python -m scripts.prepare_data --rl
 #
 # Pretraining (num GPUs) and SFT must use the same NPROC: SFT warm-starts the pretraining optimizer.
 # Choices and evidence: docs/experiments.md (SFT: s15, RL: r2) and docs/experiments_report.md (pretraining).
@@ -21,10 +24,13 @@ export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$HOME/.cache/nanochat}"
 NPROC="${NPROC:-1}"
 WANDB_RUN="${WANDB_RUN:-dummy}"
 
-# ---- Pretraining (TODO Ilias: final depth / steps / mixture, due Dec 12) ----------------------------------------
-DEPTH="${DEPTH:-12}"
-ITERS="${ITERS:-2520}"                                   # 2520 steps = 1.32B tokens at d12 (baseline)
-PRETRAIN_MIX="${PRETRAIN_MIX:-configs/mixtures/baseline.json}"
+# ---- Pretraining: config B of docs/handoff_pretraining.md. web_heavy mix (.6 web / .2 math / .2 code, best of 11
+# mixes, ahead of fineweb-only at all 4 depths) on the _xl sources; d14 = compute-optimal size extrapolated to the
+# full budget (d12 is optimal at 1.02e18). 4603 steps x 524,288 tokens = 2.41B tokens, C_pretrain = 2.75e18 ----------
+DATA_CONFIG="${DATA_CONFIG:-configs/data/team_v2.json}"
+DEPTH="${DEPTH:-14}"
+ITERS="${ITERS:-4603}"
+PRETRAIN_MIX="${PRETRAIN_MIX:-configs/mixtures/final_web_heavy.json}"
 DEVICE_BATCH="${DEVICE_BATCH:-32}"
 # ---- SFT: s15 = GSM8K + MBPP (upsampled) + 340K TinyGSM problems (diversity > repetition, saturates ~340K) ----
 SFT_MIX="${SFT_MIX:-gsm8k:16,mbpp:32,tinygsm_xl:0.5}"
@@ -49,7 +55,7 @@ if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPRO
 echo "=================== $OUT_TAG: d$DEPTH x $ITERS steps on $PRETRAIN_MIX | SFT $SFT_MIX | RL math $RL_MATH_TOKENS code $RL_CODE_TOKENS | NPROC=$NPROC"
 
 # Step 1: data (dedup + decontamination + manifests; already-built sources are skipped by fingerprint)
-python -m scripts.prepare_data --config configs/data/team_v1.json
+python -m scripts.prepare_data --config "$DATA_CONFIG"
 python -m scripts.prepare_data --rl
 
 if [ -z "$SKIP_PRETRAIN" ]; then
