@@ -1,6 +1,7 @@
 # Experiments report (working document for the final report)
 
-Status: Dec 10, 2026. Covers every experiment run so far: **series A**, SFT-recipe ablations on the baseline base model
+Status: Dec 11, 2026 (final for the pretraining part; GPU time is exhausted, so the planned seed replicates and the
+full-budget runs were not run). Covers every experiment run so far: **series A**, SFT-recipe ablations on the baseline base model
 (Badis, curated log in [experiments.md](experiments.md)), **series B**, pretraining data-mix ablations (Ilias;
 10 mixes plus the fineweb-only control), and **series C stage 1**, model size at equal FLOPs (Ilias; d10, d12, d14,
 d16 on two mixes).
@@ -258,19 +259,19 @@ Per-experiment conclusions:
   hidden test has the same subsets.
 - Repetition (epochs >1 in B2, B3, B4) confounds "mix" with "repeated data".
 - Fixed 1.32B-token d12: the ranking may change at the final scale (more tokens, possibly another depth).
-- Source token counts come from epoch counters only; the data manifests are not in the repository.
+- Source token counts for the series B sources come from epoch counters only; the built sources' manifests are summarised in `results/data_report.txt` (Dec 10).
 
 ## 5. Next experiments (before the Dec 12 hand-off and the Dec 14 freeze)
 
 | Prio | Experiment | Why | Cost |
 |---|---|---|---|
-| 1 | Re-run pretraining of **web80** (the outlier), web_heavy and the control, same SFT, 2 SFTs each (new tags, e.g. `TAG=d12_web80_r2`) | measures pretraining noise; decides whether B1 beats B0 and whether B10 was a fluke | 3 x about 50 min on 4 GPUs |
+| 1 | ~~Re-run pretraining (seeds 43, 44) of web80, web_heavy and the control~~ **not run, no GPU time** (`runs/abl/submit_replicates.sh` is ready) | would measure pretraining noise | 4 x about 50 min on 4 GPUs |
 | 2 | Re-run SFT of the control with `runs/sft_sweep.sh` settings | explains the 18.3 vs 23.3 gap | about 15 min |
 | 3 | ~~Fineweb-dominant mixes .8/.1/.1 and .9/.05/.05~~ done (B9, B10): no trend | | |
 | 4 | Per-source held-out bpb of all bases on fixed fineweb, finemath and codeparrot validation files | a comparable pretraining signal across mixes | few minutes per model, script to write |
 | 5 | Repetition check at the final budget: tokens per source from the manifests | the final run uses up to 3x more tokens | CPU only |
 | 6 | Free fineweb filter (`language_score`) | optional lever | one data build + run |
-| 7 | Model size sweep: stage 1 done (section 6.4), stage 2 (full budget) pending | choose depth by Dec 12 | stage 2: about 3 x 2 h of 4-GPU time |
+| 7 | Model size sweep: stage 1 done (section 6.4); stage 2 (full budget) **not run, no GPU time**; extrapolated choice in section 7 | choose depth by Dec 12 | stage 2: about 2 x 2 h of 4-GPU time |
 
 Hand-off to Badis by Dec 12: depth, iterations, mixture file, data config, and the exact `base_train` command, plus the
 expected `C_pretrain`. Currently the evidence does not separate mixes: web_heavy (24.8), the control (23.3) and web90 (22.1) are statistically
@@ -279,7 +280,7 @@ tied, and web80 (18.3) is probably a bad draw. Until the priority-1 replicate is
 weighed against its arithmetic loss. At 3x more tokens, web_heavy (0.6 web) needs about 1.6B tokens each of finemath
 and codeparrot after cropping, so check the manifests before choosing it.
 
-## 6. Series C: model size versus training length (owner: Ilias; stage 1 done, stage 2 planned)
+## 6. Series C: model size versus training length (owner: Ilias; stage 1 done, stage 2 not run for lack of GPU time)
 
 ### 6.1 Design
 
@@ -420,33 +421,83 @@ web_heavy minus the control at the same depth (score, 95% CI sampling only; then
 
 ### 6.6 Implications for stage 2 and the hand-off
 
-1. **Data volume is a blocking issue.** The control at d10 already repeated fineweb (2 epochs at 2.05B tokens, 4
-   shards). The full-budget runs need 3.55B tokens (d12), i.e. about 5.3B document tokens after cropping: web_heavy needs
-   about 4.3B of fineweb (0.8 weight x 5.3B = 4.2B, about 6 to 8 shards of about 0.7B) and about 1.1B each of finemath
-   and codeparrot. Four fineweb shards, 8 finemath shards and 4 codeparrot shards (`configs/data/team_v1.json`) will
-   repeat. Check `train_chars` in the manifests, and build an extra fineweb source with more shards (the tokenizer entry
-   `fineweb` with 4 shards must stay unchanged, so use a new source name such as `fineweb_xl` in a new mixture file).
+1. **Data volume (resolved by building larger sources, Dec 10).** The control at d10 already repeated fineweb (2 epochs
+   at 2.05B tokens, 4 shards), so the full-budget runs use new sources in `configs/data/team_v2.json` and the mixture
+   `configs/mixtures/final_web_heavy.json` (fineweb_xl 8 shards, finemath_xl 16 shards, codeparrot_xl all 10 files).
+   The plain `fineweb` entry (4 shards) is unchanged because the fixed tokenizer is trained on it. Built sizes
+   (`results/data_report.txt`, tokens = train characters / 4.3):
+
+   | Source | Train docs | ~Tokens | Duplicates | Contaminated |
+   |---|---|---|---|---|
+   | fineweb_xl | 8,344,449 | 5.95B | 16,565 | 0 |
+   | finemath_xl | 1,672,864 | 1.95B | 0 | 16 |
+   | codeparrot_xl | 470,278 | 1.13B | 4,750 | 0 |
+
+   `data_report.sh` flags fineweb_xl and finemath_xl as OK and codeparrot_xl as TIGHT at 3.55B tokens (needs 1.09B
+   under a 35% crop assumption). That assumption is pessimistic: calibrating on the series B epoch counters (old
+   fineweb/finemath/codeparrot builds repeated at about 1.3-2.05B, 0.53-0.79B and 0.33-0.40B target tokens) gives about
+   0.8-1.0B usable code tokens against 0.71B needed, so codeparrot_xl should stay near one epoch. The calibration is
+   approximate (the two codeparrot bounds are not fully consistent), so the `epoch:` counters of the stage-2 logs are
+   the final word and must be reported. Series B showed 3 epochs of code did not hurt (`no_web` 22.9, `code_heavy`
+   22.2), and data-constrained scaling results (Muennighoff et al. 2023) report little loss for a few epochs.
 2. **Which depth for the final run?** Evidence so far supports d12 (bpb optimum 12.4 to 12.8, best score) with
    web_heavy. Stage 2 would test whether d14 is better at 2.75e18 (H6). The decision rule stays: bpb first, score second.
 3. **Reduced stage 2.** To fit the Dec 12 hand-off, run only d12 and d14 on web_heavy at the full budget (about 2 x 2 h of
    4-GPU time) after the data is built; d16 is dominated at stage 1 and would need only a quick check if time allows.
-4. **Replicates remain the main gap.** Pretraining noise is not measured. Re-running d12 web_heavy and the control
-   (priority 1 in section 5) would turn the +1.5 (d12) into a statement; the 4/4 sign pattern above is suggestive only.
+4. **Replicates remain the main gap.** Pretraining noise is not measured. Four seed replicates (d12 web_heavy and the
+   control, seeds 43 and 44, `runs/abl/submit_replicates.sh`, tags `d12_<mix>_s43`, `_s44`) are planned; they turn the
+   +1.5 (d12) into a statement. The 4/4 sign pattern above is suggestive only.
 
-### 6.7 Ledger of stage 2 (planned, not run)
+### 6.7 Ledger of stage 2 (not run: team GPU time exhausted on Dec 11)
 
-| Tag | Depth | Mix | Steps | Tokens | C_pretrain | Min val bpb | Run 1 | Run 2 | Score |
+Mixture `final_web_heavy` (fineweb_xl .6, finemath_xl .2, codeparrot_xl .2); submit with
+`bash runs/abl/submit_size.sh full final_web_heavy d12 d14`. Fill the epoch counters from the logs.
+
+| Tag | Depth | Steps | Tokens | C_pretrain | Epochs fw / fm / cp | Min val bpb | Run 1 | Run 2 | Score |
 |---|---|---|---|---|---|---|---|---|---|
-| d12_web_heavy_full | 12 | .6/.2/.2 | 6778 | 3.55B | 2.75e18 | | | | |
-| d14_web_heavy_full | 14 | .6/.2/.2 | 4603 | 2.41B | 2.75e18 | | | | |
-| d16_web_heavy_full | 16 | .6/.2/.2 | 3257 | 1.71B | 2.75e18 | | | | |
+| d12_final_web_heavy_full | 12 | 6778 | 3.55B | 2.75e18 | | | | | |
+| d14_final_web_heavy_full | 14 | 4603 | 2.41B | 2.75e18 | | | | | |
 
-Estimated cost: about 3 x 110 min of 4-GPU time (about 22 GPU-hours), plus the data build on CPU.
+d16 (3257 steps) is not planned: it was dominated at stage 1. Estimated cost: about 2 x 110 min of 4-GPU time (about
+15 GPU-hours), plus the data build on CPU (done).
 
-## 7. What the final report needs from this work
+### 6.8 Replicates (not run: team GPU time exhausted on Dec 11)
+
+| Tag | Seed | Mix | Min val bpb | Run 1 | Run 2 | Score |
+|---|---|---|---|---|---|---|
+| d12_web_heavy | 42 | .6/.2/.2 | 0.9954 | 23.42 | 26.20 | 24.81 |
+| d12_web_heavy_s43 | 43 | .6/.2/.2 | | | | |
+| d12_web_heavy_s44 | 44 | .6/.2/.2 | | | | |
+| d12_baseline | 42 | 1/0/0 | 1.0065 | 24.19 | 22.36 | 23.28 |
+| d12_baseline_s43 | 43 | 1/0/0 | | | | |
+| d12_baseline_s44 | 44 | 1/0/0 | | | | |
+
+Reading rule: the sd across seeds of one mix is the base-to-base noise; web_heavy beats the control if its three-seed
+mean exceeds the control's by more than about twice the pooled standard error.
+
+## 7. Final decision and hand-off (Dec 11)
+
+The pretraining work is closed with the experiments above; no further GPU runs. Full hand-off, commands and fallbacks:
+[handoff_pretraining.md](handoff_pretraining.md). Report text: [report_text_pretraining.md](report_text_pretraining.md).
+Figures: `docs/figures/` (`python runs/abl/make_figures.py`).
+
+| | Configuration A (measured) | Configuration B (extrapolated, recommended if a final run is possible) |
+|---|---|---|
+| Mixture | `abl_web_heavy` (fineweb .6, finemath .2, codeparrot .2) on `team_v1` sources | `final_web_heavy` on the `_xl` sources of `team_v2` |
+| Model / steps | d12, 2520 steps, 1.32B tokens | d14, 4603 steps, 2.41B tokens |
+| C_pretrain | 1.022e18 (34.1% of B) | 2.75e18 (91.7% of B) |
+| Evidence | score 24.81 (23.42, 26.20), bpb 0.9954 | not run; N_opt grows as C^0.5, predicted about 0.010 bpb better than d12 |
+
+What the evidence supports: domain data in pretraining (60/20/20) is better than or equal to fineweb only at all four
+depths; d12 is the iso-FLOP optimum at 1.02e18; the ranking among the 11 mixes is within noise; arithmetic drives most of
+the differences. What it does not support: any claim about the full-budget optimum (untested), or the size of
+base-to-base noise (no replicates).
+
+## 8. What the final report needs from this work
 
 - The two tables of 4.2 (scores and deltas), the compute table of section 2 and the epoch/repetition table.
 - Figures: score per mix with the 2 runs as points and the control as a line; subset bars per mix (shows the
   arithmetic vs gsm8k/mbpp trade-off); score versus FLOPs for series A and B.
 - Statements to make honestly: noise level and the lack of significance; negative result for domain mixes at this
-  scale; decontamination counts come from the data manifests (not yet pulled).
+  scale; decontamination counts per source are in `results/data_report.txt` (finemath 7 and finemath_xl 16 documents
+  removed, fineweb and codeparrot 0; the SFT sources' counts are in their manifests, not yet pulled).

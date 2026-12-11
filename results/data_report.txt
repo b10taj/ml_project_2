@@ -1,0 +1,19 @@
+Data report (bash runs/abl/data_report.sh configs/mixtures/final_web_heavy.json 3.55e9), built on Kuma, Dec 10, 2026.
+Tokens are estimated as train characters / 4.3. Needs assume 35% cropping (conservative for codeparrot and finemath, see docs/experiments_report.md section 6.6).
+
+codeparrot     raw   194,750 train   191,265 val 2,000 duplicates    1,485 contaminated    0 filtered        0 | ~ 0.46B tokens | 22f719bf4f29
+codeparrot_xl  raw   477,028 train   470,278 val 2,000 duplicates    4,750 contaminated    0 filtered        0 | ~ 1.13B tokens | 00fd9e700dc9
+finemath       raw   837,440 train   835,433 val 2,000 duplicates        0 contaminated    7 filtered        0 | ~ 0.97B tokens | 5f89612bf9f8
+finemath_xl    raw 1,674,880 train 1,672,864 val 2,000 duplicates        0 contaminated   16 filtered        0 | ~ 1.95B tokens | 33af072ebb03
+fineweb        raw 4,188,430 train 4,182,360 val 2,000 duplicates    4,070 contaminated    0 filtered        0 | ~ 2.98B tokens | 3ffcc40e161c
+fineweb_xl     raw 8,363,014 train 8,344,449 val 2,000 duplicates   16,565 contaminated    0 filtered        0 | ~ 5.95B tokens | e7901abc0de7
+
+mixture configs/mixtures/final_web_heavy.json at 3.55B training tokens (crop factor 0.65):
+  fineweb_xl     weight 0.60 needs ~ 3.28B, has ~ 5.95B -> OK
+  finemath_xl    weight 0.20 needs ~ 1.09B, has ~ 1.95B -> OK
+  codeparrot_xl  weight 0.20 needs ~ 1.09B, has ~ 1.13B -> TIGHT
+
+Build log of the three new sources (python -m scripts.prepare_data --config configs/data/team_v2.json --only fineweb_xl,finemath_xl,codeparrot_xl):
+  fineweb_xl:    8 shards, 8,363,014 raw, 16,565 duplicates, 0 contaminated, 8,344,449 train, 2,000 val
+  finemath_xl:  16 shards, 1,674,880 raw, 0 duplicates, 16 contaminated, 1,672,864 train, 2,000 val
+  codeparrot_xl: 10 shards (all), 477,028 raw, 4,750 duplicates, 0 contaminated, 470,278 train, 2,000 val
