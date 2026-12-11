@@ -1,7 +1,7 @@
 #!/bin/bash
 # =============================================================================
-# Pretraining data-mix ablation (exploration only, not a submission).
-# One run = pretrain a d12 on configs/mixtures/$MIX.json  ->  SFT with the FROZEN SFT recipe (SFT_RUNS times,
+# Pretraining ablation of the data mix and of the model size (exploration only, not a submission).
+# One run = pretrain a d$DEPTH on configs/mixtures/$MIX.json  ->  SFT with the FROZEN SFT recipe (SFT_RUNS times,
 # to measure the GPU non-determinism)  ->  official evaluation with saved outputs.
 # Only the pretraining mixture changes between runs; model, steps, seed and SFT stay the same.
 #
@@ -12,11 +12,14 @@
 #
 # Variables (all optional except MIX):
 #   MIX            mixture name = configs/mixtures/$MIX.json
-#   TAG            base checkpoint tag (default d12_<MIX without the abl_ prefix>)
+#   DEPTH          model depth (default 12; width = 64 x depth). For any other depth, ITERS is required
+#                  (see runs/abl/submit_size.sh for the iso-FLOP step counts)
+#   TAG            base checkpoint tag (default d<DEPTH>_<MIX without the abl_ prefix>)
 #   SKIP_PRETRAIN  1 = reuse the existing base checkpoint $TAG
 #   SFT_MIX        the frozen SFT recipe (agree on it with the SFT owner before launching!)
 #   SFT_RUNS       number of SFT + eval repetitions on the same base model (default 2)
-#   ITERS          pretraining steps (default 2520 = 1.32B tokens, the baseline)
+#   ITERS          pretraining steps (default 2520 = 1.32B tokens, the baseline d12)
+#   DBS            per-GPU micro-batch in sequences (default 32; lower it on out-of-memory)
 #   OUT            results directory (default results/abl)
 #
 # Needs: the sources of the mixture built on the login node (prepare_data --config configs/data/team_v1.json),
@@ -28,9 +31,11 @@ set -o pipefail
 export OMP_NUM_THREADS=1
 NPROC="${NPROC:-1}"
 MIX="${MIX:?set MIX=<mixture name>, e.g. MIX=abl_balanced}"
-TAG="${TAG:-d12_${MIX#abl_}}"
+DEPTH="${DEPTH:-12}"
+TAG="${TAG:-d${DEPTH}_${MIX#abl_}}"
 SKIP_PRETRAIN="${SKIP_PRETRAIN:-}"
-ITERS="${ITERS:-2520}"
+if [ "$DEPTH" = "12" ]; then ITERS="${ITERS:-2520}"; else ITERS="${ITERS:?DEPTH=$DEPTH needs ITERS (steps of 524,288 tokens)}"; fi
+DBS="${DBS:-32}"
 SFT_MIX="${SFT_MIX:-gsm8k:16,mbpp:32,tinygsm_big:1}"
 SFT_RUNS="${SFT_RUNS:-2}"
 MIX_FILE="configs/mixtures/${MIX}.json"
@@ -59,10 +64,10 @@ cat "$MIX_FILE"
 if [ -z "$SKIP_PRETRAIN" ]; then
     # Same arguments as runs/baseline.sh, only --mixture and --model-tag differ
     $LAUNCH scripts.base_train $SEP \
-        --depth=12 --max-seq-len=1024 --window-pattern=L \
+        --depth="$DEPTH" --max-seq-len=1024 --window-pattern=L \
         --mixture="$MIX_FILE" \
         --num-iterations="$ITERS" \
-        --device-batch-size=32 \
+        --device-batch-size="$DBS" \
         --model-tag="$TAG" 2>&1 | tee "$OUT/${TAG}_pretrain.log"
 fi
 
@@ -70,7 +75,7 @@ for i in $(seq 1 "$SFT_RUNS"); do
     sft_tag="${TAG}_sft${i}"
     echo "=================== SFT $sft_tag: $SFT_MIX"
     $LAUNCH scripts.chat_sft $SEP --model-tag="$TAG" --output-tag="$sft_tag" --mixture="$SFT_MIX" \
-        --device-batch-size=32 --val-every=-1
+        --device-batch-size="$DBS" --val-every=-1
     $LAUNCH scripts.evaluate $SEP --model "sft:$sft_tag" --output "$OUT/$sft_tag.json" \
         --save-outputs "$OUT/$sft_tag.jsonl" | tee "$OUT/$sft_tag.txt"
 done

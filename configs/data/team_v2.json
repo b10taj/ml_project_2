@@ -1,0 +1,21 @@
+{
+  "comment": "Team data v2 = v1 + larger pretraining sources for the full-budget runs (series C stage 2). Build on the login node (CPU only, in tmux): python -m scripts.prepare_data --config configs/data/team_v2.json --only fineweb_xl,finemath_xl,codeparrot_xl. 'fineweb' must stay at 4 shards (the fixed tokenizer is trained on it); the other v1 sources keep their v1 specs so they are not rebuilt. Raw files already downloaded are reused.",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "finemath": {"registry": "finemath", "num_shards": 8},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 4},
+    "fineweb_xl": {"registry": "fineweb", "num_shards": 8},
+    "finemath_xl": {"registry": "finemath", "num_shards": 16},
+    "codeparrot_xl": {"registry": "codeparrot", "num_shards": 10}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 46000},
+    "tinygsm_big": {"registry": "tinygsm", "max_docs": 200000},
+    "tinygsm_xl": {"registry": "tinygsm", "max_docs": 700000},
+    "metamathqa": {"registry": "metamathqa", "max_docs": 100000},
+    "magicoder": {"registry": "magicoder"}
+  }
+}
