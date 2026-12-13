@@ -1,0 +1,16 @@
+[policy] /scratch/taj/nanochat/chatrl_checkpoints/d14_final step 363: 3 ledger stages, 2.906e+18 training FLOPs
+    - base_train: 2.750e+18 FLOPs (d14_final, step 4603)
+    -        sft: 1.225e+17 FLOPs (d14_final, step 205)
+    -         rl: 3.327e+16 FLOPs (d14_final, step 363)
+Wrote a data card TEMPLATE to submission/data_card.json: fill in the notes!
+Data: 7 sources in the lineage, C_data = 0.000e+00 FLOPs (see data_manifest.json)
+Budget (inference is fixed and not charged):
+            C_pretrain: 2.750e+18 FLOPs ( 91.67% of budget)
+                 C_SFT: 1.225e+17 FLOPs (  4.08% of budget)
+                  C_RL: 3.327e+16 FLOPs (  1.11% of budget)
+               C_total: 2.906e+18 FLOPs ( 96.86% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+
+Submission written to submission. Next, dry-run it on the validation suite (score + budget):
+    python -m scripts.evaluate --submission submission
