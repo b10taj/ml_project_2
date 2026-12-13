@@ -1,6 +1,13 @@
-# Pretraining hand-off (Ilias -> Badis), Dec 11, 2026
+# Pretraining hand-off (Ilias -> Badis), Dec 11, 2026; status updated Dec 13
 
-Status: the pretraining experiments are finished. No GPU time is left, so the planned seed replicates and the
+**Update Dec 13:** configuration B (d14, `final_web_heavy`, `team_v2`) was run by the team as the final run (job 5280775,
+96.9% of B, validation score 25.54). The seed replicates and the full-budget d12 run were also done. Result: d14 beats d12 by
+0.009 bpb at the full budget (the prediction held), but **the 60/20/20 mixture shows no measurable score gain over fineweb only
+once seeds are replicated** (3-seed means 21.23 vs 20.69, standard error 2.3). The "Evidence" column for the mixture below
+describes the single-seed result at the time of writing; see section 7 of [experiments_report.md](experiments_report.md) for
+the corrected statement. Sections 2A and 4 are kept for the record.
+
+Status at Dec 11 (superseded): the pretraining experiments were finished with no GPU time left, so the planned seed replicates and the
 full-budget runs (series C stage 2) were **not run**. Everything below rests on the measured runs of series B (data mix)
 and series C stage 1 (model size at 1.02e18 FLOPs); the full-budget configuration is an extrapolation and is labelled as such.
 Details, tables and caveats: [experiments_report.md](experiments_report.md). Figures: `docs/figures/`.

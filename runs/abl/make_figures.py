@@ -122,5 +122,25 @@ def main():
     print("wrote", OUT)
 
 
+def replicates():
+    """Figure 4: the three seeds (42, 43, 44) of the d12 control and of web_heavy, 2 SFT runs per base."""
+    fig, ax = plt.subplots(figsize=(6.4, 3.8))
+    for j, (m, label, color) in enumerate((("baseline", "fineweb only", "tab:blue"), ("web_heavy", "web_heavy .6/.2/.2", "tab:orange"))):
+        for k, sfx in enumerate(("", "_s43", "_s44")):
+            sft = [json.load(open(f"results/abl/d12_{m}{sfx}_sft{i}.json"))["summary"]["final_score"] * 100 for i in (1, 2)]
+            x = k + (j - 0.5) * 0.3
+            ax.plot([x, x], sft, "o", color=color, label=label if k == 0 else None)
+            ax.plot([x - 0.08, x + 0.08], [st.mean(sft)] * 2, "-", color=color, lw=2)
+    ax.set_xticks(range(3))
+    ax.set_xticklabels(["seed 42", "seed 43", "seed 44"])
+    ax.set(ylabel="validation score (dots = 2 SFT runs, bar = mean)", title="Same recipe, different seed: base-to-base variation")
+    ax.legend(fontsize=8)
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(f"{OUT}/replicates.png", dpi=160)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     main()
+    replicates()
