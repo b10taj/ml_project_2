@@ -107,8 +107,8 @@ is smaller by sqrt(2), so the test is conservative for them).
 | Size: d12 -> d14 (web_heavy, 1/3 B) | 24.81 | 20.92 | -3.89 [-6.36, -1.41] | 86 / 133 | yes |
 | Size: d14 -> d16 (web_heavy, 1/3 B) | 20.92 | 20.91 | -0.01 [-2.40,  2.42] | 94 / 99 | no |
 | Control: d12_baseline re-run | 23.28 | 19.09 | -4.19 [-6.44, -1.86] | 81 / 132 | yes |
-| Pretraining mix: fineweb -> web_heavy (d12, seeds 43+44) | 19.39 | 19.45 |  0.05 [-1.66,  1.72] | 136 / 137 | no |
-| Pretraining budget: 1/3 B -> 0.92 B (d12 web_heavy) | 19.45 | 19.66 |  0.22 [-1.88,  2.31] | 132 / 151 | no |
+| Pretraining mix: fineweb -> web_heavy (d12, seeds 42+43+44) | 20.69 | 21.23 |  0.55 [-0.86,  1.96] | 165 / 156 | no |
+| Pretraining budget: 1/3 B (3 seeds) -> 0.92 B (_xl data), d12 web_heavy | 21.23 | 19.66 | -1.57 [-3.56,  0.41] | 138 / 201 | no |
 
 ## 3. Training noise (same recipe, two runs)
 
@@ -146,12 +146,12 @@ Problem-sampling SE of one run (median over runs, section 1) = **1.30 points**.
 
 | recipe | S per seed | mean | std |
 |---|---|---|---|
-| d12 fineweb (seeds 42, 43, 44) | 19.09, 20.42, 18.36 | 19.29 | 1.05 |
-| d12 web_heavy (seeds 43, 44) | 18.78, 20.12 | 19.45 | 0.95 |
+| d12 fineweb (Ilias seeds 42, 43, 44; our run) | 23.28, 20.42, 18.36, 19.09 | 20.29 | 2.17 |
+| d12 web_heavy (seeds 42, 43, 44) | 24.81, 18.78, 20.12 | 21.23 | 3.17 |
 
-Pooled std of one base (2 SFT runs averaged) = **1.01 points** (3 degrees of freedom);
-removing the SFT noise (sigma_train^2 / 2) leaves a pretraining-seed std of **0.58 points**.
-A difference of two single-seed bases is significant only above 2 x sqrt(2) x 1.01 = 2.87 points.
+Pooled std of one base (2 SFT runs averaged) = **2.61 points** (5 degrees of freedom);
+removing the SFT noise (sigma_train^2 / 2) leaves a pretraining-seed std of **2.48 points**.
+A difference of two single-seed bases is significant only above 2 x sqrt(2) x 2.61 = 7.39 points. The *significant* column of section 2 only accounts for the SFT noise, so it overstates comparisons between different pretraining runs (mix, size, control re-run).
 
 ## 4. Error taxonomy (share of the problems of each subset, %)
 
