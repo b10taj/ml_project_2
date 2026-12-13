@@ -48,6 +48,7 @@ DEFAULT_COMPARISONS = [
     (RL + "r2_math", RL + "r6_math2e7b", "RL replicate (same recipe)"),
     ("final/d12_dryrun_sft", "final/d12_dryrun_rl", "Final pipeline dry run: SFT -> RL"),
     ("final/d14_final_sft", "final/d14_final_rl", "Final run (d14, full budget): SFT -> RL"),
+    (S15, "final/d14_final_sft", "Final base (d14, web_heavy, 0.92 B) vs d12 fineweb 1/3 B, same SFT s15"),
     ("final/d12_dryrun_rl", "final/d14_final_rl", "Final run vs dry run (d12 base, same SFT+RL)"),
     (RL + "r2_math", "final/d14_final_rl", "Final run vs best ablation r2 (d12 base)"),
     (ABL("d12_baseline"), ABL("d12_web_heavy"), "Pretraining mix: fineweb -> web_heavy (d12)"),
@@ -55,7 +56,18 @@ DEFAULT_COMPARISONS = [
     (ABL("d12_web_heavy"), ABL("d14_web_heavy"), "Size: d12 -> d14 (web_heavy, 1/3 B)"),
     (ABL("d14_web_heavy"), ABL("d16_web_heavy"), "Size: d14 -> d16 (web_heavy, 1/3 B)"),
     (ABL("d12_baseline"), "abl_check/d12_baseline_sft1+abl_check/d12_baseline_sft2", "Control: d12_baseline re-run"),
+    # Seed replicates (s43, s44) were fine-tuned like abl_check (the re-run of the seed-42 base), not like the
+    # original seed-42 ablations, so they are only compared with each other and with abl_check.
+    (ABL("d12_baseline_s43") + "+" + ABL("d12_baseline_s44"), ABL("d12_web_heavy_s43") + "+" + ABL("d12_web_heavy_s44"),
+     "Pretraining mix: fineweb -> web_heavy (d12, seeds 43+44)"),
+    (ABL("d12_web_heavy_s43") + "+" + ABL("d12_web_heavy_s44"), ABL("d12_final_web_heavy_full"),
+     "Pretraining budget: 1/3 B -> 0.92 B (d12 web_heavy)"),
 ]
+SEED_GROUPS = {
+    "d12 fineweb (seeds 42, 43, 44)": ["abl_check/d12_baseline_sft1+abl_check/d12_baseline_sft2",
+                                       ABL("d12_baseline_s43"), ABL("d12_baseline_s44")],
+    "d12 web_heavy (seeds 43, 44)": [ABL("d12_web_heavy_s43"), ABL("d12_web_heavy_s44")],
+}
 DEFAULT_PIPELINE = [(SFT_REF, "baseline SFT"), (S15, "our SFT (s15)"), (RL + "r2_math", "+ RL (r2)"),
                     ("final/d14_final_rl", "final (d14 base)")]
 
@@ -302,6 +314,30 @@ def main():
     emit(f"sigma_train (std of one run, sqrt(mean(Delta^2) / 2) over {len(deltas)} pairs) = **{sigma_train:.2f} points**.")
     emit(f"Problem-sampling SE of one run (median over runs, section 1) = **{np.median(single_se):.2f} points**.")
     emit()
+
+    emit("### Pretraining-seed noise (same pretraining recipe, different seeds; each base = mean of its 2 SFT runs)")
+    emit()
+    emit("| recipe | S per seed | mean | std |")
+    emit("|---|---|---|---|")
+    ss, dof = 0.0, 0
+    for label, specs in SEED_GROUPS.items():
+        vals = [score({s: v.mean() for s, v in to_arrays(get(sp), ids_by_subset).items()})
+                for sp in specs if get(sp) is not None]
+        if len(vals) < 2:
+            continue
+        vals = np.array(vals)
+        ss += ((vals - vals.mean()) ** 2).sum()
+        dof += len(vals) - 1
+        emit(f"| {label} | {', '.join(f'{v:.2f}' for v in vals)} | {vals.mean():.2f} | {vals.std(ddof=1):.2f} |")
+    emit()
+    if dof:
+        sigma_base = float(np.sqrt(ss / dof))
+        sigma_seed = float(np.sqrt(max(sigma_base ** 2 - sigma_train ** 2 / 2, 0.0)))
+        emit(f"Pooled std of one base (2 SFT runs averaged) = **{sigma_base:.2f} points** ({dof} degrees of freedom);")
+        emit(f"removing the SFT noise (sigma_train^2 / 2) leaves a pretraining-seed std of **{sigma_seed:.2f} points**.")
+        emit(f"A difference of two single-seed bases is significant only above 2 x sqrt(2) x {sigma_base:.2f} = "
+             f"{2 * np.sqrt(2) * sigma_base:.2f} points.")
+        emit()
 
     # 4. error taxonomy
     emit("## 4. Error taxonomy (share of the problems of each subset, %)")

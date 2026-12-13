@@ -15,12 +15,18 @@ not the training noise, which section 3 measures separately.
 | abl/d10_web_heavy_sft2 | 25.33 [22.49, 28.18] | 1.46 | 30.5 | 13.6 | 2.2 | 55.0 |
 | abl/d12_balanced_sft1 | 20.50 [17.98, 23.11] | 1.31 | 18.0 | 10.9 | 1.1 | 52.0 |
 | abl/d12_balanced_sft2 | 19.50 [17.03, 21.93] | 1.25 | 19.5 | 7.5 | 0.0 | 51.0 |
+| abl/d12_baseline_s43_sft1 | 21.53 [19.00, 24.02] | 1.30 | 18.0 | 9.5 | 1.1 | 57.5 |
+| abl/d12_baseline_s43_sft2 | 19.32 [16.87, 21.82] | 1.25 | 14.5 | 8.2 | 1.1 | 53.5 |
+| abl/d12_baseline_s44_sft1 | 18.85 [16.44, 21.31] | 1.24 | 16.5 | 6.8 | 1.1 | 51.0 |
+| abl/d12_baseline_s44_sft2 | 17.87 [15.46, 20.36] | 1.25 | 9.5 | 10.9 | 1.1 | 50.0 |
 | abl/d12_baseline_sft1 | 24.19 [21.53, 26.91] | 1.38 | 34.0 | 8.2 | 1.1 | 53.5 |
 | abl/d12_baseline_sft2 | 22.36 [19.90, 24.94] | 1.30 | 33.0 | 5.4 | 0.0 | 51.0 |
 | abl/d12_code_heavy_sft1 | 21.25 [18.63, 23.93] | 1.35 | 13.0 | 14.3 | 2.2 | 55.5 |
 | abl/d12_code_heavy_sft2 | 23.23 [20.53, 25.95] | 1.38 | 19.5 | 16.3 | 1.1 | 56.0 |
 | abl/d12_cp30_sft1 | 20.61 [18.15, 23.07] | 1.26 | 16.0 | 8.8 | 1.1 | 56.5 |
 | abl/d12_cp30_sft2 | 18.35 [16.03, 20.64] | 1.18 | 9.5 | 6.8 | 1.1 | 56.0 |
+| abl/d12_final_web_heavy_full_sft1 | 20.06 [17.53, 22.78] | 1.34 | 21.5 | 12.2 | 0.0 | 46.5 |
+| abl/d12_final_web_heavy_full_sft2 | 19.27 [16.69, 21.95] | 1.34 | 13.5 | 15.0 | 1.1 | 47.5 |
 | abl/d12_fm30_sft1 | 20.24 [17.67, 22.85] | 1.33 | 14.0 | 12.2 | 2.2 | 52.5 |
 | abl/d12_fm30_sft2 | 20.96 [18.37, 23.63] | 1.34 | 20.0 | 12.2 | 1.1 | 50.5 |
 | abl/d12_math_heavy_sft1 | 22.70 [20.02, 25.49] | 1.39 | 12.0 | 14.3 | 5.5 | 59.0 |
@@ -33,6 +39,10 @@ not the training noise, which section 3 measures separately.
 | abl/d12_web80_sft2 | 17.76 [15.38, 20.21] | 1.24 | 13.0 | 4.8 | 3.3 | 50.0 |
 | abl/d12_web90_sft1 | 22.29 [19.72, 24.85] | 1.31 | 29.5 | 8.2 | 0.0 | 51.5 |
 | abl/d12_web90_sft2 | 21.94 [19.28, 24.58] | 1.35 | 29.5 | 8.2 | 1.1 | 49.0 |
+| abl/d12_web_heavy_s43_sft1 | 17.94 [15.45, 20.40] | 1.26 | 15.0 | 8.2 | 1.1 | 47.5 |
+| abl/d12_web_heavy_s43_sft2 | 19.61 [17.12, 22.13] | 1.28 | 17.5 | 8.8 | 1.1 | 51.0 |
+| abl/d12_web_heavy_s44_sft1 | 18.91 [16.35, 21.46] | 1.30 | 9.0 | 12.9 | 2.2 | 51.5 |
+| abl/d12_web_heavy_s44_sft2 | 21.33 [18.73, 24.00] | 1.34 | 23.0 | 10.2 | 1.1 | 51.0 |
 | abl/d12_web_heavy_sft1 | 23.42 [20.79, 26.05] | 1.34 | 30.0 | 8.2 | 0.0 | 55.5 |
 | abl/d12_web_heavy_sft2 | 26.20 [23.50, 28.93] | 1.37 | 33.0 | 10.2 | 1.1 | 60.5 |
 | abl/d14_baseline_sft1 | 21.10 [18.59, 23.63] | 1.29 | 20.0 | 6.8 | 1.1 | 56.5 |
@@ -72,7 +82,7 @@ not the training noise, which section 3 measures separately.
 ## 2. Paired comparisons (B minus A, same problems)
 
 Delta CI: paired bootstrap (the same resampled problems for both runs). *Significant* = the CI excludes 0
-**and** |Delta| > 2 x sqrt(2) x sigma_train = 3.30 points (training noise of
+**and** |Delta| > 2 x sqrt(2) x sigma_train = 3.33 points (training noise of
 a difference of two runs, section 3). Runs written `a+b` are the mean of 2 replicates (their training noise
 is smaller by sqrt(2), so the test is conservative for them).
 
@@ -89,6 +99,7 @@ is smaller by sqrt(2), so the test is conservative for them).
 | RL replicate (same recipe) | 25.72 | 25.63 | -0.09 [-2.65,  2.42] | 46 / 46 | no |
 | Final pipeline dry run: SFT -> RL | 22.31 | 23.37 |  1.07 [-1.85,  3.92] | 66 / 54 | no |
 | Final run (d14, full budget): SFT -> RL | 25.82 | 25.07 | -0.74 [-4.20,  2.67] | 82 / 84 | no |
+| Final base (d14, web_heavy, 0.92 B) vs d12 fineweb 1/3 B, same SFT s15 | 22.17 | 25.82 |  3.65 [ 0.59,  6.83] | 77 / 52 | yes |
 | Final run vs dry run (d12 base, same SFT+RL) | 23.37 | 25.07 |  1.70 [-1.69,  5.14] | 96 / 86 | no |
 | Final run vs best ablation r2 (d12 base) | 25.72 | 25.07 | -0.65 [-3.93,  2.69] | 80 / 87 | no |
 | Pretraining mix: fineweb -> web_heavy (d12) | 23.28 | 24.81 |  1.53 [-0.81,  3.87] | 122 / 104 | no |
@@ -96,6 +107,8 @@ is smaller by sqrt(2), so the test is conservative for them).
 | Size: d12 -> d14 (web_heavy, 1/3 B) | 24.81 | 20.92 | -3.89 [-6.36, -1.41] | 86 / 133 | yes |
 | Size: d14 -> d16 (web_heavy, 1/3 B) | 20.92 | 20.91 | -0.01 [-2.40,  2.42] | 94 / 99 | no |
 | Control: d12_baseline re-run | 23.28 | 19.09 | -4.19 [-6.44, -1.86] | 81 / 132 | yes |
+| Pretraining mix: fineweb -> web_heavy (d12, seeds 43+44) | 19.39 | 19.45 |  0.05 [-1.66,  1.72] | 136 / 137 | no |
+| Pretraining budget: 1/3 B -> 0.92 B (d12 web_heavy) | 19.45 | 19.66 |  0.22 [-1.88,  2.31] | 132 / 151 | no |
 
 ## 3. Training noise (same recipe, two runs)
 
@@ -104,15 +117,20 @@ is smaller by sqrt(2), so the test is conservative for them).
 | abl/d10_baseline_sft1 vs d10_baseline_sft2 | -1.12 |
 | abl/d10_web_heavy_sft1 vs d10_web_heavy_sft2 | +2.85 |
 | abl/d12_balanced_sft1 vs d12_balanced_sft2 | -1.00 |
+| abl/d12_baseline_s43_sft1 vs d12_baseline_s43_sft2 | -2.22 |
+| abl/d12_baseline_s44_sft1 vs d12_baseline_s44_sft2 | -0.98 |
 | abl/d12_baseline_sft1 vs d12_baseline_sft2 | -1.83 |
 | abl/d12_code_heavy_sft1 vs d12_code_heavy_sft2 | +1.99 |
 | abl/d12_cp30_sft1 vs d12_cp30_sft2 | -2.26 |
+| abl/d12_final_web_heavy_full_sft1 vs d12_final_web_heavy_full_sft2 | -0.80 |
 | abl/d12_fm30_sft1 vs d12_fm30_sft2 | +0.73 |
 | abl/d12_math_heavy_sft1 vs d12_math_heavy_sft2 | -2.28 |
 | abl/d12_mental_sft1 vs d12_mental_sft2 | -1.14 |
 | abl/d12_no_web_sft1 vs d12_no_web_sft2 | -0.80 |
 | abl/d12_web80_sft1 vs d12_web80_sft2 | -1.07 |
 | abl/d12_web90_sft1 vs d12_web90_sft2 | -0.35 |
+| abl/d12_web_heavy_s43_sft1 vs d12_web_heavy_s43_sft2 | +1.67 |
+| abl/d12_web_heavy_s44_sft1 vs d12_web_heavy_s44_sft2 | +2.42 |
 | abl/d12_web_heavy_sft1 vs d12_web_heavy_sft2 | +2.78 |
 | abl/d14_baseline_sft1 vs d14_baseline_sft2 | -1.10 |
 | abl/d14_web_heavy_sft1 vs d14_web_heavy_sft2 | +0.14 |
@@ -121,8 +139,19 @@ is smaller by sqrt(2), so the test is conservative for them).
 | abl_check/d12_baseline_sft1 vs d12_baseline_sft2 | -2.27 |
 | rl/d12_baseline_s15_tgxl_half_r2_math vs d12_baseline_s15_tgxl_half_r6_math2e7b | -0.09 |
 
-sigma_train (std of one run, sqrt(mean(Delta^2) / 2) over 19 pairs) = **1.17 points**.
+sigma_train (std of one run, sqrt(mean(Delta^2) / 2) over 24 pairs) = **1.18 points**.
 Problem-sampling SE of one run (median over runs, section 1) = **1.30 points**.
+
+### Pretraining-seed noise (same pretraining recipe, different seeds; each base = mean of its 2 SFT runs)
+
+| recipe | S per seed | mean | std |
+|---|---|---|---|
+| d12 fineweb (seeds 42, 43, 44) | 19.09, 20.42, 18.36 | 19.29 | 1.05 |
+| d12 web_heavy (seeds 43, 44) | 18.78, 20.12 | 19.45 | 0.95 |
+
+Pooled std of one base (2 SFT runs averaged) = **1.01 points** (3 degrees of freedom);
+removing the SFT noise (sigma_train^2 / 2) leaves a pretraining-seed std of **0.58 points**.
+A difference of two single-seed bases is significant only above 2 x sqrt(2) x 1.01 = 2.87 points.
 
 ## 4. Error taxonomy (share of the problems of each subset, %)
 
