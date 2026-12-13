@@ -47,13 +47,17 @@ DEFAULT_COMPARISONS = [
     (RL + "r3_math4e7", RL + "r4_math8e7", "RL dose: 4e7 -> 8e7"),
     (RL + "r2_math", RL + "r6_math2e7b", "RL replicate (same recipe)"),
     ("final/d12_dryrun_sft", "final/d12_dryrun_rl", "Final pipeline dry run: SFT -> RL"),
+    ("final/d14_final_sft", "final/d14_final_rl", "Final run (d14, full budget): SFT -> RL"),
+    ("final/d12_dryrun_rl", "final/d14_final_rl", "Final run vs dry run (d12 base, same SFT+RL)"),
+    (RL + "r2_math", "final/d14_final_rl", "Final run vs best ablation r2 (d12 base)"),
     (ABL("d12_baseline"), ABL("d12_web_heavy"), "Pretraining mix: fineweb -> web_heavy (d12)"),
     (ABL("d10_web_heavy"), ABL("d12_web_heavy"), "Size: d10 -> d12 (web_heavy, 1/3 B)"),
     (ABL("d12_web_heavy"), ABL("d14_web_heavy"), "Size: d12 -> d14 (web_heavy, 1/3 B)"),
     (ABL("d14_web_heavy"), ABL("d16_web_heavy"), "Size: d14 -> d16 (web_heavy, 1/3 B)"),
     (ABL("d12_baseline"), "abl_check/d12_baseline_sft1+abl_check/d12_baseline_sft2", "Control: d12_baseline re-run"),
 ]
-DEFAULT_PIPELINE = [(SFT_REF, "baseline SFT"), (S15, "our SFT (s15)"), (RL + "r2_math", "+ RL (r2)")]
+DEFAULT_PIPELINE = [(SFT_REF, "baseline SFT"), (S15, "our SFT (s15)"), (RL + "r2_math", "+ RL (r2)"),
+                    ("final/d14_final_rl", "final (d14 base)")]
 
 MATH_CATEGORIES = ["correct", "near miss (<=10%)", "off by 10^k", "copied a number from the question",
                    "degenerate / looping", "no answer", "other wrong answer"]

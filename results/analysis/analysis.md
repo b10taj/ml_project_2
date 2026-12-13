@@ -47,6 +47,8 @@ not the training noise, which section 3 measures separately.
 | abl_check/d12_baseline_sft2 | 17.96 [15.50, 20.45] | 1.25 | 15.5 | 6.1 | 2.2 | 48.0 |
 | final/d12_dryrun_rl | 23.37 [20.88, 25.87] | 1.28 | 25.5 | 7.5 | 0.0 | 60.5 |
 | final/d12_dryrun_sft | 22.31 [19.93, 24.79] | 1.25 | 12.5 | 9.5 | 2.2 | 65.0 |
+| final/d14_final_rl | 25.07 [22.30, 27.86] | 1.42 | 37.0 | 14.3 | 0.0 | 49.0 |
+| final/d14_final_sft | 25.82 [23.07, 28.63] | 1.42 | 19.0 | 15.0 | 3.3 | 66.0 |
 | outputs/sft_d12_baseline_s0_ref |  7.35 [ 5.68,  9.16] | 0.89 | 1.5 | 3.4 | 0.0 | 24.5 |
 | outputs/sft_d12_baseline_s1_nochat |  4.43 [ 3.06,  5.90] | 0.72 | 14.0 | 2.7 | 0.0 | 1.0 |
 | rl/d12_baseline_s15_tgxl_half_r1_both | 23.88 [21.35, 26.53] | 1.32 | 24.5 | 6.8 | 2.2 | 62.0 |
@@ -86,6 +88,9 @@ is smaller by sqrt(2), so the test is conservative for them).
 | RL dose: 4e7 -> 8e7 | 24.03 | 22.70 | -1.33 [-3.95,  1.38] | 48 / 59 | no |
 | RL replicate (same recipe) | 25.72 | 25.63 | -0.09 [-2.65,  2.42] | 46 / 46 | no |
 | Final pipeline dry run: SFT -> RL | 22.31 | 23.37 |  1.07 [-1.85,  3.92] | 66 / 54 | no |
+| Final run (d14, full budget): SFT -> RL | 25.82 | 25.07 | -0.74 [-4.20,  2.67] | 82 / 84 | no |
+| Final run vs dry run (d12 base, same SFT+RL) | 23.37 | 25.07 |  1.70 [-1.69,  5.14] | 96 / 86 | no |
+| Final run vs best ablation r2 (d12 base) | 25.72 | 25.07 | -0.65 [-3.93,  2.69] | 80 / 87 | no |
 | Pretraining mix: fineweb -> web_heavy (d12) | 23.28 | 24.81 |  1.53 [-0.81,  3.87] | 122 / 104 | no |
 | Size: d10 -> d12 (web_heavy, 1/3 B) | 23.90 | 24.81 |  0.91 [-1.45,  3.17] | 114 / 102 | no |
 | Size: d12 -> d14 (web_heavy, 1/3 B) | 24.81 | 20.92 | -3.89 [-6.36, -1.41] | 86 / 133 | yes |
@@ -123,49 +128,49 @@ Problem-sampling SE of one run (median over runs, section 1) = **1.30 points**.
 
 **math/arithmetic** (n=200)
 
-| category | baseline SFT | our SFT (s15) | + RL (r2) |
-|---|---|---|---|
-| correct | 1.5 | 12.0 | 27.0 |
-| near miss (<=10%) | 1.0 | 4.5 | 2.0 |
-| off by 10^k | 0.0 | 0.0 | 0.0 |
-| copied a number from the question | 55.5 | 28.5 | 27.5 |
-| degenerate / looping | 0.5 | 1.0 | 10.0 |
-| no answer | 0.0 | 0.5 | 1.0 |
-| other wrong answer | 41.5 | 53.5 | 32.5 |
+| category | baseline SFT | our SFT (s15) | + RL (r2) | final (d14 base) |
+|---|---|---|---|---|
+| correct | 1.5 | 12.0 | 27.0 | 37.0 |
+| near miss (<=10%) | 1.0 | 4.5 | 2.0 | 3.0 |
+| off by 10^k | 0.0 | 0.0 | 0.0 | 0.0 |
+| copied a number from the question | 55.5 | 28.5 | 27.5 | 24.5 |
+| degenerate / looping | 0.5 | 1.0 | 10.0 | 6.0 |
+| no answer | 0.0 | 0.5 | 1.0 | 1.5 |
+| other wrong answer | 41.5 | 53.5 | 32.5 | 28.0 |
 
 **math/gsm8k_easy** (n=147)
 
-| category | baseline SFT | our SFT (s15) | + RL (r2) |
-|---|---|---|---|
-| correct | 3.4 | 11.6 | 10.9 |
-| near miss (<=10%) | 2.0 | 2.7 | 3.4 |
-| off by 10^k | 2.0 | 2.7 | 2.0 |
-| copied a number from the question | 17.7 | 11.6 | 25.2 |
-| degenerate / looping | 4.1 | 0.7 | 4.1 |
-| no answer | 0.7 | 0.0 | 0.7 |
-| other wrong answer | 70.1 | 70.7 | 53.7 |
+| category | baseline SFT | our SFT (s15) | + RL (r2) | final (d14 base) |
+|---|---|---|---|---|
+| correct | 3.4 | 11.6 | 10.9 | 14.3 |
+| near miss (<=10%) | 2.0 | 2.7 | 3.4 | 2.0 |
+| off by 10^k | 2.0 | 2.7 | 2.0 | 2.0 |
+| copied a number from the question | 17.7 | 11.6 | 25.2 | 26.5 |
+| degenerate / looping | 4.1 | 0.7 | 4.1 | 3.4 |
+| no answer | 0.7 | 0.0 | 0.7 | 0.7 |
+| other wrong answer | 70.1 | 70.7 | 53.7 | 51.0 |
 
 **code/mbpp_easy** (n=91)
 
-| category | baseline SFT | our SFT (s15) | + RL (r2) |
-|---|---|---|---|
-| correct | 0.0 | 1.1 | 0.0 |
-| degenerate / looping | 8.8 | 6.6 | 61.5 |
-| syntax error | 27.5 | 49.5 | 26.4 |
-| missing entry point | 1.1 | 0.0 | 0.0 |
-| runs but fails tests | 62.6 | 42.9 | 9.9 |
-| empty | 0.0 | 0.0 | 2.2 |
+| category | baseline SFT | our SFT (s15) | + RL (r2) | final (d14 base) |
+|---|---|---|---|---|
+| correct | 0.0 | 1.1 | 0.0 | 0.0 |
+| degenerate / looping | 8.8 | 6.6 | 61.5 | 15.4 |
+| syntax error | 27.5 | 49.5 | 26.4 | 57.1 |
+| missing entry point | 1.1 | 0.0 | 0.0 | 0.0 |
+| runs but fails tests | 62.6 | 42.9 | 9.9 | 26.4 |
+| empty | 0.0 | 0.0 | 2.2 | 1.1 |
 
 **code/python_math** (n=200)
 
-| category | baseline SFT | our SFT (s15) | + RL (r2) |
-|---|---|---|---|
-| correct | 24.5 | 64.0 | 65.0 |
-| degenerate / looping | 8.5 | 0.5 | 0.0 |
-| syntax error | 4.0 | 0.0 | 0.0 |
-| missing entry point | 0.0 | 0.0 | 0.0 |
-| runs but fails tests | 63.0 | 35.5 | 35.0 |
-| empty | 0.0 | 0.0 | 0.0 |
+| category | baseline SFT | our SFT (s15) | + RL (r2) | final (d14 base) |
+|---|---|---|---|---|
+| correct | 24.5 | 64.0 | 65.0 | 49.0 |
+| degenerate / looping | 8.5 | 0.5 | 0.0 | 8.5 |
+| syntax error | 4.0 | 0.0 | 0.0 | 7.0 |
+| missing entry point | 0.0 | 0.0 | 0.0 | 0.0 |
+| runs but fails tests | 63.0 | 35.5 | 35.0 | 35.5 |
+| empty | 0.0 | 0.0 | 0.0 | 0.0 |
 
 Categories are exclusive and checked in this order. Math: near miss = within 10% of the reference;
 off by 10^k = right digits, wrong magnitude; copied = the answer is a number of the question;
@@ -175,17 +180,17 @@ runs but fails tests = parses and defines the function, but a test fails (wrong 
 The official solver keeps only the final answer of math problems that produced one, so the math categories
 use that answer (and the full text when there is no answer).
 
-| code subset: % of programs containing the calculator tool token python_start | baseline SFT | our SFT (s15) | + RL (r2) |
-|---|---|---|---|
-| code/mbpp_easy | 0.0 | 0.0 | 26.4 |
-| code/python_math | 0.0 | 0.0 | 0.0 |
+| code subset: % of programs containing the calculator tool token python_start | baseline SFT | our SFT (s15) | + RL (r2) | final (d14 base) |
+|---|---|---|---|---|
+| code/mbpp_easy | 0.0 | 0.0 | 26.4 | 7.7 |
+| code/python_math | 0.0 | 0.0 | 0.0 | 7.0 |
 
 ### What changed between stages (number of problems)
 
-| subset | baseline SFT -> our SFT (s15): fixed / broken | our SFT (s15) -> + RL (r2): fixed / broken |
-|---|---|---|
-| math/arithmetic | 23 / 2 | 48 / 18 |
-| math/gsm8k_easy | 17 / 5 | 12 / 13 |
-| code/mbpp_easy | 1 / 0 | 0 / 1 |
-| code/python_math | 94 / 15 | 19 / 17 |
+| subset | baseline SFT -> our SFT (s15): fixed / broken | our SFT (s15) -> + RL (r2): fixed / broken | + RL (r2) -> final (d14 base): fixed / broken |
+|---|---|---|---|
+| math/arithmetic | 23 / 2 | 48 / 18 | 49 / 29 |
+| math/gsm8k_easy | 17 / 5 | 12 / 13 | 14 / 9 |
+| code/mbpp_easy | 1 / 0 | 0 / 1 | 0 / 0 |
+| code/python_math | 94 / 15 | 19 / 17 | 17 / 49 |
 
