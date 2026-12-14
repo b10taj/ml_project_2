@@ -1,3 +1,96 @@
+# Our submission: "Spending 3e18 FLOPs Wisely"
+
+Team: Badis Taj, Ilias Taj, Zeineb Sellami (CS-433, Project 2, Option A). The report is submitted separately as a PDF.
+This section describes **our** work; the original starter-kit README follows unchanged below it.
+
+**Final model:** a d14 nanochat model (399M parameters, 135M of them in the transformer matrices) trained from scratch, then SFT, then math RL.
+Validation score **S = 25.54** (baseline: 8.87), using **2.906e18 FLOPs = 96.86% of B**:
+
+| Stage | Recipe | FLOPs | Share of B |
+|---|---|---|---|
+| Pretraining | d14, 4,603 steps (2.41B tokens), mix 60% FineWeb / 20% FineMath / 20% CodeParrot | 2.750e18 | 91.67% |
+| SFT | `gsm8k:16,mbpp:32,tinygsm_xl:0.5` (467K rows) | 1.225e17 | 4.08% |
+| RL | math only, 2e7 tokens of GSM8K prompts | 3.327e16 | 1.11% |
+| Data selection (C_data, not in B) | rule-based only, no model | 0 | – |
+
+### 1. Get the code and the checkpoint
+
+The 1.1 GB checkpoint `submission/policy/model_000363.pt` is stored with **Git LFS**. Install
+[git-lfs](https://git-lfs.com) before cloning, otherwise you get a small pointer file instead of the weights:
+
+```bash
+git lfs install
+git clone https://github.com/b10taj/ml_project_2.git && cd ml_project_2
+git checkout <final tag>                    # the tagged submission commit
+git lfs pull                                # only needed if the clone was made without git-lfs
+ls -lh submission/policy/model_000363.pt    # must be about 1.1G, not ~130 bytes
+```
+
+Environment: `uv sync --extra gpu` (what our scripts use), or `pip install -r requirements.txt` (exported from
+`uv.lock`; torch 2.9.1 + CUDA 12.8; includes matplotlib for the figures).
+
+### 2. Evaluate the submitted model (1 GPU)
+
+```bash
+python -m scripts.evaluate --submission submission
+```
+
+`submission/` was produced by `scripts.make_submission` (step 7 of `runs/experiment.sh`): the policy checkpoint and
+tokenizer, the compute ledger (`submission.json`), the data manifest and the data card (`data_card.json`, written
+from `configs/data_card.json`), and a copy of the pipeline script.
+
+### 3. Reproduce the model from scratch
+
+```bash
+export NANOCHAT_BASE_DIR=/path/to/large/disk/nanochat
+python -m scripts.prepare_data --config configs/data/team_v2.json   # CPU, several hours (download, dedup, decontamination)
+python -m scripts.prepare_data --rl
+NPROC=4 bash runs/experiment.sh                                      # data -> tokenizer -> pretrain -> SFT -> RL -> eval -> submission/
+```
+
+The final run took 2 h 21 min on 4 NVIDIA L40S (SCITAS Kuma, `runs/slurm_kuma.sh`). The defaults of
+`runs/experiment.sh` **are** the submitted recipe. Use the same `NPROC` for pretraining and SFT (SFT warm-starts the
+pretraining optimizer). Outputs go to `results/final/` and `submission/`. Expect scores within the training noise
+we measured (about 1.2 points for re-running SFT+RL, about 2.5 points for re-running pretraining).
+
+### 4. What is where
+
+| Path | Content |
+|---|---|
+| `runs/experiment.sh` | **The submitted pipeline**, end to end |
+| `configs/data/team_v2.json` | Data sources and shard counts (all from the course registry) |
+| `configs/mixtures/final_web_heavy.json` | Final pretraining mixture; `abl_*.json` are the mixture ablations |
+| `configs/data_card.json` | Data card notes (how each source is used), merged into `submission/data_card.json` |
+| `runs/abl/` | Pretraining ablations: mixtures (`submit.sh`), model size (`submit_size.sh`), seed replicates (`submit_replicates.sh`), figures (`make_figures.py`) |
+| `runs/sft_sweep.sh`, `runs/rl_sweep.sh` | SFT mixture and RL dose sweeps on an existing base |
+| `runs/slurm_kuma.sh` | SLURM wrapper for SCITAS Kuma (`sbatch --gpus=4 ... runs/slurm_kuma.sh <script>`) |
+| `scripts/analyze_results.py` | Bootstrap confidence intervals, paired comparisons, training noise, error taxonomy |
+| `results/final/` | Final run: logs, evaluations (`*.json`, per-problem `*.jsonl`), FLOP check, packaging |
+| `results/abl/`, `results/sweep/`, `results/rl/` | Every ablation's evaluation (pretraining / SFT / RL) |
+| `results/analysis/analysis.md` | All scores with CIs, paired comparisons, noise estimates, error taxonomy |
+| `results/logs/` | SLURM logs of the runs |
+| `docs/experiments.md`, `docs/report_text_sft_rl.md` | SFT and RL experiments and decisions |
+| `docs/experiments_report.md`, `docs/handoff_pretraining.md`, `docs/report_text_pretraining.md` | Pretraining experiments and decisions |
+| `docs/figures/` | Report figures |
+| `docs/kuma_setup.md` | How we ran everything on Kuma |
+
+Regenerate the analysis and figures from the saved results (CPU only):
+```bash
+python -m scripts.analyze_results        # -> results/analysis/analysis.md, docs/figures/error_taxonomy.png
+python runs/abl/make_figures.py          # -> docs/figures/*.png, docs/figures/summary.csv
+```
+
+### 5. External code, data and AI use
+
+- Code: fork of [nanochat](https://github.com/karpathy/nanochat) (A. Karpathy, MIT license), as given in the course starter kit.
+- Data: only the course registry (FineWeb sample-10BT, FineMath-4+, CodeParrot, GSM8K, MBPP, TinyGSM), with the
+  starter kit's deduplication and decontamination. No synthetic data of our own, no distillation, C_data = 0.
+  See `submission/data_card.json`.
+- AI assistants were used for coding, analysis and writing support, never to create or filter training data. The
+  details are in the report's appendix.
+
+---
+
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
 You get a fixed compute budget, counted in FLOPs, and an empty model. With that budget you train a small
