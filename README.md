@@ -21,7 +21,7 @@ The 1.1 GB checkpoint `submission/policy/model_000363.pt` is stored with **Git L
 ```bash
 git lfs install
 git clone https://github.com/b10taj/ml_project_2.git && cd ml_project_2
-git checkout <final tag>                    # the tagged submission commit
+git checkout v1.0-submission               # the tagged submission commit
 git lfs pull                                # only needed if the clone was made without git-lfs
 ls -lh submission/policy/model_000363.pt    # must be about 1.1G, not ~130 bytes
 ```
