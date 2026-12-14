@@ -4,7 +4,7 @@ Companion of `docs/report_text_pretraining.md` (Ilias). Full tables, generations
 `docs/experiments.md`, `results/sweep/`, `results/inspect/`, `results/rl/`, `results/final/`. All numbers are on the
 validation suite (638 problems), official solver, greedy decoding. Score = mean of the 4 subsets (mbpp_easy,
 python_math, arithmetic, gsm8k_easy). Noise estimates and paired tests: `results/analysis/analysis.md`
-(`scripts/analyze_results.py`). The only TODO left is the RL 1e7 check on the final base (job 5313217).
+(`scripts/analyze_results.py`).
 
 ## Setup paragraph
 
@@ -59,8 +59,12 @@ python_math, with 8.5% looping programs, 7% syntax errors and the calculator tok
 the programs. Our reading: math-only RL rewards the calculator-style GSM8K answer, and the d14 model, which starts from a
 stronger python_math (66 vs 64), has more to lose when that style leaks into code. The net effect on the score is within
 noise, so we kept the pre-registered pipeline (SFT + RL 2e7) rather than choosing SFT only after seeing the result.
-TODO (job 5313217): RL with 1e7 math tokens on the same d14 SFT checkpoint, decision rule fixed before the run: replace
-the submission only if it beats 25.07 (same evaluation) by more than 3.3 points. Result: TODO.
+As a check we ran RL with half the dose (1e7 math tokens, Kuma job 5313217) on the same d14 SFT checkpoint, with the
+decision rule fixed before the run: replace the submission only if it beats 25.07 (same evaluation) by more than 3.3
+points. It scored 26.14 (python_math 62.0, mbpp_easy 2.2, arithmetic 22.0, gsm8k_easy 18.37): +1.07 over RL 2e7 and
++0.32 over SFT, both within noise, so the submission stayed unchanged. The half dose kept most of the code (python_math
+-4 instead of -17) but also most of the arithmetic gain disappeared (+3 instead of +18): on d14 the trade-off between
+arithmetic and python_math moves with the dose, and we found no dose that improves both.
 
 ## Final pipeline paragraph
 
@@ -104,7 +108,7 @@ validation suite risks picking a lucky run; the hidden test suite may be lower.
 | Control check (Ilias's script on our base) | 2 SFT | 1.13e17 |
 | Series R: RL (r1 to r6) | 6 | 2.26e17 |
 | `experiment.sh` dry run (SFT + RL) | 1 + 1 | 1.07e17 |
-| RL 1e7 on the final d14 SFT (job 5313217) | 1 | about 1.7e16 (TODO) |
-| **Total (Badis)** | | **2.384e18** (0.79 x B), TODO add the RL 1e7 run |
+| RL 1e7 on the final d14 SFT (job 5313217) | 1 | 1.597e16 |
+| **Total (Badis)** | | **2.400e18** (0.80 x B) |
 
-GPU time for this part: about 21.6 GPU-hours (L40S), from `sacct`. The final run itself (counted in B): 9.4 GPU-hours.
+GPU time for this part: about 22.3 GPU-hours (L40S), from `sacct`. The final run itself (counted in B): 9.4 GPU-hours.
