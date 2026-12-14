@@ -1,0 +1,76 @@
+{
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 14,
+    "n_head": 7,
+    "n_kv_head": 7,
+    "n_embd": 896,
+    "window_pattern": "L"
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "947402edbd9141638da98a86cb03d730",
+        "stage": "base_train",
+        "flops": 2.750058004438057e+18,
+        "finished_at": "2026-12-13T10:27:40+00:00",
+        "run": "dummy",
+        "model_tag": "d14_final",
+        "step": 4603,
+        "tokens": 2413297664,
+        "mixture": {
+          "fineweb_xl": 0.6,
+          "finemath_xl": 0.2,
+          "codeparrot_xl": 0.2
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb_xl": "e7901abc0de73ce0cb9e727cea9086aa39a8470f700911fea54f57b3153b43b1",
+            "finemath_xl": "33af072ebb03b9c3e047a647a7ce33697c4244a380187a84d9aa012271870bf7",
+            "codeparrot_xl": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+          }
+        }
+      },
+      {
+        "uid": "cda770bfe1694f1aa1191aef55d9b71e",
+        "stage": "sft",
+        "flops": 1.224770564653056e+17,
+        "finished_at": "2026-12-13T10:33:32+00:00",
+        "run": "dummy",
+        "model_tag": "d14_final",
+        "step": 205,
+        "tokens": 107479040,
+        "mixture": "gsm8k:16,mbpp:32,tinygsm_xl:0.5",
+        "parent": "base:d14_final:None",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm_xl": "f4d4c3846bb5bae3de6df03dc3088eb0a4a5c3fabe57d8c50e09bd48e4645688"
+          }
+        }
+      },
+      {
+        "uid": "0037f04c93764401b1dc509fd603f28e",
+        "stage": "rl",
+        "flops": 3.327204555089304e+16,
+        "finished_at": "2026-12-13T10:51:49+00:00",
+        "run": "dummy",
+        "model_tag": "d14_final",
+        "step": 363,
+        "rollout_flops": 5962380819091440.0,
+        "math_tokens": 20005147.0,
+        "code_tokens": 0.0,
+        "data": {
+          "rl": {
+            "gsm8k": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760"
+          }
+        },
+        "parent": "sft:d14_final:None"
+      }
+    ],
+    "train_flops": 2.9058071064542556e+18
+  }
+}
