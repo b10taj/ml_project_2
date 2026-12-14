@@ -1,0 +1,88 @@
+{
+  "team": "<team name>",
+  "sources": [
+    {
+      "name": "codeparrot_xl",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "train_docs": 470278,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    },
+    {
+      "name": "finemath_xl",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 16
+      },
+      "train_docs": 1672864,
+      "contaminated_removed": 16,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    },
+    {
+      "name": "fineweb_xl",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 8
+      },
+      "train_docs": 8344449,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    },
+    {
+      "name": "gsm8k",
+      "kind": "rl",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7098,
+      "contaminated_removed": 2,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    },
+    {
+      "name": "tinygsm_xl",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 700000
+      },
+      "train_docs": 679132,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "<fill in>"
+    }
+  ],
+  "notes": "<anything the graders should know about your data: selection, filtering, dedup, repetition, mixtures, ...>",
+  "data_flops": 0.0
+}
