@@ -85,8 +85,9 @@ $LAUNCH scripts.chat_rl $SEP --model-tag="$OUT_TAG" --output-tag="$OUT_TAG" \
 $LAUNCH scripts.evaluate $SEP --model "rl:$OUT_TAG" --output "$RES/${OUT_TAG}_rl.json" \
     --save-outputs "$RES/${OUT_TAG}_rl.jsonl" | tee "$RES/${OUT_TAG}_rl.txt"
 
-# Step 7: packaging + the graders' checks (then fill in the how_used / notes fields of $SUB_DIR/data_card.json)
+# Step 7: packaging + the graders' checks (the how_used / notes of the data card come from configs/data_card.json)
 python -m scripts.check_flops --depth "$DEPTH" | tee "$RES/${OUT_TAG}_check_flops.txt"
 python -m scripts.make_submission --model "rl:$OUT_TAG" --runner runs/experiment.sh --out "$SUB_DIR" \
+    --data-card "${DATA_CARD:-configs/data_card.json}" \
     | tee "$RES/${OUT_TAG}_make_submission.txt"
 python -m scripts.evaluate --submission "$SUB_DIR" | tee "$RES/${OUT_TAG}_submission_eval.txt"
