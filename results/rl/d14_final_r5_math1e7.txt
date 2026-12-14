@@ -1,0 +1,23 @@
+Autodetected device type: cuda
+Model: rl:d14_final_r5_math1e7 | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [640/638] running accuracy 33.12% | 16s
+================================================================================
+              code/mbpp_easy:   2.20%  (n=91)
+            code/python_math:  62.00%  (n=200)
+             math/arithmetic:  22.00%  (n=200)
+             math/gsm8k_easy:  18.37%  (n=147)
+                 family code:  32.10%
+                 family math:  20.18%
+                 FINAL SCORE:  26.14
+--------------------------------------------------------------------------------
+      inference tokens: mean 147 / max 802 per problem (allowance 16,384; inference FLOPs, not charged: 4.90e+10 per problem)
+            C_pretrain: 2.750e+18 FLOPs ( 91.67% of budget)
+                 C_SFT: 1.225e+17 FLOPs (  4.08% of budget)
+                  C_RL: 1.597e+16 FLOPs (  0.53% of budget)
+               C_total: 2.889e+18 FLOPs ( 96.28% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 16s
+Wrote results/rl/d14_final_r5_math1e7.json
+Wrote results/rl/d14_final_r5_math1e7.jsonl
